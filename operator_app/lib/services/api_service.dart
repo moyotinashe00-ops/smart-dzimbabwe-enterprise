@@ -11,6 +11,10 @@ class ApiService {
 
   static String? authToken;
 
+  /// The signed-in person's name, when the login response includes it
+  /// (`name`, or `user.name`); used for the dashboard greeting.
+  static String? userName;
+
   static Map<String, String> get _headers => {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
@@ -28,6 +32,9 @@ class ApiService {
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body);
         authToken = data['token'] as String?;
+        final user = data['user'];
+        final name = data['name'] ?? (user is Map ? user['name'] : null);
+        userName = name is String && name.trim().isNotEmpty ? name.trim() : null;
         return data as Map<String, dynamic>;
       }
     } catch (_) {}

@@ -31,7 +31,7 @@ class ReceiptScreen extends StatelessWidget {
             icon: const Icon(Icons.ios_share_rounded, color: AppColors.textOnLight, size: 20),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Receipt shared successfully', style: TextStyle(fontFamily: 'Manrope')), backgroundColor: AppColors.success),
+                const SnackBar(content: Text('Receipt shared successfully', style: TextStyle(fontFamily: 'HankenGrotesk')), backgroundColor: AppColors.success),
               );
             },
           ),
@@ -93,11 +93,11 @@ class ReceiptScreen extends StatelessWidget {
                       child: OutlinedButton.icon(
                         onPressed: () {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Printing digital receipt...', style: TextStyle(fontFamily: 'Manrope')), backgroundColor: AppColors.ink),
+                            const SnackBar(content: Text('Printing digital receipt...', style: TextStyle(fontFamily: 'HankenGrotesk')), backgroundColor: AppColors.ink),
                           );
                         },
                         icon: const Icon(Icons.print_outlined, size: 18),
-                        label: const Text('Print receipt', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w700)),
+                        label: const Text('Print receipt', style: TextStyle(fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700)),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: AppColors.textOnLight,
                           side: const BorderSide(color: AppColors.line),
@@ -111,11 +111,11 @@ class ReceiptScreen extends StatelessWidget {
                       child: ElevatedButton.icon(
                         onPressed: () {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Receipt saved successfully to device!', style: TextStyle(fontFamily: 'Manrope')), backgroundColor: AppColors.success),
+                            const SnackBar(content: Text('Receipt saved successfully to device!', style: TextStyle(fontFamily: 'HankenGrotesk')), backgroundColor: AppColors.success),
                           );
                         },
                         icon: const Icon(Icons.download_rounded, size: 18, color: Colors.white),
-                        label: const Text('Save receipt', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w700, color: Colors.white)),
+                        label: const Text('Save receipt', style: TextStyle(fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700, color: Colors.white)),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.ink,
                           padding: const EdgeInsets.symmetric(vertical: 12),

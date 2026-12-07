@@ -51,7 +51,7 @@ class _AddEditListingScreenState extends State<AddEditListingScreen> {
                 children: [
                   Icon(Icons.add_photo_alternate_outlined, color: AppColors.textOnLightMuted, size: 30),
                   SizedBox(height: 8),
-                  Text('Add cover photo', style: TextStyle(fontFamily: 'Manrope', color: AppColors.textOnLightMuted, fontWeight: FontWeight.w600)),
+                  Text('Add cover photo', style: TextStyle(fontFamily: 'HankenGrotesk', color: AppColors.textOnLightMuted, fontWeight: FontWeight.w600)),
                 ],
               ),
             ),
@@ -86,7 +86,7 @@ class _AddEditListingScreenState extends State<AddEditListingScreen> {
                           color: selected ? AppColors.textOnDark : AppColors.textOnLightMuted,
                           fontWeight: FontWeight.w700,
                           fontSize: 12.5,
-                          fontFamily: 'Manrope')),
+                          fontFamily: 'HankenGrotesk')),
                 ),
               );
             }).toList(),

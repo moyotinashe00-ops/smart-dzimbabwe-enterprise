@@ -15,7 +15,7 @@ class AnalyticsScreen extends StatelessWidget {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('ADMIN PORTAL', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.2, fontFamily: 'Manrope')),
+            const Text('ADMIN PORTAL', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.2, fontFamily: 'HankenGrotesk')),
             Text('Analytics', style: AppTheme.onDarkTextTheme.headlineSmall),
           ],
         ),
@@ -37,7 +37,7 @@ class AnalyticsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Tourism activity', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontWeight: FontWeight.bold, letterSpacing: 0.8, fontFamily: 'Manrope')),
+                const Text('Tourism activity', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontWeight: FontWeight.bold, letterSpacing: 0.8, fontFamily: 'HankenGrotesk')),
                 const SizedBox(height: 6),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -51,7 +51,7 @@ class AnalyticsScreen extends StatelessWidget {
                         children: [
                           Icon(Icons.trending_up_rounded, size: 13, color: AppColors.success),
                           SizedBox(width: 4),
-                          Text('Growing', style: TextStyle(color: AppColors.success, fontWeight: FontWeight.bold, fontSize: 11, fontFamily: 'Manrope')),
+                          Text('Growing', style: TextStyle(color: AppColors.success, fontWeight: FontWeight.bold, fontSize: 11, fontFamily: 'HankenGrotesk')),
                         ],
                       ),
                     ),
@@ -83,12 +83,12 @@ class AnalyticsScreen extends StatelessWidget {
                 const Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Apr', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontFamily: 'Manrope')),
-                    Text('May', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontFamily: 'Manrope')),
-                    Text('Jun', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontFamily: 'Manrope')),
-                    Text('Jul', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontFamily: 'Manrope')),
-                    Text('Aug', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontFamily: 'Manrope')),
-                    Text('Sep', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontFamily: 'Manrope')),
+                    Text('Apr', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontFamily: 'HankenGrotesk')),
+                    Text('May', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontFamily: 'HankenGrotesk')),
+                    Text('Jun', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontFamily: 'HankenGrotesk')),
+                    Text('Jul', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontFamily: 'HankenGrotesk')),
+                    Text('Aug', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontFamily: 'HankenGrotesk')),
+                    Text('Sep', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontFamily: 'HankenGrotesk')),
                   ],
                 ),
               ],
@@ -103,7 +103,7 @@ class AnalyticsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Geographic activity', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontWeight: FontWeight.bold, letterSpacing: 0.8, fontFamily: 'Manrope')),
+                const Text('Geographic activity', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontWeight: FontWeight.bold, letterSpacing: 0.8, fontFamily: 'HankenGrotesk')),
                 const SizedBox(height: 6),
                 Text('Regional distribution — bookings by province', style: AppTheme.onDarkTextTheme.titleLarge),
                 const SizedBox(height: 20),
@@ -138,7 +138,7 @@ class AnalyticsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Economic activity', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontWeight: FontWeight.bold, letterSpacing: 0.8, fontFamily: 'Manrope')),
+                const Text('Economic activity', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontWeight: FontWeight.bold, letterSpacing: 0.8, fontFamily: 'HankenGrotesk')),
                 const SizedBox(height: 6),
                 Text('Payment method distribution', style: AppTheme.onDarkTextTheme.titleLarge),
                 const SizedBox(height: 20),
@@ -193,10 +193,10 @@ class AnalyticsScreen extends StatelessWidget {
             children: [
               Container(width: 10, height: 10, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
               const SizedBox(width: 8),
-              Text(name, style: const TextStyle(color: AppColors.textOnDark, fontSize: 13, fontFamily: 'Manrope')),
+              Text(name, style: const TextStyle(color: AppColors.textOnDark, fontSize: 13, fontFamily: 'HankenGrotesk')),
             ],
           ),
-          Text(percentage, style: const TextStyle(color: AppColors.textOnDarkMuted, fontWeight: FontWeight.bold, fontSize: 13, fontFamily: 'Manrope')),
+          Text(percentage, style: const TextStyle(color: AppColors.textOnDarkMuted, fontWeight: FontWeight.bold, fontSize: 13, fontFamily: 'HankenGrotesk')),
         ],
       ),
     );
@@ -213,7 +213,7 @@ class _ProvinceLabel extends StatelessWidget {
       child: Text(
         label,
         textAlign: TextAlign.center,
-        style: const TextStyle(color: AppColors.textOnDarkMuted, fontSize: 8.5, fontFamily: 'Manrope'),
+        style: const TextStyle(color: AppColors.textOnDarkMuted, fontSize: 8.5, fontFamily: 'HankenGrotesk'),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),

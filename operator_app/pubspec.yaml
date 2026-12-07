@@ -9,7 +9,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  google_fonts: ^6.2.1
   intl: ^0.19.0
   fl_chart: ^0.68.0
   http: ^1.2.1
@@ -33,3 +32,24 @@ flutter:
   assets:
     - assets/images/
     - assets/images/payicons/
+
+  # Bundled so the apps match the website and work offline (SIL Open Font License, see assets/fonts/FONTS.md).
+  fonts:
+    - family: YoungSerif
+      fonts:
+        - asset: assets/fonts/YoungSerif-Regular.ttf
+    - family: HankenGrotesk
+      fonts:
+        - asset: assets/fonts/HankenGrotesk-400Regular.ttf
+        - asset: assets/fonts/HankenGrotesk-500Medium.ttf
+          weight: 500
+        - asset: assets/fonts/HankenGrotesk-600SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/HankenGrotesk-700Bold.ttf
+          weight: 700
+        - asset: assets/fonts/HankenGrotesk-800ExtraBold.ttf
+          weight: 800
+    - family: JetBrainsMono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono-Medium.ttf
+          weight: 500

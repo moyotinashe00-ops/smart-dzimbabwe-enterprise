@@ -47,17 +47,14 @@ class _ListingsManagementScreenState extends State<ListingsManagementScreen> {
                 await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AddEditListingScreen()));
                 _fetchListings();
               },
-              label: const Text('New listing', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w700)),
+              label: const Text('New listing', style: TextStyle(fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700)),
               icon: const Icon(Icons.add_rounded),
             ),
       body: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(
             child: Container(
-              decoration: const BoxDecoration(
-                color: AppColors.ink,
-                borderRadius: BorderRadius.only(bottomLeft: Radius.circular(28), bottomRight: Radius.circular(28)),
-              ),
+              decoration: const FriezeDecoration(),
               padding: const EdgeInsets.fromLTRB(20, 56, 20, 20),
               child: Text(widget.isAdmin ? 'All listings' : 'Experiences & listings',
                   style: Theme.of(context).textTheme.displayMedium?.copyWith(color: AppColors.textOnDark)),
@@ -113,7 +110,7 @@ class _ListingsManagementScreenState extends State<ListingsManagementScreen> {
                                   Text('\$${l.price.toStringAsFixed(0)} / person', style: Theme.of(context).textTheme.bodyMedium),
                                   if (l.bookingsCount > 0)
                                     Text('${l.bookingsCount} bookings',
-                                        style: const TextStyle(color: AppColors.textOnLight, fontWeight: FontWeight.w700, fontSize: 12, fontFamily: 'Manrope')),
+                                        style: const TextStyle(color: AppColors.textOnLight, fontWeight: FontWeight.w700, fontSize: 12, fontFamily: 'HankenGrotesk')),
                                 ],
                               ),
                             ],

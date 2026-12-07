@@ -24,7 +24,7 @@ class SystemStatusScreen extends StatelessWidget {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('ADMIN PORTAL', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.2, fontFamily: 'Manrope')),
+            const Text('ADMIN PORTAL', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.2, fontFamily: 'HankenGrotesk')),
             Text('System status', style: AppTheme.onDarkTextTheme.headlineSmall),
           ],
         ),
@@ -52,7 +52,7 @@ class SystemStatusScreen extends StatelessWidget {
                         children: [
                           Container(width: 8, height: 8, decoration: BoxDecoration(color: s.color, shape: BoxShape.circle)),
                           const SizedBox(width: 8),
-                          Text(s.status, style: TextStyle(color: s.color, fontWeight: FontWeight.bold, fontSize: 12.5, fontFamily: 'Manrope')),
+                          Text(s.status, style: TextStyle(color: s.color, fontWeight: FontWeight.bold, fontSize: 12.5, fontFamily: 'HankenGrotesk')),
                         ],
                       ),
                     ],

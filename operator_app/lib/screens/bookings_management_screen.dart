@@ -50,10 +50,7 @@ class _BookingsManagementScreenState extends State<BookingsManagementScreen> {
         slivers: [
           SliverToBoxAdapter(
             child: Container(
-              decoration: const BoxDecoration(
-                color: AppColors.ink,
-                borderRadius: BorderRadius.only(bottomLeft: Radius.circular(28), bottomRight: Radius.circular(28)),
-              ),
+              decoration: const FriezeDecoration(),
               padding: const EdgeInsets.fromLTRB(20, 56, 20, 20),
               child: Text(widget.isAdmin ? 'Booking oversight' : 'Booking management',
                   style: Theme.of(context).textTheme.displayMedium?.copyWith(color: AppColors.textOnDark)),
@@ -85,7 +82,7 @@ class _BookingsManagementScreenState extends State<BookingsManagementScreen> {
                               color: selected ? AppColors.textOnDark : AppColors.textOnLightMuted,
                               fontWeight: FontWeight.w700,
                               fontSize: 12.5,
-                              fontFamily: 'Manrope')),
+                              fontFamily: 'HankenGrotesk')),
                     ),
                   );
                 },

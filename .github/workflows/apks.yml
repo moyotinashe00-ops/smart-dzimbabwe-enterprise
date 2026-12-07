@@ -1,0 +1,64 @@
+name: Check and build APKs
+
+# Runs on every push (and by hand from the Actions tab): checks both
+# apps with `flutter analyze`, then builds a release APK of each. The APKs are
+# attached to the run under "Artifacts".
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      api_url:
+        description: Backend address the apps call (leave empty for the default in api_service.dart)
+        required: false
+        default: ''
+
+concurrency:
+  group: apks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [traveler_app, operator_app]
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Build release APK
+        env:
+          API_URL: ${{ github.event.inputs.api_url }}
+        run: |
+          if [ -n "$API_URL" ]; then
+            flutter build apk --release --dart-define=API_URL="$API_URL"
+          else
+            flutter build apk --release
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-apk
+          path: ${{ matrix.app }}/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error

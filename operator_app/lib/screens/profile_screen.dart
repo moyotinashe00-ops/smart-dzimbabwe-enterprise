@@ -44,7 +44,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel', style: TextStyle(color: AppColors.textOnLightMuted, fontFamily: 'Manrope')),
+            child: const Text('Cancel', style: TextStyle(color: AppColors.textOnLightMuted, fontFamily: 'HankenGrotesk')),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.gold, foregroundColor: AppColors.ink),
@@ -55,10 +55,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 if (ownerController.text.isNotEmpty) _ownerName = ownerController.text.trim();
               });
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Business details updated successfully', style: TextStyle(fontFamily: 'Manrope')), backgroundColor: AppColors.success),
+                const SnackBar(content: Text('Business details updated successfully', style: TextStyle(fontFamily: 'HankenGrotesk')), backgroundColor: AppColors.success),
               );
             },
-            child: const Text('Save', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w700)),
+            child: const Text('Save', style: TextStyle(fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -78,7 +78,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.ink, foregroundColor: AppColors.textOnDark),
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Close', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w700)),
+            child: const Text('Close', style: TextStyle(fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -93,10 +93,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         padding: EdgeInsets.zero,
         children: [
           Container(
-            decoration: const BoxDecoration(
-              color: AppColors.ink,
-              borderRadius: BorderRadius.only(bottomLeft: Radius.circular(28), bottomRight: Radius.circular(28)),
-            ),
+            decoration: const FriezeDecoration(),
             padding: const EdgeInsets.fromLTRB(20, 56, 20, 28),
             child: Column(
               children: [
@@ -107,7 +104,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                       decoration: BoxDecoration(color: AppColors.gold.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(20)),
-                      child: const Text('Verified', style: TextStyle(color: AppColors.gold, fontFamily: 'Manrope', fontWeight: FontWeight.w700, fontSize: 11)),
+                      child: const Text('Verified', style: TextStyle(color: AppColors.gold, fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700, fontSize: 11)),
                     ),
                   ],
                 ),

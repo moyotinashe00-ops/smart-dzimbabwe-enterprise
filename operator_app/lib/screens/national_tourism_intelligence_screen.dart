@@ -103,7 +103,7 @@ class _NationalTourismIntelligenceScreenState extends State<NationalTourismIntel
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('ADMIN PORTAL', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.2, fontFamily: 'Manrope')),
+            const Text('ADMIN PORTAL', style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.2, fontFamily: 'HankenGrotesk')),
             Text('National tourism intelligence', style: AppTheme.onDarkTextTheme.headlineSmall),
           ],
         ),
@@ -135,7 +135,7 @@ class _NationalTourismIntelligenceScreenState extends State<NationalTourismIntel
                       color: selected ? AppColors.ink : AppColors.textOnDarkMuted,
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
-                      fontFamily: 'Manrope',
+                      fontFamily: 'HankenGrotesk',
                     ),
                     onSelected: (val) => setState(() => _activeCategory = cat),
                     side: BorderSide(color: selected ? AppColors.gold : AppColors.lineOnDark),
@@ -190,7 +190,7 @@ class _NationalTourismIntelligenceScreenState extends State<NationalTourismIntel
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(color: AppColors.gold.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(12)),
-                      child: Text(details['status'] as String, style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold, fontSize: 11, fontFamily: 'Manrope')),
+                      child: Text(details['status'] as String, style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold, fontSize: 11, fontFamily: 'HankenGrotesk')),
                     ),
                   ],
                 ),
@@ -218,7 +218,7 @@ class _NationalTourismIntelligenceScreenState extends State<NationalTourismIntel
                 const SizedBox(height: 12),
                 const Text(
                   'Demand signal reflects recent search & interest — not a forecast.',
-                  style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontStyle: FontStyle.italic, fontFamily: 'Manrope'),
+                  style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11, fontStyle: FontStyle.italic, fontFamily: 'HankenGrotesk'),
                 ),
                 const SizedBox(height: 16),
 
@@ -290,7 +290,7 @@ class _NationalTourismIntelligenceScreenState extends State<NationalTourismIntel
             color: selected ? AppColors.ink : AppColors.textOnDark,
             fontWeight: FontWeight.bold,
             fontSize: 9.5,
-            fontFamily: 'Manrope',
+            fontFamily: 'HankenGrotesk',
           ),
         ),
       ),
@@ -310,9 +310,9 @@ class _NationalTourismIntelligenceScreenState extends State<NationalTourismIntel
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: const TextStyle(color: AppColors.textOnDarkMuted, fontSize: 10.5, fontFamily: 'Manrope')),
+            Text(label, style: const TextStyle(color: AppColors.textOnDarkMuted, fontSize: 10.5, fontFamily: 'HankenGrotesk')),
             const SizedBox(height: 2),
-            Text(value, style: TextStyle(color: accent, fontWeight: FontWeight.bold, fontSize: 14, fontFamily: 'Manrope')),
+            Text(value, style: TextStyle(color: accent, fontWeight: FontWeight.bold, fontSize: 14, fontFamily: 'HankenGrotesk')),
           ],
         ),
       ),
@@ -340,7 +340,7 @@ class _NationalTourismIntelligenceScreenState extends State<NationalTourismIntel
             ),
             TextButton(
               onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ManageOperatorsScreen())),
-              child: const Text('Operators ->', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold, fontSize: 12.5, fontFamily: 'Manrope')),
+              child: const Text('Operators ->', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold, fontSize: 12.5, fontFamily: 'HankenGrotesk')),
             ),
           ],
         ),

@@ -90,7 +90,7 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
                   TextField(
                     controller: _phoneController,
                     keyboardType: TextInputType.phone,
-                    style: const TextStyle(fontFamily: 'Manrope'),
+                    style: const TextStyle(fontFamily: 'HankenGrotesk'),
                     decoration: InputDecoration(
                       labelText: 'Mobile phone number',
                       hintText: 'e.g. +263 77 123 4567',
@@ -100,8 +100,8 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.line)),
                       enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.line)),
                       focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.gold, width: 1.6)),
-                      labelStyle: const TextStyle(fontFamily: 'Manrope', color: AppColors.textOnLightMuted),
-                      hintStyle: const TextStyle(fontFamily: 'Manrope', color: AppColors.textOnLightMuted),
+                      labelStyle: const TextStyle(fontFamily: 'HankenGrotesk', color: AppColors.textOnLightMuted),
+                      hintStyle: const TextStyle(fontFamily: 'HankenGrotesk', color: AppColors.textOnLightMuted),
                     ),
                   ),
                   const SizedBox(height: 20),

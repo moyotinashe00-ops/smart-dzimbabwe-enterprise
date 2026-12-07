@@ -40,10 +40,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         slivers: [
           SliverToBoxAdapter(
             child: Container(
-              decoration: const BoxDecoration(
-                color: AppColors.ink,
-                borderRadius: BorderRadius.only(bottomLeft: Radius.circular(28), bottomRight: Radius.circular(28)),
-              ),
+              decoration: const FriezeDecoration(),
               padding: const EdgeInsets.fromLTRB(20, 60, 20, 24),
               child: Text('Notifications', style: Theme.of(context).textTheme.displayMedium?.copyWith(color: AppColors.textOnDark)),
             ),

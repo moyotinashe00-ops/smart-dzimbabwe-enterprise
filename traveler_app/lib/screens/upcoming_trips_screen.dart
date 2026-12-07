@@ -49,10 +49,7 @@ class _UpcomingTripsScreenState extends State<UpcomingTripsScreen> {
                 headerSliverBuilder: (context, _) => [
                   SliverToBoxAdapter(
                     child: Container(
-                      decoration: const BoxDecoration(
-                        color: AppColors.ink,
-                        borderRadius: BorderRadius.only(bottomLeft: Radius.circular(28), bottomRight: Radius.circular(28)),
-                      ),
+                      decoration: const FriezeDecoration(),
                       padding: const EdgeInsets.fromLTRB(20, 60, 20, 20),
                       child: Text('Your trips', style: Theme.of(context).textTheme.displayMedium?.copyWith(color: AppColors.textOnDark)),
                     ),
@@ -67,7 +64,7 @@ class _UpcomingTripsScreenState extends State<UpcomingTripsScreen> {
                         dividerColor: Colors.transparent,
                         labelColor: AppColors.textOnDark,
                         unselectedLabelColor: AppColors.textOnLightMuted,
-                        labelStyle: const TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w700, fontSize: 13),
+                        labelStyle: const TextStyle(fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700, fontSize: 13),
                         tabs: const [Tab(text: 'Upcoming'), Tab(text: 'Past')],
                       ),
                     ),
@@ -142,7 +139,7 @@ class _TripList extends StatelessWidget {
                     fg: statusColors.$2,
                   ),
                   Text('\$${b.totalPaid.toStringAsFixed(2)}',
-                      style: const TextStyle(color: AppColors.textOnLight, fontWeight: FontWeight.w800, fontSize: 13, fontFamily: 'Manrope')),
+                      style: const TextStyle(color: AppColors.textOnLight, fontWeight: FontWeight.w800, fontSize: 13, fontFamily: 'HankenGrotesk')),
                 ],
               ),
             ],

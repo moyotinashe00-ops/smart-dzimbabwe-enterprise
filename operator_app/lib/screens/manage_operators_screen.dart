@@ -41,7 +41,7 @@ class _ManageOperatorsScreenState extends State<ManageOperatorsScreen> {
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(op.isPaused ? 'Paused ${op.businessName}' : 'Resumed ${op.businessName}', style: const TextStyle(fontFamily: 'Manrope')),
+          content: Text(op.isPaused ? 'Paused ${op.businessName}' : 'Resumed ${op.businessName}', style: const TextStyle(fontFamily: 'HankenGrotesk')),
           backgroundColor: AppColors.ink,
           duration: const Duration(seconds: 2),
         ),
@@ -61,7 +61,7 @@ class _ManageOperatorsScreenState extends State<ManageOperatorsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel', style: TextStyle(color: AppColors.textOnLightMuted, fontFamily: 'Manrope', fontWeight: FontWeight.w700)),
+            child: const Text('Cancel', style: TextStyle(color: AppColors.textOnLightMuted, fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.danger, foregroundColor: Colors.white),
@@ -74,13 +74,13 @@ class _ManageOperatorsScreenState extends State<ManageOperatorsScreen> {
               if (mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Removed ${op.businessName} from platform', style: const TextStyle(fontFamily: 'Manrope')),
+                    content: Text('Removed ${op.businessName} from platform', style: const TextStyle(fontFamily: 'HankenGrotesk')),
                     backgroundColor: AppColors.danger,
                   ),
                 );
               }
             },
-            child: const Text('Remove', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w700)),
+            child: const Text('Remove', style: TextStyle(fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -123,7 +123,7 @@ class _ManageOperatorsScreenState extends State<ManageOperatorsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel', style: TextStyle(color: AppColors.textOnLightMuted, fontFamily: 'Manrope')),
+            child: const Text('Cancel', style: TextStyle(color: AppColors.textOnLightMuted, fontFamily: 'HankenGrotesk')),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.gold, foregroundColor: AppColors.ink),
@@ -143,11 +143,11 @@ class _ManageOperatorsScreenState extends State<ManageOperatorsScreen> {
               });
               if (mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Operator added successfully', style: TextStyle(fontFamily: 'Manrope')), backgroundColor: AppColors.success),
+                  const SnackBar(content: Text('Operator added successfully', style: TextStyle(fontFamily: 'HankenGrotesk')), backgroundColor: AppColors.success),
                 );
               }
             },
-            child: const Text('Add operator', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w700)),
+            child: const Text('Add operator', style: TextStyle(fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -161,14 +161,14 @@ class _ManageOperatorsScreenState extends State<ManageOperatorsScreen> {
       appBar: AppBar(
         backgroundColor: AppColors.ink,
         foregroundColor: AppColors.textOnDark,
-        title: const Text('Manage operators', style: TextStyle(fontFamily: 'Fraunces', fontWeight: FontWeight.w600)),
+        title: const Text('Manage operators', style: TextStyle(fontFamily: 'YoungSerif', fontWeight: FontWeight.w400)),
         elevation: 0,
       ),
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: AppColors.gold,
         foregroundColor: AppColors.ink,
         onPressed: _addOperatorDialog,
-        label: const Text('Add operator', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w700)),
+        label: const Text('Add operator', style: TextStyle(fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700)),
         icon: const Icon(Icons.add_rounded),
       ),
       body: _loading
@@ -207,7 +207,7 @@ class _ManageOperatorsScreenState extends State<ManageOperatorsScreen> {
                             const SizedBox(height: 6),
                             Text('Owner: ${op.ownerName} · ${op.email}', style: Theme.of(context).textTheme.bodySmall),
                             const SizedBox(height: 6),
-                            Text('${op.listingsCount} active listings', style: const TextStyle(color: AppColors.textOnLightMuted, fontSize: 12, fontFamily: 'Manrope')),
+                            Text('${op.listingsCount} active listings', style: const TextStyle(color: AppColors.textOnLightMuted, fontSize: 12, fontFamily: 'HankenGrotesk')),
                             const Padding(padding: EdgeInsets.symmetric(vertical: 10), child: Divider(height: 1)),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.end,
@@ -215,7 +215,7 @@ class _ManageOperatorsScreenState extends State<ManageOperatorsScreen> {
                                 OutlinedButton.icon(
                                   onPressed: () => _togglePause(op),
                                   icon: Icon(op.isPaused ? Icons.play_arrow_rounded : Icons.pause_rounded, size: 16),
-                                  label: Text(op.isPaused ? 'Resume' : 'Pause', style: const TextStyle(fontFamily: 'Manrope', fontSize: 12, fontWeight: FontWeight.w700)),
+                                  label: Text(op.isPaused ? 'Resume' : 'Pause', style: const TextStyle(fontFamily: 'HankenGrotesk', fontSize: 12, fontWeight: FontWeight.w700)),
                                   style: OutlinedButton.styleFrom(
                                     foregroundColor: op.isPaused ? AppColors.success : AppColors.goldDeep,
                                     side: BorderSide(color: op.isPaused ? AppColors.success : AppColors.gold),
@@ -226,7 +226,7 @@ class _ManageOperatorsScreenState extends State<ManageOperatorsScreen> {
                                 OutlinedButton.icon(
                                   onPressed: () => _deleteOperator(op),
                                   icon: const Icon(Icons.delete_outline_rounded, size: 16),
-                                  label: const Text('Remove', style: TextStyle(fontFamily: 'Manrope', fontSize: 12, fontWeight: FontWeight.w700)),
+                                  label: const Text('Remove', style: TextStyle(fontFamily: 'HankenGrotesk', fontSize: 12, fontWeight: FontWeight.w700)),
                                   style: OutlinedButton.styleFrom(
                                     foregroundColor: AppColors.danger,
                                     side: const BorderSide(color: AppColors.danger),

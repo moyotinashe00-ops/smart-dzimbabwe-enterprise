@@ -35,43 +35,44 @@ class _NavShellState extends State<NavShell> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: IndexedStack(index: _index, children: _screens),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: AppColors.ink,
-          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.25), blurRadius: 24, offset: const Offset(0, -6))],
+      bottomNavigationBar: DecoratedBox(
+        // The website's mobile bottom bar: white, hairline on top, green when active.
+        decoration: const BoxDecoration(
+          color: Color(0xF7FFFFFF),
+          border: Border(top: BorderSide(color: AppColors.granite100)),
         ),
-        padding: const EdgeInsets.only(top: 10, bottom: 14),
         child: SafeArea(
           top: false,
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: List.generate(_items.length, (i) {
               final active = i == _index;
               final item = _items[i];
-              return GestureDetector(
-                onTap: () => setState(() => _index = i),
-                behavior: HitTestBehavior.opaque,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: active ? AppColors.gold.withValues(alpha: 0.16) : Colors.transparent,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(active ? item.activeIcon : item.icon,
-                          color: active ? AppColors.gold : AppColors.textOnDarkMuted, size: 24),
-                      const SizedBox(height: 4),
-                      Text(item.label,
-                          style: TextStyle(
-                            color: active ? AppColors.gold : AppColors.textOnDarkMuted,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            fontFamily: 'Manrope',
-                          )),
-                    ],
+              final color = active ? AppColors.msasa : AppColors.granite700;
+              return Expanded(
+                child: Semantics(
+                  selected: active,
+                  button: true,
+                  label: item.label,
+                  excludeSemantics: true,
+                  child: InkWell(
+                    onTap: () => setState(() => _index = i),
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 9, bottom: 8),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(active ? item.activeIcon : item.icon, color: color, size: 23),
+                          const SizedBox(height: 2),
+                          Text(item.label,
+                              style: TextStyle(
+                                color: color,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                                fontFamily: AppFonts.body,
+                              )),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               );
