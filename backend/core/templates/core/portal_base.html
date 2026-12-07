@@ -1,0 +1,81 @@
+{% extends "core/base.html" %}
+{% load i18n static sdz %}
+{% block body_class %}portal-body{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block extra_head %}<meta name="robots" content="noindex">{% block portal_head %}{% endblock %}{% endblock %}
+
+{% block content %}
+<div class="portal">
+  <aside class="portal__side" aria-label="{% translate 'Portal navigation' %}">
+    <a class="brand" href="{% url 'home' %}"><img class="brand__mark" src="{% static 'core/img/icons/icon-192.png' %}" alt="" width="40" height="40"><span class="brand__name">{% translate "Smart Dzimbabwe" %}<span class="brand__sub">{% if portal_admin %}Platform admin{% else %}Host portal{% endif %}</span></span></a>
+    {% if portal_admin %}
+    <ul class="portal__nav">
+      <li><a href="{% url 'admin_dashboard' %}" {% if nav == "overview" %}aria-current="page"{% endif %}><i class="bi bi-speedometer2"></i>{% translate "Overview" %}</a></li>
+      <li><a href="{% url 'console_bookings' %}" {% if nav == "bookings" %}aria-current="page"{% endif %}><i class="bi bi-calendar2-check"></i>{% translate "Bookings" %}</a></li>
+      <li><a href="{% url 'console_listings' %}" {% if nav == "listings" %}aria-current="page"{% endif %}><i class="bi bi-shop"></i>{% translate "Listings" %}</a></li>
+      <li><a href="{% url 'console_accounts' %}" {% if nav == "accounts" %}aria-current="page"{% endif %}><i class="bi bi-people"></i>{% translate "Accounts" %}</a></li>
+    </ul>
+    <p class="portal__nav-label">{% translate "Money" %}</p>
+    <ul class="portal__nav">
+      <li><a href="{% url 'console_payouts' %}" {% if nav == "payouts" %}aria-current="page"{% endif %}><i class="bi bi-send-check"></i>{% translate "Host payouts" %}</a></li>
+      <li><a href="{% url 'console_refunds' %}" {% if nav == "refunds" %}aria-current="page"{% endif %}><i class="bi bi-arrow-counterclockwise"></i>{% translate "Refunds" %}</a></li>
+    </ul>
+    <p class="portal__nav-label">{% translate "Platform" %}</p>
+    <ul class="portal__nav">
+      <li><a href="{% url 'console_destinations' %}" {% if nav == "destinations" %}aria-current="page"{% endif %}><i class="bi bi-geo-alt"></i>{% translate "Destinations" %}</a></li>
+      <li><a href="{% url 'console_reviews' %}" {% if nav == "reviews" %}aria-current="page"{% endif %}><i class="bi bi-chat-square-quote"></i>{% translate "Reviews" %}</a></li>
+      <li><a href="{% url 'console_notifications' %}" {% if nav == "notifications" %}aria-current="page"{% endif %}><i class="bi bi-envelope"></i>{% translate "Messages sent" %}</a></li>
+      <li><a href="{% url 'console_settings' %}" {% if nav == "settings" %}aria-current="page"{% endif %}><i class="bi bi-sliders"></i>{% translate "Settings" %}</a></li>
+      <li><a href="/admin/"><i class="bi bi-database"></i>{% translate "Raw records" %}</a></li>
+    </ul>
+    {% else %}
+    <ul class="portal__nav">
+      <li><a href="{% url 'operator_dashboard_view' %}" {% if nav == "dashboard" %}aria-current="page"{% endif %}><i class="bi bi-house"></i>{% translate "Today" %}</a></li>
+      <li><a href="{% url 'operator_storefronts' %}" {% if nav == "listings" %}aria-current="page"{% endif %}><i class="bi bi-shop"></i>{% translate "Listings" %}</a></li>
+      <li><a href="{% url 'operator_bookings' %}" {% if nav == "bookings" %}aria-current="page"{% endif %}><i class="bi bi-calendar2-check"></i>Bookings{% if pending_count %}<span class="count">{{ pending_count }}</span>{% endif %}</a></li>
+      <li><a href="{% url 'operator_earnings_view' %}" {% if nav == "earnings" %}aria-current="page"{% endif %}><i class="bi bi-wallet2"></i>{% translate "Earnings" %}</a></li>
+      <li><a href="{% url 'operator_profile_edit' %}" {% if nav == "profile" %}aria-current="page"{% endif %}><i class="bi bi-person"></i>{% translate "Profile" %}</a></li>
+    </ul>
+    <p class="portal__nav-label">{% translate "Quick actions" %}</p>
+    <ul class="portal__nav">
+      <li><a href="{% url 'generate_storefront' operator.pk %}?restart=1"><i class="bi bi-mic"></i>{% translate "New listing by voice" %}</a></li>
+      <li><a href="{% url 'home' %}"><i class="bi bi-box-arrow-up-right"></i>{% translate "View public site" %}</a></li>
+    </ul>
+    {% endif %}
+    <div style="padding:0 .4rem .8rem">{% include "core/partials/lang_switch.html" %}</div>
+    <div class="portal__me">
+      {% if operator.profile_picture %}<img class="avatar avatar--sm" src="{{ operator.profile_picture.url }}" alt="">{% else %}<span class="avatar avatar--sm">{% if operator %}{{ operator.full_name|initials }}{% else %}{{ user.username|slice:":2"|upper }}{% endif %}</span>{% endif %}
+      <div><strong>{% if operator %}{{ operator.full_name }}{% else %}{{ user.username }}{% endif %}</strong><a href="{% url 'operator_logout' %}">{% translate "Sign out" %}</a></div>
+    </div>
+  </aside>
+
+  <div>
+    <div class="portal-top">
+      <a class="brand" href="{% url 'home' %}"><img class="brand__mark" src="{% static 'core/img/icons/icon-192.png' %}" alt="" width="34" height="34"><span class="brand__name" style="font-size:1.05rem">{% if portal_admin %}Admin{% else %}Host portal{% endif %}</span></a>
+      <a href="{% url 'operator_logout' %}" style="color:#cfdcd4;font-size:.85rem">{% translate "Sign out" %}</a>
+    </div>
+    <main class="portal__main" id="portal-main">
+      {% block portal %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}
+
+{% block bottom_nav %}
+<nav class="portal-tabs" aria-label="{% translate 'Portal' %}">
+  {% if portal_admin %}
+  <a href="{% url 'admin_dashboard' %}" {% if nav == "overview" %}aria-current="page"{% endif %}><i class="bi bi-speedometer2"></i>{% translate "Overview" %}</a>
+  <a href="{% url 'console_bookings' %}" {% if nav == "bookings" %}aria-current="page"{% endif %}><i class="bi bi-calendar2-check"></i>{% translate "Bookings" %}</a>
+  <a href="{% url 'console_payouts' %}" {% if nav == "payouts" %}aria-current="page"{% endif %}><i class="bi bi-send-check"></i>{% translate "Payouts" %}</a>
+  <a href="{% url 'console_accounts' %}" {% if nav == "accounts" %}aria-current="page"{% endif %}><i class="bi bi-people"></i>{% translate "Accounts" %}</a>
+  <a href="{% url 'console_settings' %}" {% if nav == "settings" %}aria-current="page"{% endif %}><i class="bi bi-sliders"></i>{% translate "Settings" %}</a>
+  {% else %}
+  <a href="{% url 'operator_dashboard_view' %}" {% if nav == "dashboard" %}aria-current="page"{% endif %}><i class="bi bi-house"></i>{% translate "Today" %}</a>
+  <a href="{% url 'operator_storefronts' %}" {% if nav == "listings" %}aria-current="page"{% endif %}><i class="bi bi-shop"></i>{% translate "Listings" %}</a>
+  <a href="{% url 'operator_bookings' %}" {% if nav == "bookings" %}aria-current="page"{% endif %}><i class="bi bi-calendar2-check"></i>{% translate "Bookings" %}</a>
+  <a href="{% url 'operator_earnings_view' %}" {% if nav == "earnings" %}aria-current="page"{% endif %}><i class="bi bi-wallet2"></i>{% translate "Earnings" %}</a>
+  <a href="{% url 'operator_profile_edit' %}" {% if nav == "profile" %}aria-current="page"{% endif %}><i class="bi bi-person"></i>{% translate "Profile" %}</a>
+  {% endif %}
+</nav>
+{% endblock %}

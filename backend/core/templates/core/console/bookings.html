@@ -1,0 +1,23 @@
+{% extends "core/portal_base.html" %}
+{% load sdz %}
+{% block title %}Bookings · Admin{% endblock %}
+{% block portal %}
+<div class="portal__head"><div><h1>Bookings</h1><p>Cancelling from here always refunds the guest in full.</p></div></div>
+<form class="row mb-2" method="get" style="--gap:.5rem">
+  <input class="input" style="max-width:300px" type="search" name="q" value="{{ q }}" placeholder="Reference, guest, email, listing">
+  <nav class="segmented" style="flex-wrap:wrap"><a href="{% qs status='' page='' %}" {% if not state %}aria-current="true"{% endif %}>All</a>{% for s in "confirmed pending completed cancelled"|split_list:" " %}<a href="{% qs status=s page='' %}" {% if state == s %}aria-current="true"{% endif %}>{{ s|title }} · {{ counts|get_item:s|default:0 }}</a>{% endfor %}</nav>
+  <button class="btn btn--sm" type="submit"><i class="bi bi-search"></i>Search</button>
+</form>
+<section class="box"><div class="table-wrap"><table class="table">
+  <thead><tr><th>Booking</th><th>Guest</th><th>Listing</th><th>Visit</th><th>Status</th><th class="num">Paid</th><th></th></tr></thead>
+  <tbody>{% for b in page %}
+  <tr><td><span class="mono small">{{ b.reference }}</span><br><span class="small muted">{{ b.created_at|date:"j M, H:i" }}</span></td>
+  <td>{{ b.guest_name }}<br><span class="small muted">{{ b.guest_email|default:"" }}</span></td>
+  <td>{{ b.storefront.title|truncatechars:28 }}<br><span class="small muted">{{ b.storefront.operator.full_name }}</span></td>
+  <td>{{ b.booking_date|date:"j M Y" }}</td>
+  <td><span class="status status--{{ b.status }}">{{ b.get_status_display }}</span>{% if b.cancelled_by %}<br><span class="small muted">by {{ b.get_cancelled_by_display|lower }}</span>{% endif %}</td>
+  <td class="num">{% if b.payment %}{{ b.payment.gross_amount|default:b.payment.amount|money }}<br><span class="small muted">{{ b.payment.get_status_display }}</span>{% else %}—{% endif %}</td>
+  <td class="num">{% if b.status == "confirmed" or b.status == "pending" %}<form method="post" action="{% url 'console_booking_cancel' b.pk %}">{% csrf_token %}<input type="hidden" name="back" value="{{ request.get_full_path }}"><input type="hidden" name="reason" value="Cancelled by Smart Dzimbabwe support"><button class="btn btn--ghost btn--sm" style="--fg:var(--red)" type="submit" data-confirm="Cancel {{ b.reference }} and refund the guest in full?">Cancel &amp; refund</button></form>{% elif b.payment and b.payment.receipt_number %}<a class="small" href="{% url 'receipt' b.reference %}">Receipt</a>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="7" class="muted">No bookings match.</td></tr>{% endfor %}</tbody>
+</table></div><div class="box__body">{% include "core/partials/pager.html" %}</div></section>
+{% endblock %}

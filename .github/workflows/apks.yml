@@ -1,10 +1,11 @@
 name: Check and build APKs
 
-# Runs on every push (and by hand from the Actions tab): checks both
+# Runs on every push that changes an app (and by hand from the Actions tab): checks both
 # apps with `flutter analyze`, then builds a release APK of each. The APKs are
 # attached to the run under "Artifacts".
 on:
   push:
+    paths-ignore: ['backend/**', '.github/workflows/backend.yml', '**.md']
   workflow_dispatch:
     inputs:
       api_url:

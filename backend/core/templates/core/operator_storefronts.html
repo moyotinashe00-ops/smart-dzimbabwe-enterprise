@@ -1,0 +1,28 @@
+{% extends "core/portal_base.html" %}
+{% load i18n sdz %}
+{% block title %}Listings · Host portal{% endblock %}
+
+{% block portal %}
+<div class="portal__head">
+  <div><h1>{% translate "Listings" %}</h1><p>{% translate "Pause a listing to stop new bookings without losing its reviews." %}</p></div>
+  <a class="btn" href="{% url 'generate_storefront' operator.pk %}?restart=1"><i class="bi bi-mic-fill"></i>{% translate "New listing" %}</a>
+</div>
+
+{% for sf in storefronts %}
+<article class="listing-row{% if not sf.is_active %} is-paused{% endif %}">
+  <div class="listing-row__media">{% include "core/partials/media_or_pattern.html" with sf=sf %}</div>
+  <div>
+    <div class="row" style="--gap:.5rem">{% if sf.is_active %}<span class="status status--confirmed">{% translate "Live" %}</span>{% else %}<span class="status">{% translate "Paused" %}</span>{% endif %}<span class="chip chip--outline"><i class="bi {{ sf.service_type|service_icon }}"></i>{{ sf.service_type|service_short }}</span></div>
+    <h3>{{ sf.title }}</h3>
+    <span class="small muted">{{ sf.price|money }} / {{ sf|per_unit }} · {{ sf.n_bookings }} booking{{ sf.n_bookings|pluralize }} · {% if sf.review_count %}{{ sf.average_rating }} ★ ({{ sf.review_count }}){% else %}no reviews yet{% endif %}{% if not sf.image_url %} · <strong style="color:var(--gold-700)">{% translate "add a photo" %}</strong>{% endif %}</span>
+  </div>
+  <div class="row" style="--gap:.4rem;justify-content:flex-end">
+    <a class="btn btn--ghost btn--sm" href="{% url 'storefront_detail' sf.pk %}"><i class="bi bi-eye"></i>{% translate "View" %}</a>
+    <a class="btn btn--ghost btn--sm" href="{% url 'operator_edit_storefront' sf.pk %}"><i class="bi bi-pencil"></i>{% translate "Edit" %}</a>
+    <form method="post" action="{% url 'toggle_storefront_active' sf.pk %}">{% csrf_token %}<button class="btn btn--ghost btn--sm" type="submit">{% if sf.is_active %}<i class="bi bi-pause"></i>Pause{% else %}<i class="bi bi-play"></i>Publish{% endif %}</button></form>
+  </div>
+</article>
+{% empty %}
+<div class="box"><div class="box__body empty"><i class="bi bi-mic"></i><h2 class="mt-2" style="font-size:1.4rem">{% translate "Describe your first experience" %}</h2><p class="muted">{% translate "Record a voice note and we'll draft the listing for you." %}</p><a class="btn" href="{% url 'generate_storefront' operator.pk %}?restart=1">{% translate "Start" %}</a></div></div>
+{% endfor %}
+{% endblock %}

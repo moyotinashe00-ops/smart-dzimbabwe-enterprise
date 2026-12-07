@@ -1,0 +1,36 @@
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}Sign in · Operator Portal · Smart Dzimbabwe{% endblock %}
+{% block body_class %}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block bottom_nav %}{% endblock %}
+
+{% block content %}
+<div class="auth">
+  <div class="auth__art on-dark">
+    <img src="{% static 'core/img/destinations/matobo-hills-960.webp' %}" alt="">
+    <a class="brand" href="{% url 'home' %}"><img class="brand__mark" src="{% static 'core/img/icons/icon-192.png' %}" alt="" width="40" height="40"><span class="brand__name">{% translate "Smart Dzimbabwe" %}<span class="brand__sub">{% translate "Operator Portal" %}</span></span></a>
+    <div>
+      <span class="eyebrow">{% translate "For hosts, guides and artisans" %}</span>
+      <h2>{% translate "Your bookings and payouts, in one place." %}</h2>
+      <p>{% translate "See who's visiting, update your listings and follow every dollar to your phone." %}</p>
+    </div>
+  </div>
+  <div class="auth__form">
+    <div>
+      <div class="row mb-2" style="justify-content:flex-end">{% include "core/partials/lang_switch.html" with light=True %}</div>
+      <h1 style="font-size:var(--step-3)">{% translate "Sign in" %}</h1>
+      <p class="muted">{% url 'onboard_operator' as join_url %}{% blocktranslate %}New here? <a href="{{ join_url }}">Create a host account</a> — it takes two minutes.{% endblocktranslate %}</p>
+      <form method="post" class="panel mt-2" data-once>
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <div class="field"><label class="label" for="l-user">{% translate "Username" %}</label><input class="input" id="l-user" name="username" autocomplete="username" autocapitalize="none" required autofocus></div>
+        <div class="field"><label class="label" for="l-pass">{% translate "Password" %}</label><input class="input" id="l-pass" type="password" name="password" autocomplete="current-password" required></div>
+        <button class="btn btn--lg btn--block mt-3" type="submit"><span class="spinner"></span>{% translate "Sign in" %}</button>
+      </form>
+      <p class="small muted mt-2">{% translate "Forgot your password? Ask the platform team to reset it — have your registered phone number ready." %}</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

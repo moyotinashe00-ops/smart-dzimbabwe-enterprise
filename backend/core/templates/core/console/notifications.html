@@ -1,0 +1,10 @@
+{% extends "core/portal_base.html" %}
+{% block title %}Messages sent · Admin{% endblock %}
+{% block portal %}
+<div class="portal__head"><div><h1>Messages sent</h1><p>Every SMS and email the platform sends. SMS shows as “logged” until Africa's Talking credentials are set.</p></div></div>
+<nav class="segmented mb-2"><a href="?" {% if not channel %}aria-current="true"{% endif %}>All</a><a href="?channel=sms" {% if channel == "sms" %}aria-current="true"{% endif %}>SMS</a><a href="?channel=email" {% if channel == "email" %}aria-current="true"{% endif %}>Email</a></nav>
+<section class="box"><div class="table-wrap"><table class="table">
+  <thead><tr><th>When</th><th>Channel</th><th>To</th><th>Message</th><th>Status</th></tr></thead>
+  <tbody>{% for m in page %}<tr><td class="nowrap">{{ m.created_at|date:"j M, H:i" }}</td><td>{{ m.get_channel_display }}</td><td class="mono small">{{ m.to }}</td><td class="small">{% if m.subject %}<strong>{{ m.subject }}</strong><br>{% endif %}{{ m.body|truncatechars:140 }}</td><td><span class="status status--{% if m.status == 'failed' %}failed{% elif m.status == 'logged' %}pending{% else %}paid{% endif %}">{{ m.status|title }}</span>{% if m.error %}<br><span class="small muted">{{ m.error|truncatechars:60 }}</span>{% endif %}</td></tr>{% empty %}<tr><td colspan="5" class="muted">No messages yet.</td></tr>{% endfor %}</tbody>
+</table></div><div class="box__body">{% include "core/partials/pager.html" %}</div></section>
+{% endblock %}

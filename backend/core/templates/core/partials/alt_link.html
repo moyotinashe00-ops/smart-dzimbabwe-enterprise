@@ -1,0 +1,4 @@
+{% load static i18n sdz %}<a class="alt" href="{% url 'explore' %}?destination={{ alt.destination.slug }}">
+  <span class="alt__thumb">{% if alt.destination.image %}<img src="{% static alt.destination.image_small %}" alt="" loading="lazy">{% else %}<span class="pattern-art pattern-art--theme-{{ alt.destination|first_theme }}"><i class="bi bi-geo-alt"></i></span>{% endif %}</span>
+  <span><strong>{{ alt.destination.name }}</strong><span>{{ alt.load.level_label }} · {% blocktranslate with km=alt.distance_km %}{{ km }} km away{% endblocktranslate %}{% if alt.shared_themes %} · {{ alt.shared_themes|join:", " }}{% endif %}</span></span>
+</a>

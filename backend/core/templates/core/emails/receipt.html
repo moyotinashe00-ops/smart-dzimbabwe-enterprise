@@ -1,0 +1,36 @@
+{% load sdz %}<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Receipt {{ payment.receipt_number }}</title></head>
+<body style="margin:0;padding:0;background:#f1f4f0;font-family:Helvetica,Arial,sans-serif;color:#15201b">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f4f0;padding:24px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden">
+  <tr><td style="background:#0b2a20;padding:24px 28px;color:#ffffff">
+    <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#7fe0ad;font-weight:bold">&#10003; Paid</div>
+    <div style="font-family:Georgia,serif;font-size:26px;margin-top:4px">You're booked, {{ booking.guest_name|first_name }}.</div>
+    <div style="font-family:Menlo,monospace;font-size:13px;color:#f5cf74;margin-top:6px">{{ payment.receipt_number }} · {{ booking.reference }}</div>
+  </td></tr>
+  <tr><td style="height:6px;background:#e9a81e"></td></tr>
+  <tr><td style="padding:24px 28px">
+    <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#1c6b4c;font-weight:bold">{% if destination %}{{ destination.name }}{% else %}{{ operator.location }}{% endif %}</div>
+    <div style="font-family:Georgia,serif;font-size:20px;margin:4px 0 16px">{{ storefront.title }}</div>
+    <table role="presentation" width="100%" style="font-size:14px;line-height:1.6">
+      <tr><td style="color:#59524a">Date</td><td align="right"><b>{{ booking.booking_date|date:"D j M Y" }}</b></td></tr>
+      <tr><td style="color:#59524a">Guests</td><td align="right"><b>{{ booking.num_people }}</b></td></tr>
+      <tr><td style="color:#59524a">Host</td><td align="right"><b>{{ operator.full_name }}</b>{% if operator.phone_number %}<br>{{ operator.phone_number }}{% endif %}</td></tr>
+      <tr><td style="color:#59524a">Paid with</td><td align="right"><b>{{ payment.method|method_label }}</b></td></tr>
+      <tr><td style="border-top:2px solid #0b2a20;padding-top:10px;font-weight:bold">Total paid</td><td align="right" style="border-top:2px solid #0b2a20;padding-top:10px;font-weight:bold;font-size:18px">{{ payment.gross_amount|money }}</td></tr>
+    </table>
+  </td></tr>
+  <tr><td style="padding:0 28px 24px">
+    <div style="font-weight:bold;font-size:14px;margin-bottom:8px">Where your money went</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;line-height:1.8">
+      {% for l in split_lines %}<tr><td>{{ l.label }}</td><td align="right" style="font-family:Menlo,monospace">{{ l.amount|money }}</td></tr>{% endfor %}
+    </table>
+  </td></tr>
+  <tr><td style="padding:0 28px 28px" align="center">
+    <a href="{{ receipt_url }}" style="display:inline-block;background:#14513a;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:999px">View or print your receipt</a>
+    <div style="font-size:12px;color:#59524a;margin-top:14px">Show this receipt on arrival. Your host can verify it at {{ verify_url }}</div>
+  </td></tr>
+</table>
+<div style="font-size:11px;color:#8c8374;margin-top:16px">Smart Dzimbabwe Enterprise · Harare, Zimbabwe</div>
+</td></tr></table>
+</body></html>

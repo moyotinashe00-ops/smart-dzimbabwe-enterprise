@@ -1,0 +1,114 @@
+{
+  "name": "Smart Dzimbabwe Enterprise",
+  "short_name": "SmartDzim",
+  "description": "Book homestays, guides, artisans and cultural experiences straight from rural Zimbabwe's communities — powered by voice onboarding and mobile money.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbf7ef",
+  "theme_color": "#0f3d21",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "categories": ["travel", "tourism", "business"],
+  "lang": "en",
+  "dir": "ltr",
+  "screenshots": [
+    {
+      "src": "/static/core/img/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "/static/core/img/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ],
+  "icons": [
+    {
+      "src": "/static/core/img/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/core/img/icons/icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/static/core/img/icons/icon-384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/core/img/icons/icon-384-maskable.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/static/core/img/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/core/img/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/static/core/img/icons/icon.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Explore Experiences",
+      "short_name": "Explore",
+      "description": "Browse community tourism experiences across Zimbabwe",
+      "url": "/explore/",
+      "icons": [
+        {
+          "src": "/static/core/img/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Operator Dashboard",
+      "short_name": "My Listings",
+      "description": "Manage your storefronts and bookings",
+      "url": "/operator/dashboard/",
+      "icons": [
+        {
+          "src": "/static/core/img/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Book Experience",
+      "short_name": "Book",
+      "description": "Search and book tourism experiences",
+      "url": "/explore/",
+      "icons": [
+        {
+          "src": "/static/core/img/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

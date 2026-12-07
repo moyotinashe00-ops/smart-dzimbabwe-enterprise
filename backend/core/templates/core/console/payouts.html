@@ -1,0 +1,32 @@
+{% extends "core/portal_base.html" %}
+{% load sdz %}
+{% block title %}Host payouts · Admin{% endblock %}
+{% block portal %}
+<div class="portal__head">
+  <div><h1>Host payouts</h1><p>{% if settings_obj.instant_payouts %}Hosts are paid automatically the moment a guest pays{% if settings_obj.payout_hold_hours %}, after a {{ settings_obj.payout_hold_hours }}-hour hold{% endif %}{% else %}Automatic payouts are off — use the run button or batches{% endif %}, through <strong>{{ settings_obj.get_payout_provider_display }}</strong>. Balances under {{ min_payout|money }} wait for the next booking.</p></div>
+  <form method="post" action="{% url 'console_payouts_run' %}">{% csrf_token %}<button class="btn btn--gold" type="submit"><i class="bi bi-send"></i>Pay everyone who's due</button></form>
+</div>
+<div class="kpis">
+  <div class="kpi kpi--dark"><div class="kpi__label">Paid to hosts</div><div class="kpi__value">{{ paid_total|money }}</div></div>
+  <div class="kpi"><div class="kpi__label">Hosts waiting</div><div class="kpi__value">{{ pending_rows|length }}</div></div>
+  <div class="kpi"><div class="kpi__label">Failed transfers</div><div class="kpi__value">{{ failed|length }}</div></div>
+  <div class="kpi"><div class="kpi__label">Manual batches open</div><div class="kpi__value">{{ manual_open }}</div></div>
+</div>
+<div class="cols">
+  <section class="box"><div class="box__head"><h2>Waiting to be paid</h2>{% if pending_rows %}<form method="post" action="{% url 'admin_create_batch' %}">{% csrf_token %}<button class="btn btn--ghost btn--sm" type="submit" title="For manual sending">Make manual batch</button></form>{% endif %}</div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Host</th><th>Wallet</th><th class="num">Items</th><th class="num">Owed</th><th></th></tr></thead><tbody>
+    {% for r in pending_rows %}<tr><td><a href="{% url 'console_account' r.operator_id %}">{{ r.operator__full_name }}</a></td><td class="small">{{ r.operator__payout_method|method_label }} <span class="mono">{{ r.operator__payout_number|default:r.operator__phone_number }}</span></td><td class="num">{{ r.entries }}</td><td class="num"><strong>{{ r.total|money }}</strong>{% if r.total < 0 %}<br><span class="small muted">recovering a refund</span>{% elif r.total < min_payout %}<br><span class="small muted">below minimum</span>{% endif %}</td><td class="num">{% if r.total >= min_payout %}<form method="post" action="{% url 'console_payouts_run' %}">{% csrf_token %}<input type="hidden" name="operator_id" value="{{ r.operator_id }}"><button class="btn btn--sm" type="submit">Pay now</button></form>{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="5" class="muted">Every host is paid up.</td></tr>{% endfor %}</tbody></table></div>
+  </section>
+  <div class="stack">
+    <section class="box"><div class="box__head"><h2>Failed — retrying automatically</h2></div>
+      <ul class="mini-list">{% for e in failed %}<li><i class="bi bi-exclamation-triangle" style="color:var(--red)"></i><div style="flex:1"><strong>{{ e.operator.full_name }}</strong> · {{ e.amount|money }}<br><span class="small muted">{{ e.last_error|truncatechars:70 }} · try {{ e.attempts }}{% if e.next_attempt_at %}, next {{ e.next_attempt_at|date:"H:i" }}{% endif %}</span></div></li>{% empty %}<li class="small muted">No failed transfers.</li>{% endfor %}</ul></section>
+    <section class="box"><div class="box__head"><h2>Refund recoveries</h2></div>
+      <ul class="mini-list">{% for e in adjustments %}<li><div style="flex:1"><strong>{{ e.operator.full_name }}</strong><br><span class="small muted">{{ e.note }}</span></div><span class="mono">{{ e.amount|money }}</span></li>{% empty %}<li class="small muted">None. When a guest is refunded after the host was paid, the host's share is taken from their next payout.</li>{% endfor %}</ul></section>
+  </div>
+</div>
+<section class="box mt-3"><div class="box__head"><h2>Transfers &amp; batches</h2></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Reference</th><th>Created</th><th class="num">Items</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>
+  {% for b in batches %}<tr><td><a class="mono" href="{% url 'admin_payout_batch' b.reference %}">{{ b.reference }}</a></td><td>{{ b.created_at|date:"j M, H:i" }}</td><td class="num">{{ b.entry_count }}</td><td class="num">{{ b.total_amount|money }}</td><td><span class="status status--{{ b.status }}">{{ b.get_status_display }}</span></td></tr>{% empty %}<tr><td colspan="5" class="muted">No transfers yet.</td></tr>{% endfor %}
+  </tbody></table></div></section>
+{% endblock %}

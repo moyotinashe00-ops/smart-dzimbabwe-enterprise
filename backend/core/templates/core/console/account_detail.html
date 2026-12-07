@@ -1,0 +1,31 @@
+{% extends "core/portal_base.html" %}
+{% load sdz %}
+{% block title %}{{ op.full_name }} · Accounts{% endblock %}
+{% block portal %}
+<div class="portal__head">
+  <div><a class="small" href="{% url 'console_accounts' %}"><i class="bi bi-arrow-left"></i> Accounts</a><h1>{{ op.full_name }}</h1><p>{{ op.user.username|default:"No login" }} · joined {{ op.created_at|date:"j M Y" }}{% if op.verified_at %} · verified {{ op.verified_at|date:"j M Y" }}{% endif %}</p></div>
+  <form method="post" action="{% url 'console_reset_password' op.pk %}">{% csrf_token %}<button class="btn btn--ghost" type="submit" data-confirm="Set a new temporary password for {{ op.full_name }}?"><i class="bi bi-key"></i>Reset password</button></form>
+</div>
+<div class="kpis">
+  <div class="kpi kpi--dark"><div class="kpi__label">Owed now</div><div class="kpi__value">{{ owed|money }}</div></div>
+  <div class="kpi"><div class="kpi__label">Paid out</div><div class="kpi__value">{{ paid|money }}</div></div>
+  <div class="kpi"><div class="kpi__label">Listings</div><div class="kpi__value">{{ storefronts|length }}</div></div>
+</div>
+<div class="cols">
+  <form class="panel" method="post">{% csrf_token %}
+    <h2>Profile &amp; status</h2>
+    <div class="form-grid">
+      {% for f in form %}{% if f.name != "is_verified" and f.name != "is_active" %}<div class="field"><label class="label" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% for e in f.errors %}<span class="hint" style="color:var(--red)">{{ e }}</span>{% endfor %}</div>{% endif %}{% endfor %}
+    </div>
+    <label class="check mt-2">{{ form.is_verified }}Verified — ID and payout wallet checked</label>
+    <label class="check mt-1">{{ form.is_active }}Active — unticking hides all their listings and blocks sign-in</label>
+    <button class="btn mt-2" type="submit" name="save" value="1">Save account</button>
+  </form>
+  <div class="stack">
+    <section class="box"><div class="box__head"><h2>Listings</h2></div>
+      <ul class="mini-list">{% for sf in storefronts %}<li><span class="thumb">{% include "core/partials/media_or_pattern.html" with sf=sf %}</span><div style="flex:1"><a href="{% url 'storefront_detail' sf.pk %}">{{ sf.title }}</a><br><span class="small muted">{{ sf.price|money }} · {{ sf.n }} bookings</span></div>{% if sf.is_active and sf.is_approved %}<span class="status status--confirmed">Live</span>{% elif not sf.is_approved %}<span class="status status--pending">In review</span>{% else %}<span class="status">Paused</span>{% endif %}</li>{% empty %}<li class="muted small">No listings.</li>{% endfor %}</ul></section>
+    <section class="box"><div class="box__head"><h2>Recent money</h2></div>
+      <ul class="mini-list">{% for e in recent_ledger %}<li><div style="flex:1"><span class="mono small">{{ e.payment.booking.reference }}</span> · {{ e.get_kind_display }}<br><span class="small muted">{{ e.created_at|date:"j M" }}{% if e.last_error %} · {{ e.last_error|truncatechars:50 }}{% endif %}</span></div><span class="mono">{{ e.amount|money }}</span><span class="status status--{{ e.status }}">{{ e.get_status_display }}</span></li>{% empty %}<li class="muted small">Nothing yet.</li>{% endfor %}</ul></section>
+  </div>
+</div>
+{% endblock %}

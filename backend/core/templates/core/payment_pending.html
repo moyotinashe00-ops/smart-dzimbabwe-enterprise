@@ -1,0 +1,63 @@
+{% extends "core/base.html" %}
+{% load i18n sdz %}
+{% block title %}Approve the payment on your phone · Smart Dzimbabwe{% endblock %}
+{% block body_class %}{% endblock %}
+{% block bottom_nav %}{% endblock %}
+
+{% block content %}
+<section class="wrap approve" data-poll="{% url 'paynow-status' payment.reference %}" data-done="{% url 'booking_confirmation' booking.pk %}" data-retry="{% url 'checkout' booking.pk %}">
+  <ol class="steps" style="justify-content:center"><li class="is-done"><i class="bi bi-check-circle-fill"></i>{% translate "Details" %}</li><li class="is-current">{% translate "Payment" %}</li><li>{% translate "Receipt" %}</li></ol>
+  <div class="phone-pulse" data-icon><i class="bi bi-phone-vibrate"></i></div>
+  <h1 style="font-size:var(--step-3)" data-heading>{% if payment.method == "card" %}{% translate "Finishing your card payment" %}{% else %}{% translate "Check your phone" %}{% endif %}</h1>
+  <p class="lede" style="margin-inline:auto" data-message>
+    {% if payment.method == "card" %}{% translate "We're confirming your payment with Paynow." %}{% else %}{% blocktranslate with amount=payment.amount|money method=payment.method|method_label %}Approve <strong>{{ amount }}</strong> on {{ method }}. Enter your PIN when the prompt appears.{% endblocktranslate %}{% if phone_tail %} {% blocktranslate with tail=phone_tail %}(number ending <span class="mono">{{ tail }}</span>){% endblocktranslate %}{% endif %}{% endif %}
+  </p>
+  <p class="approve__status" data-status><span class="dots"><i></i><i></i><i></i></span>{% translate "Waiting for approval" %}</p>
+  <div class="panel mt-3" style="text-align:left">
+    <dl class="kv">
+      <div><dt>{% translate "Booking" %}</dt><dd class="mono">{{ booking.reference }}</dd></div>
+      <div><dt>{% translate "Experience" %}</dt><dd>{{ booking.storefront.title }}</dd></div>
+      <div><dt>{% translate "Amount" %}</dt><dd>{{ payment.amount|money }}</dd></div>
+    </dl>
+  </div>
+  <div class="row mt-3" style="justify-content:center" data-actions hidden>
+    <a class="btn" href="{% url 'checkout' booking.pk %}"><i class="bi bi-arrow-repeat"></i>{% translate "Try again" %}</a>
+    <a class="btn btn--ghost" href="{% url 'checkout' booking.pk %}">{% translate "Use a different method" %}</a>
+  </div>
+  <p class="small muted mt-3">{% blocktranslate with method=payment.method|method_label %}No prompt after a minute? Check that the number is registered for {{ method }} and has enough balance, then try again.{% endblocktranslate %}</p>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function () {
+  var root = document.querySelector("[data-poll]");
+  if (!root) return;
+  var url = root.dataset.poll, tries = 0, max = 60;
+  var status = root.querySelector("[data-status]");
+  var fail = function (msg) {
+    root.querySelector("[data-heading]").textContent = "The payment didn't go through";
+    root.querySelector("[data-message]").textContent = msg;
+    status.innerHTML = '<i class="bi bi-x-circle-fill" style="color:var(--red)"></i>Not paid';
+    root.querySelector("[data-icon]").innerHTML = '<i class="bi bi-x-lg"></i>';
+    root.querySelector("[data-actions]").hidden = false;
+  };
+  var tick = function () {
+    tries += 1;
+    fetch(url, { headers: { "Accept": "application/json" } }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.status === "success") {
+        status.innerHTML = '<i class="bi bi-check-circle-fill" style="color:var(--msasa)"></i>Paid — opening your receipt';
+        window.location.href = root.dataset.done;
+      } else if (d.status === "failed") {
+        fail("It was declined or cancelled. You haven't been charged. You can try again or choose another way to pay.");
+      } else if (tries >= max) {
+        fail("We didn't hear back in time. If money left your account, your receipt will be emailed once Paynow confirms it.");
+      } else {
+        setTimeout(tick, tries < 10 ? 3000 : 5000);
+      }
+    }).catch(function () { setTimeout(tick, 5000); });
+  };
+  setTimeout(tick, 2500);
+})();
+</script>
+{% endblock %}

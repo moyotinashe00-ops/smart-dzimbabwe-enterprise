@@ -1,0 +1,135 @@
+{% load static i18n %}{% get_current_language as LANG %}<!DOCTYPE html>
+<html lang="{{ LANG }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}Smart Dzimbabwe — community tourism across Zimbabwe{% endblock %}</title>
+<meta name="description" content="{% block description %}Book homestays, guides, artisans and cultural experiences directly from Zimbabwe's communities. Pay by EcoCash, OneMoney, InnBucks or card.{% endblock %}">
+<meta name="theme-color" content="#0b2a20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Smart Dzimbabwe">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Smart Dzimbabwe">
+<meta property="og:title" content="{% block og_title %}Smart Dzimbabwe — Zimbabwe, hosted by the people who live here{% endblock %}">
+<meta property="og:description" content="Homestays, guides, artisans and cultural experiences, booked directly with Zimbabwe's communities.">
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% block og_image %}{% static 'core/img/falls-poster-800.webp' %}{% endblock %}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="{% static 'core/manifest.json' %}">
+<link rel="icon" type="image/png" href="{% static 'core/img/icons/favicon-64.png' %}">
+<link rel="apple-touch-icon" href="{% static 'core/img/icons/apple-touch-icon.png' %}">
+<link rel="preload" href="{% static 'core/vendor/fonts/young-serif-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'core/vendor/fonts/hanken-grotesk-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'core/vendor/fonts/fonts.css' %}">
+<link rel="stylesheet" href="{% static 'core/vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
+<link rel="stylesheet" href="{% static 'core/css/app.css' %}">
+{% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}has-bottom-nav{% endblock %}">
+<a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
+
+{% block header %}
+{% with url_name=request.resolver_match.url_name %}
+<header class="site-header{% block header_class %}{% endblock %}" data-header>
+  <div class="wrap nav">
+    <a class="brand" href="{% url 'home' %}" aria-label="{% translate 'Smart Dzimbabwe home' %}">
+      <img class="brand__mark" src="{% static 'core/img/icons/icon-192.png' %}" alt="" width="40" height="40">
+      <span class="brand__name">{% translate "Smart Dzimbabwe" %}<span class="brand__sub">{% translate "Community tourism" %}</span></span>
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle><i class="bi bi-list" aria-hidden="true"></i><span class="visually-hidden">{% translate "Menu" %}</span></button>
+    <ul class="nav__links" id="site-nav">
+      <li><a href="{% url 'explore' %}" {% if url_name == 'explore' %}aria-current="page"{% endif %}>{% translate "Explore" %}</a></li>
+      <li><a href="{% url 'explore' %}?view=map">{% translate "Map" %}</a></li>
+      <li><a href="{% url 'about' %}" {% if url_name == 'about' %}aria-current="page"{% endif %}>{% translate "How it works" %}</a></li>
+      <li><a href="{% url 'manage_booking' %}" {% if url_name == 'manage_booking' or url_name == 'booking_manage' %}aria-current="page"{% endif %}>{% translate "My booking" %}</a></li>
+      {% if is_platform_admin %}<li><a href="{% url 'admin_dashboard' %}">{% translate "Dashboard" %}</a></li>{% endif %}
+    </ul>
+    <div class="nav__cta">
+      {% include "core/partials/lang_switch.html" %}
+      {% if current_operator %}
+        <a class="btn btn--gold btn--sm" href="{% url 'operator_dashboard_view' %}"><i class="bi bi-grid-1x2"></i>{% translate "Host portal" %}</a>
+      {% elif user.is_authenticated %}
+        <a class="btn btn--ghost btn--sm on-dark" href="{% url 'logout' %}" style="--fg:#fff;--bd:rgba(255,255,255,.35)">{% translate "Sign out" %}</a>
+      {% else %}
+        <a class="btn btn--gold btn--sm" href="{% url 'onboard_operator' %}"><i class="bi bi-mic"></i>{% translate "Become a host" %}</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+{% endwith %}
+{% endblock %}
+
+{% if platform.announcement %}<div class="announce" role="status"><i class="bi bi-megaphone"></i>{{ platform.announcement }}</div>{% endif %}
+{% include "core/partials/messages.html" %}
+
+<main id="main">{% block content %}{% endblock %}</main>
+
+{% block footer %}
+<footer class="site-footer">
+  <div class="frieze" aria-hidden="true"></div>
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="{% url 'home' %}"><img class="brand__mark" src="{% static 'core/img/icons/icon-192.png' %}" alt="" width="40" height="40"><span class="brand__name">{% translate "Smart Dzimbabwe" %}</span></a>
+      <p class="mt-2" style="max-width:40ch">{% translate "Book directly with Zimbabwe's homestay hosts, guides and artisans. Every receipt shows how your money was split." %}</p>
+      <div class="paylogos mt-2">
+        <img src="{% static 'core/img/icons/payicons/ecocash.png' %}" alt="{% translate 'EcoCash' %}" loading="lazy">
+        <img src="{% static 'core/img/icons/payicons/onemoney.png' %}" alt="{% translate 'OneMoney' %}" loading="lazy">
+        <img src="{% static 'core/img/icons/payicons/innbucks.png' %}" alt="{% translate 'InnBucks' %}" loading="lazy">
+        <img src="{% static 'core/img/icons/payicons/visa.png' %}" alt="{% translate 'Visa' %}" loading="lazy">
+        <img src="{% static 'core/img/icons/payicons/mastercard.png' %}" alt="{% translate 'Mastercard' %}" loading="lazy">
+        <img src="{% static 'core/img/icons/payicons/zimswitch.png' %}" alt="{% translate 'ZimSwitch' %}" loading="lazy">
+      </div>
+    </div>
+    <div>
+      <h4>{% translate "Travel" %}</h4>
+      <ul>
+        <li><a href="{% url 'explore' %}">{% translate "All experiences" %}</a></li>
+        <li><a href="{% url 'explore' %}?crowd=quiet">{% translate "Quiet places this month" %}</a></li>
+        <li><a href="{% url 'explore' %}?type=homestay">{% translate "Homestays" %}</a></li>
+        <li><a href="{% url 'manage_booking' %}">{% translate "Manage or cancel a booking" %}</a></li>
+        <li><a href="{% url 'legal' 'cancellations' %}">{% translate "Cancellations &amp; refunds" %}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>{% translate "Hosts" %}</h4>
+      <ul>
+        <li><a href="{% url 'onboard_operator' %}">{% translate "List your experience" %}</a></li>
+        <li><a href="{% url 'operator_login' %}">{% translate "Host sign in" %}</a></li>
+        <li><a href="{% url 'about' %}#money">{% translate "How payouts work" %}</a></li>
+        <li><a href="{% url 'legal' 'host-agreement' %}">{% translate "Host agreement" %}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>{% translate "Platform" %}</h4>
+      <ul>
+        <li><a href="{% url 'about' %}">{% translate "How it works" %}</a></li>
+        <li><a href="{% url 'about' %}#fair-ranking">{% translate "Fair ranking" %}</a></li>
+        <li><a href="{% url 'legal' 'terms' %}">{% translate "Terms of service" %}</a></li>
+        <li><a href="{% url 'legal' 'privacy' %}">{% translate "Privacy policy" %}</a></li>
+        <li><a href="/api/destinations/load/">{% translate "Open crowd data (API)" %}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>&copy; {% now "Y" %} Smart Dzimbabwe Enterprise · Team Intellix Coders, Harare Institute of Technology</span>
+    <span>{% translate "Prices in USD · Harare time" %} · {% if platform %}<a href="mailto:{{ platform.support_email }}">{{ platform.support_email }}</a> · {{ platform.support_phone }}{% endif %}</span>
+  </div>
+</footer>
+{% endblock %}
+
+{% block bottom_nav %}
+{% with url_name=request.resolver_match.url_name %}
+<nav class="bottom-nav" aria-label="{% translate 'Main' %}">
+  <a href="{% url 'home' %}" {% if url_name == 'home' %}aria-current="page"{% endif %}><i class="bi bi-house"></i>{% translate "Home" %}</a>
+  <a href="{% url 'explore' %}" {% if url_name == 'explore' %}aria-current="page"{% endif %}><i class="bi bi-compass"></i>{% translate "Explore" %}</a>
+  <a href="{% url 'manage_booking' %}"><i class="bi bi-ticket-perforated"></i>{% translate "My trip" %}</a>
+  {% if current_operator %}<a href="{% url 'operator_dashboard_view' %}"><i class="bi bi-grid-1x2"></i>{% translate "Portal" %}</a>{% else %}<a href="{% url 'onboard_operator' %}"><i class="bi bi-mic"></i>{% translate "Host" %}</a>{% endif %}
+</nav>
+{% endwith %}
+{% endblock %}
+
+<div class="offline" data-offline role="status"><i class="bi bi-wifi-off"></i>{% translate "You're offline — showing saved pages." %}</div>
+<script src="{% static 'core/js/app.js' %}" defer></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

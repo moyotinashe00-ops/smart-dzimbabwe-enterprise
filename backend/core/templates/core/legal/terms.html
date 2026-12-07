@@ -1,0 +1,32 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}Terms of service · Smart Dzimbabwe{% endblock %}
+{% block content %}
+<section class="explore-head on-dark"><div class="wrap--narrow" style="max-width:820px">
+  <span class="eyebrow">{% translate "Legal" %}</span>
+  <h1 style="font-size:var(--step-3)">Terms of service</h1>
+  <p style="color:#b9c8bf;margin:0">{% translate "Last updated" %} {{ updated }}</p>
+</div></section>
+<div class="wrap--narrow section--tight legal" style="max-width:820px">
+  {% get_current_language as LANG %}{% if LANG != "en" %}<div class="callout callout--falls mb-3"><i class="bi bi-translate"></i><div><p>{% translate "This page is shown in English. The English version is the one that applies." %}</p></div></div>{% endif %}
+  <nav class="segmented mb-3" style="flex-wrap:wrap"><a href="{% url 'legal' 'terms' %}" {% if slug == "terms" %}aria-current="true"{% endif %}>{% translate "Terms" %}</a><a href="{% url 'legal' 'privacy' %}" {% if slug == "privacy" %}aria-current="true"{% endif %}>{% translate "Privacy" %}</a><a href="{% url 'legal' 'cancellations' %}" {% if slug == "cancellations" %}aria-current="true"{% endif %}>{% translate "Cancellations & refunds" %}</a><a href="{% url 'legal' 'host-agreement' %}" {% if slug == "host-agreement" %}aria-current="true"{% endif %}>{% translate "Host agreement" %}</a></nav>
+<h2>1. Who we are</h2>
+<p>Smart Dzimbabwe Enterprise (“Smart Dzimbabwe”, “we”) runs a marketplace that connects travellers (“guests”) with community tourism operators in Zimbabwe (“hosts”) — homestays, guides, artisans and cultural experiences. We are not the provider of the experiences; each host is responsible for the experience they list.</p>
+<h2>2. Booking</h2>
+<p>A booking is confirmed only once payment succeeds and you receive a receipt with a booking reference (SDZ-…). Prices are in US dollars and include all platform fees. You must give accurate contact details and be at least 18 to book, or book with a parent or guardian.</p>
+<h2>3. Payment</h2>
+<p>Payments are processed by Paynow and the mobile-money operators (EcoCash, OneMoney, InnBucks) or card networks. We never see your PIN or full card number. Each receipt shows how your payment was divided between your host, the community levy, payment processing and the platform.</p>
+<h2>4. Cancellations and refunds</h2>
+<p>You can cancel from <a href="{% url 'manage_booking' %}">Manage booking</a>. Refunds follow the <a href="{% url 'legal' 'cancellations' %}">cancellation policy</a> and are returned to the account you paid with. If a host or the platform cancels, you get a full refund.</p>
+<h2>5. Your conduct</h2>
+<p>Respect your host, their community, sacred and heritage sites, wildlife and local laws. Hosts may end a visit if a guest puts people, animals or property at risk; no refund is due in that case.</p>
+<h2>6. Reviews</h2>
+<p>Reviews must describe a genuine experience. We use automated moderation and staff review to remove spam, abuse and content that breaks the law. A “verified stay” badge appears only when the review is linked to a real booking reference.</p>
+<h2>7. Liability</h2>
+<p>Hosts are responsible for the safety and quality of their experiences. To the extent permitted by Zimbabwean law, our liability to you is limited to the amount you paid for the booking concerned. Nothing in these terms limits rights you have under the Consumer Protection Act or other law that cannot be excluded.</p>
+<h2>8. Changes and governing law</h2>
+<p>We may update these terms; the version in force when you book applies to that booking. These terms are governed by the laws of Zimbabwe.</p>
+
+  <p class="small muted mt-4">Questions: <a href="mailto:{{ policy.support_email }}">{{ policy.support_email }}</a> · {{ policy.support_phone }}</p>
+</div>
+{% endblock %}

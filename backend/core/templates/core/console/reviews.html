@@ -1,0 +1,15 @@
+{% extends "core/portal_base.html" %}
+{% load sdz %}
+{% block title %}Reviews · Admin{% endblock %}
+{% block portal %}
+<div class="portal__head"><div><h1>Reviews</h1><p>The AI moderator holds back spam and abuse. Check what it flagged.</p></div></div>
+<nav class="segmented mb-2"><a href="?show=flagged" {% if show == "flagged" %}aria-current="true"{% endif %}>Flagged · {{ flagged }}</a><a href="?show=all" {% if show == "all" %}aria-current="true"{% endif %}>All reviews</a></nav>
+<section class="box">{% for r in page %}
+  <article class="review" style="padding:1rem 1.25rem">
+    <div class="review__head"><span class="avatar avatar--sm">{{ r.guest_name|initials }}</span><div><strong>{{ r.guest_name|default:"Guest" }}</strong><small>{{ r.created_at|date:"j M Y" }} · <a href="{% url 'storefront_detail' r.storefront_id %}">{{ r.storefront.title }}</a>{% if r.is_verified_guest %} · verified stay{% endif %}</small></div><span style="margin-left:auto">{{ r.rating|stars }}</span></div>
+    <p>{{ r.comment|default:"(no text)" }}</p>
+    <form method="post" class="row mt-1" style="--gap:.4rem">{% csrf_token %}<input type="hidden" name="id" value="{{ r.pk }}">{% if r.ai_flagged_spam %}<span class="chip chip--red"><i class="bi bi-flag"></i>Flagged</span><button class="btn btn--sm" name="action" value="publish">Publish</button>{% endif %}<button class="btn btn--ghost btn--sm" style="--fg:var(--red)" name="action" value="delete" data-confirm="Delete this review permanently?">Delete</button></form>
+  </article>
+{% empty %}<div class="box__body empty"><i class="bi bi-check2-circle"></i><p class="muted mt-1 mb-0">Nothing waiting for review.</p></div>{% endfor %}
+<div class="box__body">{% include "core/partials/pager.html" %}</div></section>
+{% endblock %}

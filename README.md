@@ -1,4 +1,14 @@
-# Smart Dzimbabwe — Mobile Apps
+# Smart Dzimbabwe
+
+Community tourism for Zimbabwe: a website and backend, and two phone apps.
+
+| Folder | What it is |
+|---|---|
+| `backend/` | The Django website and API (bookings, Paynow, host payouts, crowd-aware ranking, staff console). See `backend/README.md`. First built in github.com/Chiby77/smart-dzimbabwe-prototype. |
+| `traveler_app/` | Flutter app for guests |
+| `operator_app/` | Flutter app for hosts and platform staff |
+
+## The apps
 
 Two separate Flutter apps that share the website's design: night and msasa
 greens, mist background, gold accent and the gold zigzag frieze; Young Serif

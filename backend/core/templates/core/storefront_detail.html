@@ -1,0 +1,224 @@
+{% extends "core/base.html" %}
+{% load static i18n sdz %}
+{% block title %}{{ storefront.title }} — {% if destination %}{{ destination.name }}{% else %}{{ operator.location }}{% endif %} · Smart Dzimbabwe{% endblock %}
+{% block description %}{{ storefront.description|truncatechars:155 }}{% endblock %}
+{% block og_title %}{{ storefront.title }} · Smart Dzimbabwe{% endblock %}
+{% block body_class %}has-bottom-nav has-mobile-book{% endblock %}
+
+{% block content %}
+<section class="listing-top">
+  <div class="wrap">
+    <ol class="crumbs">
+      <li><a href="{% url 'explore' %}">{% translate "Explore" %}</a></li>
+      {% if destination %}<li><a href="{% url 'explore' %}?destination={{ destination.slug }}">{{ destination.name }}</a></li>{% endif %}
+      <li aria-current="page">{{ storefront.title|truncatechars:40 }}</li>
+    </ol>
+    {% if not storefront.is_active %}<div class="callout mb-2"><i class="bi bi-pause-circle"></i><div><h3>{% translate "This listing is paused" %}</h3><p>{% translate "Only you can see it. Guests can't book until you publish it again." %}</p></div></div>{% endif %}
+    <div class="listing-title">
+      <div>
+        <span class="chip"><i class="bi {{ service_icon }}"></i>{{ storefront.get_service_type_display }}</span>
+        <h1>{{ storefront.title }}</h1>
+        <div class="listing-sub">
+          <span><i class="bi bi-geo-alt"></i> {% if destination %}{{ destination.name }}, {{ destination.province }}{% else %}{{ operator.location }}{% endif %}</span>
+          {% if storefront.review_count %}<a class="rating" href="#reviews" style="text-decoration:none;color:inherit"><i class="bi bi-star-fill"></i>{{ storefront.average_rating }} · {% blocktranslate count n=storefront.review_count %}{{ n }} review{% plural %}{{ n }} reviews{% endblocktranslate %}</a>{% endif %}
+          {% include "core/partials/crowd.html" with load=load %}
+        </div>
+      </div>
+      <div class="row" style="--gap:.5rem">
+        <button class="btn btn--ghost btn--sm" type="button" data-share data-title="{{ storefront.title }}"><i class="bi bi-share"></i>{% translate "Share" %}</button>
+      </div>
+    </div>
+
+    {% with photos=storefront.all_photos %}
+    {% if photos or storefront.video_url %}
+    <div class="bento {% if photos|length == 1 and not storefront.video_url %}bento--1{% elif photos|length == 1 or photos|length == 2 and not storefront.video_url %}bento--2{% elif photos|length == 2 or photos|length == 3 and not storefront.video_url %}bento--3{% endif %}">
+      {% for p in photos|slice:":4" %}
+      <button type="button" data-lightbox-index="{{ forloop.counter0 }}" aria-label="Open photo {{ forloop.counter }} of {{ photos|length }}">
+        <img src="{{ p }}" alt="{{ storefront.title }} — photo {{ forloop.counter }}" {% if not forloop.first %}loading="lazy"{% endif %}>
+        {% if forloop.last and photos|length > 4 %}<span class="chip chip--glass bento__more"><i class="bi bi-images"></i>{% blocktranslate with n=photos|length|add:"-4" %}+{{ n }} more{% endblocktranslate %}</span>{% endif %}
+      </button>
+      {% endfor %}
+      {% if storefront.video_url %}
+      <div style="cursor:default">
+        <span class="chip chip--glass bento__video-badge"><i class="bi bi-camera-video"></i>{% translate "Host video" %}</span>
+        <video src="{{ storefront.video_url }}" controls preload="metadata" playsinline {% if photos %}poster="{{ photos.0 }}"{% endif %}></video>
+      </div>
+      {% endif %}
+    </div>
+    {% else %}
+    <div class="bento-empty">
+      <div class="pattern-art pattern-art--theme-{{ destination|first_theme }}"><i class="bi {{ service_icon }}"></i></div>
+      <span class="chip chip--glass"><i class="bi bi-camera"></i>{% blocktranslate with name=operator.full_name|first_name %}Photos coming soon from {{ name }}{% endblocktranslate %}</span>
+    </div>
+    {% endif %}
+    {% endwith %}
+    {% if storefront.panorama_url %}<a class="btn btn--ghost btn--sm mt-2" href="{{ storefront.panorama_url }}" target="_blank" rel="noopener"><i class="bi bi-badge-vr"></i>{% translate "Open 360° view" %}</a>{% endif %}
+  </div>
+</section>
+
+<div class="wrap listing-layout">
+  <div>
+    <section class="listing-section">
+      <h2>{% translate "About this experience" %}</h2>
+      <p style="font-size:1.06rem;max-width:68ch">{{ storefront.description|linebreaksbr }}</p>
+      <div class="row muted small" style="--gap:1.25rem">
+        {% if storefront.duration %}<span><i class="bi bi-clock"></i> {{ storefront.duration }}</span>{% endif %}
+        <span><i class="bi bi-people"></i> {% blocktranslate count n=storefront.max_guests %}Up to {{ n }} guest{% plural %}Up to {{ n }} guests{% endblocktranslate %}</span>
+        <span><i class="bi bi-translate"></i> {{ operator.get_preferred_language_display }}{% if operator.preferred_language != "en" %} &amp; {% translate "English" %}{% endif %}</span>
+      </div>
+    </section>
+
+    {% if storefront.highlights_list %}
+    <section class="listing-section">
+      <h2>{% translate "What's included" %}</h2>
+      <ul class="highlights">{% for h in storefront.highlights_list %}<li><i class="bi bi-check2-circle"></i>{{ h }}</li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+
+    {% if storefront.raw_input_text and storefront.raw_input_text != storefront.description or storefront.voice_note %}
+    <section class="listing-section">
+      <h2>{% translate "In the host's words" %}</h2>
+      <blockquote class="quote-voice" style="margin:0"><i class="bi bi-mic-fill"></i>{{ storefront.raw_input_text }}<footer>{% blocktranslate with name=operator.full_name|first_name %}From {{ name }}'s voice note{% endblocktranslate %}</footer>
+        {% if storefront.voice_note %}<div class="voice-player"><audio controls preload="none" src="{{ storefront.voice_note.url }}"></audio><span class="small" style="color:#b9c8bf">{% translate "Hear it in their own voice" %}</span></div>{% endif %}</blockquote>
+    </section>
+    {% endif %}
+
+    <section class="listing-section">
+      <h2>{% translate "Your host" %}</h2>
+      <div class="host">
+        {% if operator.profile_picture %}<img class="avatar" src="{{ operator.profile_picture.url }}" alt="">{% else %}<span class="avatar" aria-hidden="true">{{ operator.full_name|initials }}</span>{% endif %}
+        <div>
+          <h3>{{ operator.full_name }}</h3>
+          <span class="muted small">{% blocktranslate with when=operator.created_at|date:"F Y" %}Hosting since {{ when }}{% endblocktranslate %}{% if destination %} · {{ destination.name }}{% endif %}</span>
+        </div>
+        <div class="host__facts">
+          <span><i class="bi bi-phone"></i> {% blocktranslate with method=operator.get_payout_method_display|default:"mobile money" %}Paid by {{ method }}{% endblocktranslate %}</span>
+          <span><i class="bi bi-shield-check"></i> {% translate "Pay online — no cash needed on the day" %}</span>
+        </div>
+      </div>
+    </section>
+
+    {% if destination %}
+    <section class="listing-section">
+      <h2>{% blocktranslate with name=destination.name %}About {{ name }}{% endblocktranslate %}</h2>
+      {% if load %}
+      <div class="row mb-2" style="--gap:1rem">
+        <div style="flex:1;min-width:200px">
+          <div class="meter" style="--crowd-color:var(--crowd-{{ load.level }})"><span style="width:{{ load.meter_pct }}%"></span></div>
+        </div>
+        {% include "core/partials/crowd.html" with load=load %}
+      </div>
+      <p class="muted small">{% blocktranslate with pct=load.pressure_pct %}{{ pct }}% of the visitors this community can comfortably host over the coming weeks.{% endblocktranslate %}{% if load.level == "quiet" %} {% translate "Expect quiet trails and unhurried hosts." %}{% endif %}</p>
+      {% endif %}
+      {% if alternatives %}
+      <div class="divert mt-2">
+        <div class="divert__icon"><i class="bi bi-signpost-split"></i></div>
+        <div><h3>{% translate "Want more space?" %}</h3><p>{% translate "These places have a similar feel and far fewer visitors right now." %}</p></div>
+        <div class="divert__alts">{% for alt in alternatives %}{% include "core/partials/alt_link.html" %}{% endfor %}</div>
+      </div>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <section class="listing-section" id="reviews">
+      <h2>{% translate "Reviews" %}</h2>
+      {% if storefront.review_count %}
+      <div class="rating-summary">
+        <div><div class="rating-big">{{ storefront.average_rating }}</div>{{ storefront.average_rating|stars }}<div class="small muted">{% blocktranslate count n=storefront.review_count %}{{ n }} review{% plural %}{{ n }} reviews{% endblocktranslate %}</div></div>
+        <div class="rating-bars">{% for b in rating_bars %}<div><span>{{ b.stars }} ★</span><div class="meter"><span style="width:{{ b.pct }}%"></span></div><span class="muted">{{ b.n }}</span></div>{% endfor %}</div>
+      </div>
+      {% for r in reviews %}
+      <article class="review">
+        <div class="review__head">
+          <span class="avatar avatar--sm" aria-hidden="true">{{ r.guest_name|initials }}</span>
+          <div><strong>{{ r.guest_name|default:"Guest" }}</strong><small>{{ r.created_at|date:"M Y" }}{% if r.is_verified_guest %} · <i class="bi bi-patch-check-fill" style="color:var(--msasa)"></i> {% translate "Verified stay" %}{% endif %}</small></div>
+          <span style="margin-left:auto">{{ r.rating|stars }}</span>
+        </div>
+        {% if r.comment %}<p>{{ r.comment }}</p>{% endif %}
+      </article>
+      {% endfor %}
+      {% else %}
+      <p class="muted">{% translate "No reviews yet. Guests who book can review after their visit." %}</p>
+      {% endif %}
+
+      <details class="mt-3">
+        <summary class="btn btn--ghost btn--sm">{% translate "Write a review" %}</summary>
+        <form class="panel mt-2" method="post" action="{% url 'submit_review' storefront.pk %}" data-once>
+          {% csrf_token %}
+          <div class="form-grid">
+            <div class="field"><label class="label" for="r-name">{% translate "Your name" %}</label><input class="input" id="r-name" name="reviewer_name" required maxlength="80" autocomplete="name"></div>
+            <div class="field"><label class="label" for="r-ref">{% translate "Booking reference" %} <small>{% translate "(optional)" %}</small></label><input class="input mono" id="r-ref" name="booking_reference" placeholder="{% translate 'SDZ-XXXXXX' %}" maxlength="12" autocomplete="off"><span class="hint">{% translate "Adds a “verified stay” badge." %}</span></div>
+          </div>
+          <fieldset class="field mt-2"><legend class="label">{% translate "Rating" %}</legend>
+            <div class="row" style="--gap:.4rem">{% for i in "54321" %}<label class="choice" style="padding:.5rem .8rem"><input type="radio" name="rating" value="{{ i }}" {% if i == "5" %}checked{% endif %}><span>{{ i }} ★</span></label>{% endfor %}</div>
+          </fieldset>
+          <div class="field mt-2"><label class="label" for="r-text">{% translate "Your review" %}</label><textarea class="textarea" id="r-text" name="comment" rows="3" maxlength="2000" placeholder="{% translate 'What made the visit special? Anything future guests should know?' %}"></textarea></div>
+          <button class="btn mt-2" type="submit"><span class="spinner"></span>{% translate "Publish review" %}</button>
+        </form>
+      </details>
+    </section>
+  </div>
+
+  <aside id="book" aria-label="{% translate 'Book this experience' %}">
+    <div class="book-card">
+      <div class="book-card__head">
+        <div><span class="price">{{ storefront.price|money0 }}</span> <span class="muted small">/ {{ storefront|per_unit }}</span></div>
+        {% if storefront.review_count %}<span class="rating"><i class="bi bi-star-fill"></i>{{ storefront.average_rating }}</span>{% endif %}
+      </div>
+      {% if storefront.is_active %}
+      <form class="book-card__body" method="post" action="{% url 'book_storefront' storefront.pk %}" data-once data-booking data-price="{{ storefront.price }}" data-commission="{{ split.commission_rate }}" data-levy="{{ split.levy_rate }}">
+        {% csrf_token %}
+        <div class="form-grid">
+          <div class="field"><label class="label" for="b-date">{% if storefront.service_type == "homestay" %}{% translate "Arrival" %}{% else %}{% translate "Date" %}{% endif %}</label><input class="input" id="b-date" type="date" name="booking_date" min="{{ today|date:'Y-m-d' }}" value="{{ booking_form.booking_date|default:'' }}" required></div>
+          <div class="field"><label class="label" for="b-people">{% if storefront.service_type == "homestay" %}{% translate "Nights × guests" %}{% else %}{% translate "Guests" %}{% endif %}</label>
+            <select class="select" id="b-people" name="num_people">{% for i in guest_range %}<option value="{{ i }}" {% if booking_form.num_people == i|stringformat:"s" %}selected{% endif %}>{{ i }}</option>{% endfor %}</select></div>
+          <div class="field full"><label class="label" for="b-name">{% translate "Full name" %}</label><input class="input" id="b-name" name="tourist_name" autocomplete="name" value="{{ booking_form.tourist_name|default:'' }}" required></div>
+          <div class="field full"><label class="label" for="b-email">{% translate "Email" %} <small>{% translate "— for your receipt" %}</small></label><input class="input" id="b-email" type="email" name="tourist_email" autocomplete="email" value="{{ booking_form.tourist_email|default:'' }}" required></div>
+          <div class="field"><label class="label" for="b-phone">{% translate "Phone" %} <small>{% translate "(optional)" %}</small></label><input class="input" id="b-phone" type="tel" name="guest_phone" autocomplete="tel" value="{{ booking_form.guest_phone|default:'' }}"></div>
+          <div class="field"><label class="label" for="b-country">{% translate "Country" %}</label><input class="input" id="b-country" name="tourist_country" autocomplete="country-name" value="{{ booking_form.tourist_country|default:'' }}"></div>
+        </div>
+        {% if blocks %}<p class="small muted mt-2 mb-0"><i class="bi bi-calendar-x"></i> {% translate "Not available:" %} {% for b in blocks %}{{ b.start_date|date:"j M" }}{% if b.end_date != b.start_date %}–{{ b.end_date|date:"j M" }}{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+        <label class="check mt-2 small"><input type="checkbox" name="accept_terms" value="1" required>{% translate "I agree to the booking terms and cancellation policy" %}</label>
+        <p class="small muted mt-1 mb-0">{% blocktranslate with full=policy.full_refund_hours %}Free cancellation up to {{ full }} hours before your visit.{% endblocktranslate %} <a href="{% url 'legal' 'cancellations' %}" target="_blank">{% translate "Cancellation policy" %}</a> · <a href="{% url 'legal' 'terms' %}" target="_blank">{% translate "Terms" %}</a></p>
+        <div class="total-line"><span>{% translate "Total" %}</span><span data-total>{{ storefront.price|money }}</span></div>
+        <button class="btn btn--lg btn--block" type="submit"><span class="spinner"></span>{% translate "Continue to payment" %}</button>
+        <p class="to-host"><i class="bi bi-heart-fill"></i><span>{% blocktranslate with amount=split.host_net|money name=operator.full_name|first_name %}<strong data-to-host>{{ amount }}</strong> of this goes to {{ name }}. You won't be charged yet.{% endblocktranslate %}</span></p>
+      </form>
+      {% else %}
+      <div class="book-card__body"><p class="muted mb-0">{% translate "This listing isn't taking bookings right now." %}</p></div>
+      {% endif %}
+    </div>
+  </aside>
+</div>
+
+{% if related %}
+<section class="section section--white section--tight">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">{% translate "Nearby &amp; similar" %}</span><h2>{% translate "More community hosts" %}</h2></div></div>
+    <div class="grid grid--3">{% for item in related %}{% include "core/partials/listing_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if storefront.is_active %}
+<div class="mobile-book">
+  <div><span class="price">{{ storefront.price|money0 }}</span> <span class="muted small">/ {{ storefront|per_unit }}</span></div>
+  <a class="btn" href="#book">{% translate "Book now" %}</a>
+</div>
+{% endif %}
+
+{% with photos=storefront.all_photos %}{% if photos %}
+{{ photos|json_script:"gallery-photos" }}
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="{% translate 'Photo gallery' %}">
+  <div class="lightbox__head"><span class="mono" data-lb-count></span><button class="icon-btn" type="button" data-lb-close aria-label="{% translate 'Close' %}"><i class="bi bi-x-lg"></i></button></div>
+  <div class="lightbox__stage">
+    <button class="icon-btn lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="{% translate 'Previous photo' %}"><i class="bi bi-chevron-left"></i></button>
+    <img data-lb-img src="" alt="{{ storefront.title }}">
+    <button class="icon-btn lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="{% translate 'Next photo' %}"><i class="bi bi-chevron-right"></i></button>
+  </div>
+  <div class="lightbox__thumbs">{% for p in photos %}<button type="button" data-lb-thumb="{{ forloop.counter0 }}" aria-label="Photo {{ forloop.counter }}"><img src="{{ p }}" alt="" loading="lazy"></button>{% endfor %}</div>
+</div>
+{% endif %}{% endwith %}
+{% endblock %}
+
+{% block extra_scripts %}<script src="{% static 'core/js/listing.js' %}" defer></script>{% endblock %}

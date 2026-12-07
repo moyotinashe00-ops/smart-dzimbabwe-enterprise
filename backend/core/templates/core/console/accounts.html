@@ -1,0 +1,39 @@
+{% extends "core/portal_base.html" %}
+{% load sdz %}
+{% block title %}Accounts · Admin{% endblock %}
+{% block portal %}
+<div class="portal__head"><div><h1>Accounts</h1><p>Hosts and staff. Verify hosts once their identity and payout wallet are checked.</p></div></div>
+<form class="row mb-2" method="get" style="--gap:.5rem">
+  <input class="input" style="max-width:340px" type="search" name="q" value="{{ q }}" placeholder="Name, phone, username, place…">
+  <nav class="segmented"><a href="?q={{ q }}" {% if not state %}aria-current="true"{% endif %}>All · {{ counts.all }}</a><a href="?state=unverified&q={{ q }}" {% if state == "unverified" %}aria-current="true"{% endif %}>Unverified · {{ counts.unverified }}</a><a href="?state=active&q={{ q }}" {% if state == "active" %}aria-current="true"{% endif %}>Active</a><a href="?state=inactive&q={{ q }}" {% if state == "inactive" %}aria-current="true"{% endif %}>Deactivated · {{ counts.inactive }}</a></nav>
+  <button class="btn btn--sm" type="submit"><i class="bi bi-search"></i>Search</button>
+</form>
+<div class="cols">
+<section class="box">
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Host</th><th>Where</th><th>Payout wallet</th><th class="num">Listings</th><th class="num">Paid out</th><th>Status</th></tr></thead>
+    <tbody>{% for op in page %}
+      <tr><td><div class="title-cell"><span class="avatar avatar--sm">{{ op.full_name|initials }}</span><div><a href="{% url 'console_account' op.pk %}"><strong>{{ op.full_name }}</strong></a><br><span class="small muted">{{ op.user.username|default:"no login" }} · {{ op.phone_number }}</span></div></div></td>
+      <td>{{ op.destination.name|default:op.location }}</td>
+      <td class="small">{{ op.get_payout_method_display|default:"—" }} <span class="mono">{{ op.payout_number }}</span></td>
+      <td class="num">{{ op.n_listings }}</td><td class="num">{{ op.earned|default:0|money }}</td>
+      <td>{% if not op.is_active %}<span class="status status--cancelled">Deactivated</span>{% elif op.is_verified %}<span class="status status--confirmed">Verified</span>{% else %}<span class="status status--pending">Unverified</span>{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="6" class="muted">No hosts match.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <div class="box__body">{% include "core/partials/pager.html" %}</div>
+</section>
+<div class="stack">
+<section class="box">
+  <div class="box__head"><h2>Staff</h2></div>
+  <ul class="mini-list">{% for u in staff %}<li><span class="avatar avatar--sm">{{ u.username|slice:":2"|upper }}</span><div style="flex:1"><strong>{{ u.username }}</strong><br><span class="small muted">{{ u.email|default:"no email" }} · last in {{ u.last_login|date:"j M"|default:"never" }}</span></div>{% if not u.is_active %}<span class="status">Inactive</span>{% endif %}</li>{% endfor %}</ul>
+</section>
+<form class="panel" method="post" action="{% url 'console_create_staff' %}">{% csrf_token %}
+  <h2 style="font-size:1.15rem">Add a staff member</h2>
+  <div class="field"><label class="label" for="s-u">Username</label><input class="input" id="s-u" name="username" required></div>
+  <div class="field"><label class="label" for="s-e">Email</label><input class="input" id="s-e" type="email" name="email"></div>
+  <p class="hint mt-1">A temporary password is shown once after creating. Staff get full admin access.</p>
+  <button class="btn btn--sm mt-1" type="submit" data-confirm="Create a staff account with full admin access?">Create staff account</button>
+</form>
+</div>
+</div>
+{% endblock %}

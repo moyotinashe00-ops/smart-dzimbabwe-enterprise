@@ -1,0 +1,2556 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: smart-dzimbabwe\n"
+"Language: sn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: core/templates/core/booking_manage.html
+#: core/templates/core/payment_pending.html
+#: core/templates/core/operator_earnings.html
+msgid "Booking"
+msgstr "Kubhuka"
+
+#: core/templates/core/booking_manage.html
+msgid "Your booking"
+msgstr "Kubhuka kwako"
+
+#: core/templates/core/booking_manage.html
+msgid "View receipt"
+msgstr "Ona risiti"
+
+#: core/templates/core/booking_manage.html core/templates/core/receipt.html
+msgid "Add to calendar"
+msgstr "Isa pakarenda"
+
+#: core/templates/core/booking_manage.html
+msgid "No refund was due"
+msgstr "Hapana mari yaifanira kudzoserwa"
+
+#: core/templates/core/booking_manage.html
+msgid ""
+"The booking was cancelled too close to the visit for a refund under the "
+"cancellation policy."
+msgstr ""
+"Kubhuka kwakakanzurwa pava padhuze nezuva rekushanya, saka mutemo "
+"wekukanzura haupi kudzoserwa mari."
+
+#: core/templates/core/booking_manage.html
+msgid ""
+"We're sending it back to the account you paid with. Mobile-money refunds "
+"usually arrive within minutes; card refunds can take 5–10 working days."
+msgstr ""
+"Tiri kuidzosera kuakaundi yawakabhadhara nayo. Mari yemobile money "
+"inowanzosvika mumaminitsi mashoma; yekadhi inogona kutora mazuva ebasa 5–10."
+
+#: core/templates/core/booking_manage.html
+msgid "Cancel this booking"
+msgstr "Kanzura kubhuka uku"
+
+#: core/templates/core/booking_manage.html
+msgid "You paid"
+msgstr "Wakabhadhara"
+
+#: core/templates/core/booking_manage.html
+msgid "You'll get back"
+msgstr "Uchadzoserwa"
+
+#: core/templates/core/booking_manage.html
+msgid "Refund"
+msgstr "Kudzoserwa mari"
+
+#: core/templates/core/booking_manage.html
+#: core/templates/core/storefront_detail.html
+msgid "Cancellation policy"
+msgstr "Mutemo wekukanzura"
+
+#: core/templates/core/booking_manage.html
+msgid "You haven't paid yet, so cancelling costs nothing."
+msgstr "Hausati wabhadhara, saka kukanzura hakuna mubhadharo."
+
+#: core/templates/core/booking_manage.html
+msgid "Reason (optional)"
+msgstr "Chikonzero (kana uchida)"
+
+#: core/templates/core/booking_manage.html
+msgid "Change of plans"
+msgstr "Zvirongwa zvachinja"
+
+#: core/templates/core/booking_manage.html
+msgid "Cancel this booking? This cannot be undone."
+msgstr "Kanzura kubhuka uku? Izvi hazvidzoreki."
+
+#: core/templates/core/booking_manage.html
+#: core/templates/core/operator_bookings.html
+msgid "Cancel booking"
+msgstr "Kanzura kubhuka"
+
+#: core/templates/core/booking_manage.html
+#: core/templates/core/payout_statement.html core/templates/core/receipt.html
+#: core/templates/core/checkout.html
+#: core/templates/core/storefront_detail.html
+msgid "Date"
+msgstr "Zuva"
+
+#: core/templates/core/booking_manage.html core/templates/core/receipt.html
+#: core/templates/core/receipt_verify.html core/templates/core/checkout.html
+#: core/templates/core/storefront_detail.html
+msgid "Guests"
+msgstr "Vaenzi"
+
+#: core/templates/core/booking_manage.html core/templates/core/receipt.html
+#: core/templates/core/receipt_verify.html core/templates/core/base.html
+msgid "Host"
+msgstr "Mugamuchiri"
+
+#: core/templates/core/booking_manage.html core/templates/core/receipt.html
+msgid "Host phone"
+msgstr "Nhamba yemugamuchiri"
+
+#: core/templates/core/booking_manage.html
+#: core/templates/core/storefront_detail.html
+msgid "Total"
+msgstr "Huwandu"
+
+#: core/templates/core/booking_manage.html
+msgid "Pay now"
+msgstr "Bhadhara izvozvi"
+
+#: core/templates/core/booking_manage.html
+msgid "%(amount)s refunded"
+msgstr "%(amount)s yadzoserwa"
+
+#: core/templates/core/booking_manage.html
+msgid "Refund of %(amount)s in progress"
+msgstr "Kudzoserwa kwe%(amount)s kuri kuitwa"
+
+#: core/templates/core/booking_manage.html
+msgid "Sent back to the account you paid with on %(when)s."
+msgstr "Yakadzoserwa kuakaundi yawakabhadhara nayo musi wa%(when)s."
+
+#: core/templates/core/booking_manage.html
+msgid ""
+"Full refund up to %(full)s hours before the visit, %(pct)s%% up to "
+"%(partial)s hours before."
+msgstr ""
+"Unodzoserwa yose kusvika maawa %(full)s zuva rekushanya risati rasvika, "
+"%(pct)s%% kusvika maawa %(partial)s risati rasvika."
+
+#: core/templates/core/booking_manage.html
+msgid "Cancel and refund %(amount)s"
+msgstr "Kanzura uye udzoserwe %(amount)s"
+
+#: core/templates/core/payment_pending.html
+#: core/templates/core/operator_edit_storefront.html
+#: core/templates/core/checkout.html
+msgid "Details"
+msgstr "Ruzivo"
+
+#: core/templates/core/payment_pending.html core/templates/core/checkout.html
+msgid "Payment"
+msgstr "Kubhadhara"
+
+#: core/templates/core/payment_pending.html core/templates/core/receipt.html
+#: core/templates/core/checkout.html
+msgid "Receipt"
+msgstr "Risiti"
+
+#: core/templates/core/payment_pending.html
+msgid "Finishing your card payment"
+msgstr "Tiri kupedzisa kubhadhara kwako nekadhi"
+
+#: core/templates/core/payment_pending.html
+msgid "Check your phone"
+msgstr "Tarisa foni yako"
+
+#: core/templates/core/payment_pending.html
+msgid "We're confirming your payment with Paynow."
+msgstr "Tiri kusimbisa mubhadharo wako naPaynow."
+
+#: core/templates/core/payment_pending.html
+msgid "Waiting for approval"
+msgstr "Takamirira kubvumidzwa"
+
+#: core/templates/core/payment_pending.html
+#: core/templates/core/receipt_verify.html core/templatetags/sdz.py
+msgid "Experience"
+msgstr "Chiitiko"
+
+#: core/templates/core/payment_pending.html
+#: core/templates/core/receipt_verify.html
+msgid "Amount"
+msgstr "Mari"
+
+#: core/templates/core/payment_pending.html
+msgid "Try again"
+msgstr "Edza zvakare"
+
+#: core/templates/core/payment_pending.html
+msgid "Use a different method"
+msgstr "Shandisa imwe nzira"
+
+#: core/templates/core/payment_pending.html
+msgid ""
+"Approve <strong>%(amount)s</strong> on %(method)s. Enter your PIN when the "
+"prompt appears."
+msgstr ""
+"Bvumidza <strong>%(amount)s</strong> pa%(method)s. Isa PIN yako kana "
+"mubvunzo wauya."
+
+#: core/templates/core/payment_pending.html
+msgid "(number ending <span class=\"mono\">%(tail)s</span>)"
+msgstr "(nhamba inopera ne<span class=\"mono\">%(tail)s</span>)"
+
+#: core/templates/core/payment_pending.html
+msgid ""
+"No prompt after a minute? Check that the number is registered for %(method)s"
+" and has enough balance, then try again."
+msgstr ""
+"Hapana chauya mushure meminiti? Tarisa kuti nhamba yakanyoreswa pa%(method)s"
+" uye ine mari yakakwana, wobva wazoedza zvakare."
+
+#: core/templates/core/home.html
+msgid "From Mosi-oa-Tunya to Dzimba dza mabwe"
+msgstr "Kubva kuMosi-oa-Tunya kusvika kuDzimba dza mabwe"
+
+#: core/templates/core/home.html
+msgid "Zimbabwe, hosted by the people who"
+msgstr "Zimbabwe, inokugamuchira nevanhu"
+
+#: core/templates/core/home.html
+msgid "live&nbsp;here"
+msgstr "vanogara&nbsp;pano"
+
+#: core/templates/core/home.html
+msgid "Where"
+msgstr "Kupi"
+
+#: core/templates/core/home.html
+msgid "Anywhere in Zimbabwe"
+msgstr "Chero kupi muZimbabwe"
+
+#: core/templates/core/home.html
+msgid "What"
+msgstr "Chii"
+
+#: core/templates/core/home.html
+msgid "Any experience"
+msgstr "Chero chiitiko"
+
+#: core/templates/core/home.html
+msgid "Find hosts"
+msgstr "Tsvaga vagamuchiri"
+
+#: core/templates/core/home.html
+msgid "Quiet this month:"
+msgstr "Pakanyarara mwedzi uno:"
+
+#: core/templates/core/home.html
+msgid "Great Zimbabwe"
+msgstr ""
+
+#: core/templates/core/home.html
+msgid "The conical tower inside the Great Enclosure at Great Zimbabwe"
+msgstr "Shongwe yakatenderera mukati meGreat Enclosure kuGreat Zimbabwe"
+
+#: core/templates/core/home.html
+msgid "The stone city that gave the country its name · Masvingo"
+msgstr "Guta remabwe rakapa nyika zita rayo · Masvingo"
+
+#: core/templates/core/home.html core/templates/core/about.html
+msgid "Community hosts"
+msgstr "Vagamuchiri venharaunda"
+
+#: core/templates/core/home.html
+msgid "Circuits with hosts"
+msgstr "Nzvimbo dzine vagamuchiri"
+
+#: core/templates/core/home.html core/templates/core/about.html
+msgid "Trips booked"
+msgstr "Nzendo dzakabhukwa"
+
+#: core/templates/core/home.html
+msgid "Of every payment to the host"
+msgstr "Yemubhadharo wese inoenda kumugamuchiri"
+
+#: core/templates/core/home.html
+msgid "Where there's room"
+msgstr "Pane nzvimbo"
+
+#: core/templates/core/home.html
+msgid "Go where the crowds aren't"
+msgstr "Enda kusina vanhu vakawandisa"
+
+#: core/templates/core/home.html
+msgid ""
+"Each place is measured against how many visitors its community can "
+"comfortably host. Quieter places mean more space for you and income where "
+"it's needed most."
+msgstr ""
+"Nzvimbo imwe neimwe inoyerwa zvichienderana nehuwandu hwevaenzi vanogona "
+"kugamuchirwa zvakanaka nenharaunda yayo. Nzvimbo dzakanyarara dzinokupa "
+"nzvimbo yakawanda uye mari inoenda kunonyanya kudiwa."
+
+#: core/templates/core/home.html
+msgid "All quiet places"
+msgstr "Nzvimbo dzese dzakanyarara"
+
+#: core/templates/core/home.html
+msgid ""
+"Hosts there still have dates, but these places share what makes it special "
+"and have far more room right now."
+msgstr ""
+"Vagamuchiri ikoko vachine mazuva, asi nzvimbo idzi dzine zvakafanana "
+"zvinoita kuti ikoko kunakidze uye dzine nzvimbo yakawanda izvozvi."
+
+#: core/templates/core/home.html
+msgid "Hosts worth the drive"
+msgstr "Vagamuchiri vakakodzera rwendo"
+
+#: core/templates/core/home.html
+msgid "Book straight from the community"
+msgstr "Bhuka zvakananga kubva kunharaunda"
+
+#: core/templates/core/home.html
+msgid ""
+"Ranked on reviews, how busy each place is, and giving new hosts a fair start"
+" — never on who pays for placement."
+msgstr ""
+"Zvakarongwa zvichienderana nezvakataurwa nevaenzi, kuzara kwenzvimbo imwe "
+"neimwe, uye kupa vagamuchiri vatsva mukana — kwete nekuti munhu abhadhara."
+
+#: core/templates/core/home.html
+msgid "See every host"
+msgstr "Ona vagamuchiri vese"
+
+#: core/templates/core/home.html
+msgid "No listings yet."
+msgstr "Hapasati paine zviziviso."
+
+#: core/templates/core/home.html
+msgid "Be the first host"
+msgstr "Iva mugamuchiri wekutanga"
+
+#: core/templates/core/home.html
+msgid "Where your money goes"
+msgstr "Kunoenda mari yako"
+
+#: core/templates/core/home.html
+msgid ""
+"The moment you pay, your host's share goes straight to their EcoCash, "
+"OneMoney or InnBucks wallet. A community levy funds the area you visit. "
+"Hosts in remote circuits pay a lower commission, so the money follows the "
+"same direction as the crowds we steer."
+msgstr ""
+"Paunongobhadhara, chikamu chemugamuchiri wako chinoenda zvakananga "
+"kuEcoCash, OneMoney kana InnBucks yavo. Muripo wenharaunda unobatsira "
+"nzvimbo yaunoshanya. Vagamuchiri vari kure vanobhadhara komisheni shoma, "
+"saka mari inotevera kwatinoendesa vaenzi."
+
+#: core/templates/core/home.html
+msgid "How the split works"
+msgstr "Kupatsanurwa kwemari kunoitwa sei"
+
+#: core/templates/core/home.html core/templates/core/about.html
+msgid "Split of a $100 payment"
+msgstr "Kupatsanurwa kwemubhadharo we$100"
+
+#: core/templates/core/home.html
+msgid "For hosts"
+msgstr "Kuvagamuchiri"
+
+#: core/templates/core/home.html
+msgid "Say what you offer. We'll build the listing."
+msgstr "Taura zvaunopa. Isu tichagadzira chiziviso."
+
+#: core/templates/core/home.html
+msgid ""
+"Record a voice note in Shona, Ndebele or English. The platform writes the "
+"listing, sets it up for bookings, and pays you to EcoCash, OneMoney or "
+"InnBucks."
+msgstr ""
+"Rekodha meseji yezwi muchiShona, chiNdebele kana Chirungu. Puratifomu "
+"inonyora chiziviso, inochigadzirira kubhukwa, uye inokubhadhara kuEcoCash, "
+"OneMoney kana InnBucks."
+
+#: core/templates/core/home.html
+msgid ""
+"<strong>Speak.</strong> Describe your homestay, tour or craft in your own "
+"words."
+msgstr ""
+"<strong>Taura.</strong> Tsanangura imba yako yevaenzi, rwendo kana basa "
+"remaoko nemashoko ako."
+
+#: core/templates/core/home.html
+msgid ""
+"<strong>Check.</strong> Read the listing we draft, fix anything, add a "
+"photo."
+msgstr ""
+"<strong>Tarisa.</strong> Verenga chiziviso chatanyora, gadzirisa chero "
+"chinhu, isa mufananidzo."
+
+#: core/templates/core/home.html
+msgid ""
+"<strong>Get paid.</strong> Guests pay online; your share arrives on your "
+"phone straight away."
+msgstr ""
+"<strong>Bhadharwa.</strong> Vaenzi vanobhadhara paindaneti; chikamu chako "
+"chinosvika pafoni yako ipapo ipapo."
+
+#: core/templates/core/home.html
+msgid "Start hosting"
+msgstr "Tanga kugamuchira vaenzi"
+
+#: core/templates/core/home.html
+msgid ""
+"\"Ndinopa pekurara padhuze neGreat Zimbabwe, madhora makumi matatu nemashanu"
+" pausiku, kudya kwemangwanani kunosanganisirwa.\""
+msgstr ""
+
+#: core/templates/core/home.html
+msgid "Great Zimbabwe · drafted from voice"
+msgstr "Great Zimbabwe · yakanyorwa kubva pazwi"
+
+#: core/templates/core/home.html
+msgid "Homestay below the Hill Complex"
+msgstr "Imba yevaenzi pazasi peHill Complex"
+
+#: core/templates/core/home.html
+msgid ""
+"A thatched rondavel ten minutes' walk from the Great Enclosure. Breakfast "
+"included."
+msgstr ""
+"Imba yehuswa ichitora maminitsi gumi kufamba kuenda kuGreat Enclosure. Kudya"
+" kwemangwanani kunosanganisirwa."
+
+#: core/templates/core/home.html
+msgid "/ night"
+msgstr "/ husiku"
+
+#: core/templates/core/home.html
+msgid "Ready to publish"
+msgstr "Yagadzirira kuburitswa"
+
+#: core/templates/core/home.html
+msgid "From guests"
+msgstr "Kubva kuvaenzi"
+
+#: core/templates/core/home.html
+msgid "Verified stays, in their words"
+msgstr "Nzendo dzakasimbiswa, nemashoko avo"
+
+#: core/templates/core/home.html
+msgid "verified stay"
+msgstr "rwendo rwakasimbiswa"
+
+#: core/templates/core/home.html
+msgid ""
+"Stay with families beside Great Zimbabwe, track rhino with Matobo guides, "
+"carve stone with Masvingo artisans. Pay by EcoCash, OneMoney, InnBucks or "
+"card — at least %(pct)s%% goes straight to your host."
+msgstr ""
+"Gara nemhuri padhuze neGreat Zimbabwe, tevera zvipembere nevatungamiri "
+"vekuMatobo, veza dombo nemhizha dzekuMasvingo. Bhadhara neEcoCash, OneMoney,"
+" InnBucks kana kadhi — zvirinani %(pct)s%% inoenda zvakananga kumugamuchiri "
+"wako."
+
+#: core/templates/core/home.html
+msgid "%(name)s is busy — %(pct)s%% of comfortable capacity"
+msgstr "%(name)s pakazara — %(pct)s%% yehuwandu hwakakodzera"
+
+#: core/templates/core/home.html
+msgid "%(n)s host"
+msgid_plural "%(n)s hosts"
+msgstr[0] "Mugamuchiri %(n)s"
+msgstr[1] "Vagamuchiri %(n)s"
+
+#: core/templates/core/home.html
+msgid "Of a $100 booking, %(amount)s reaches your host"
+msgstr "Pakubhuka kwe$100, %(amount)s inosvika kumugamuchiri wako"
+
+#: core/templates/core/operator_confirm_delete.html
+msgid "Back"
+msgstr "Dzokera"
+
+#: core/templates/core/operator_confirm_delete.html
+msgid "This listing has bookings"
+msgstr "Chiziviso ichi chine kubhuka"
+
+#: core/templates/core/operator_confirm_delete.html
+msgid ""
+"To keep your receipts and payout records intact it will be hidden from "
+"guests rather than deleted. You can publish it again later."
+msgstr ""
+"Kuti marisiti nerekodhi dzekubhadharwa kwako zvirambe zvakakwana, "
+"chichavanzwa kuvaenzi pane kudzimwa. Unogona kuchiburitsa zvakare gare gare."
+
+#: core/templates/core/operator_confirm_delete.html
+msgid "It will be removed from the site straight away. This can't be undone."
+msgstr "Chichabviswa pawebhusaiti ipapo ipapo. Izvi hazvidzoreki."
+
+#: core/templates/core/operator_confirm_delete.html
+msgid "Keep it"
+msgstr "Chirega"
+
+#: core/templates/core/payout_statement.html
+#: core/templates/core/portal_base.html
+#: core/templates/core/operator_earnings.html
+msgid "Earnings"
+msgstr "Mari yawawana"
+
+#: core/templates/core/payout_statement.html core/templates/core/receipt.html
+msgid "Print or save as PDF"
+msgstr "Dhinda kana kuchengeta sePDF"
+
+#: core/templates/core/payout_statement.html
+msgid "Payout statement"
+msgstr "Chirevo chekubhadharwa"
+
+#: core/templates/core/payout_statement.html
+#: core/templates/core/portal_base.html
+#: core/templates/core/operator_login.html core/templates/core/receipt.html
+#: core/templates/core/onboard_operator.html core/templates/core/base.html
+msgid "Smart Dzimbabwe"
+msgstr ""
+
+#: core/templates/core/payout_statement.html
+msgid "Paid to"
+msgstr "Yakabhadharwa ku"
+
+#: core/templates/core/payout_statement.html
+msgid "Transfer ref"
+msgstr "Nhamba yekutumira"
+
+#: core/templates/core/payout_statement.html
+#: core/templates/core/operator_earnings.html
+msgid "Guests paid in total"
+msgstr "Vaenzi vakabhadhara pamwe chete"
+
+#: core/templates/core/payout_statement.html
+msgid "Commission and community levy"
+msgstr "Komisheni nemuripo wenharaunda"
+
+#: core/templates/core/payout_statement.html
+#: core/templates/core/operator_earnings.html
+msgid "Paid to you"
+msgstr "Yakabhadharwa kwauri"
+
+#: core/templates/core/payout_statement.html
+msgid ""
+"Smart Dzimbabwe Enterprise · Questions about a payout? Reply to your payout "
+"SMS or contact support with the statement number."
+msgstr ""
+"Smart Dzimbabwe Enterprise · Une mubvunzo nezvekubhadharwa? Pindura SMS "
+"yekubhadharwa kana kutaura nevabatsiri uchipa nhamba yechirevo."
+
+#: core/templates/core/portal_base.html
+msgid "Portal navigation"
+msgstr "Mepu yeportal"
+
+#: core/templates/core/portal_base.html
+msgid "Overview"
+msgstr "Pfupiso"
+
+#: core/templates/core/portal_base.html
+#: core/templates/core/operator_dashboard.html
+#: core/templates/core/operator_bookings.html
+msgid "Bookings"
+msgstr "Kubhuka"
+
+#: core/templates/core/portal_base.html
+#: core/templates/core/operator_edit_storefront.html
+#: core/templates/core/operator_storefronts.html
+msgid "Listings"
+msgstr "Zviziviso"
+
+#: core/templates/core/portal_base.html
+msgid "Accounts"
+msgstr "Maakaundi"
+
+#: core/templates/core/portal_base.html
+msgid "Money"
+msgstr "Mari"
+
+#: core/templates/core/portal_base.html
+msgid "Host payouts"
+msgstr "Kubhadharwa kwevagamuchiri"
+
+#: core/templates/core/portal_base.html
+msgid "Refunds"
+msgstr "Kudzoserwa mari"
+
+#: core/templates/core/portal_base.html core/templates/core/base.html
+msgid "Platform"
+msgstr "Puratifomu"
+
+#: core/templates/core/portal_base.html
+msgid "Destinations"
+msgstr "Nzvimbo"
+
+#: core/templates/core/portal_base.html
+#: core/templates/core/operator_dashboard.html
+#: core/templates/core/storefront_detail.html
+msgid "Reviews"
+msgstr "Zvakataurwa nevaenzi"
+
+#: core/templates/core/portal_base.html
+msgid "Messages sent"
+msgstr "Meseji dzakatumirwa"
+
+#: core/templates/core/portal_base.html
+msgid "Settings"
+msgstr "Marongero"
+
+#: core/templates/core/portal_base.html
+msgid "Raw records"
+msgstr "Rekodhi dzese"
+
+#: core/templates/core/portal_base.html
+msgid "Today"
+msgstr "Nhasi"
+
+#: core/templates/core/portal_base.html
+msgid "Profile"
+msgstr "Ruzivo rwako"
+
+#: core/templates/core/portal_base.html
+msgid "Quick actions"
+msgstr "Zviito zvinokurumidza"
+
+#: core/templates/core/portal_base.html
+msgid "New listing by voice"
+msgstr "Chiziviso chitsva nezwi"
+
+#: core/templates/core/portal_base.html
+msgid "View public site"
+msgstr "Ona webhusaiti"
+
+#: core/templates/core/portal_base.html core/templates/core/base.html
+msgid "Sign out"
+msgstr "Buda"
+
+#: core/templates/core/portal_base.html core/templates/core/base.html
+msgid "Portal"
+msgstr "Portal"
+
+#: core/templates/core/portal_base.html
+#: core/templates/core/operator_earnings.html
+msgid "Payouts"
+msgstr "Kubhadharwa"
+
+#: core/templates/core/operator_edit_storefront.html
+msgid "Edit listing"
+msgstr "Gadzirisa chiziviso"
+
+#: core/templates/core/operator_edit_storefront.html
+msgid "Preview"
+msgstr "Ona kutanga"
+
+#: core/templates/core/operator_edit_storefront.html
+#: core/templates/core/generate_storefront.html
+msgid "Title"
+msgstr "Musoro"
+
+#: core/templates/core/operator_edit_storefront.html
+#: core/templates/core/generate_storefront.html
+msgid "Description"
+msgstr "Tsananguro"
+
+#: core/templates/core/operator_edit_storefront.html
+#: core/templates/core/generate_storefront.html
+msgid "Type"
+msgstr "Rudzi"
+
+#: core/templates/core/operator_edit_storefront.html
+msgid "Price (USD)"
+msgstr "Mutengo (USD)"
+
+#: core/templates/core/operator_edit_storefront.html
+#: core/templates/core/generate_storefront.html
+msgid "Duration"
+msgstr "Nguva"
+
+#: core/templates/core/operator_edit_storefront.html
+#: core/templates/core/generate_storefront.html
+msgid "Half day, 1 night…"
+msgstr "Hafu yezuva, husiku 1…"
+
+#: core/templates/core/operator_edit_storefront.html
+#: core/templates/core/generate_storefront.html
+msgid "Most guests"
+msgstr "Vaenzi vakawanda zvikuru"
+
+#: core/templates/core/operator_edit_storefront.html
+#: core/templates/core/generate_storefront.html
+#: core/templates/core/storefront_detail.html
+msgid "What's included"
+msgstr "Zvinosanganisirwa"
+
+#: core/templates/core/operator_edit_storefront.html
+#: core/templates/core/generate_storefront.html
+msgid "— separate with commas"
+msgstr "— patsanura nemakoma"
+
+#: core/templates/core/operator_edit_storefront.html
+msgid "Breakfast included, Transport from town"
+msgstr "Kudya kwemangwanani kunosanganisirwa, Kutakurwa kubva mudhorobha"
+
+#: core/templates/core/operator_edit_storefront.html
+#: core/templates/core/generate_storefront.html
+msgid "Photos &amp; video"
+msgstr "Mifananidzo nevhidhiyo"
+
+#: core/templates/core/operator_edit_storefront.html
+#: core/templates/core/generate_storefront.html
+msgid "Main photo"
+msgstr "Mufananidzo mukuru"
+
+#: core/templates/core/operator_edit_storefront.html
+#: core/templates/core/generate_storefront.html
+msgid "More photos"
+msgstr "Mimwe mifananidzo"
+
+#: core/templates/core/operator_edit_storefront.html
+msgid "Replace the current gallery instead of adding"
+msgstr "Chinja mifananidzo iripo pane kuwedzera"
+
+#: core/templates/core/operator_edit_storefront.html
+msgid "Remove all gallery photos"
+msgstr "Bvisa mifananidzo yese"
+
+#: core/templates/core/operator_edit_storefront.html
+#: core/templates/core/generate_storefront.html
+msgid "Short video"
+msgstr "Vhidhiyo pfupi"
+
+#: core/templates/core/operator_edit_storefront.html
+msgid "Remove the video"
+msgstr "Bvisa vhidhiyo"
+
+#: core/templates/core/operator_edit_storefront.html
+#: core/templates/core/generate_storefront.html
+msgid "360° photo"
+msgstr "Mufananidzo we360°"
+
+#: core/templates/core/operator_edit_storefront.html
+#: core/templates/core/operator_profile_edit.html
+#: core/templates/core/onboard_operator.html
+#: core/templates/core/storefront_detail.html
+msgid "(optional)"
+msgstr "(kana uchida)"
+
+#: core/templates/core/operator_edit_storefront.html
+msgid "Save changes"
+msgstr "Chengeta shanduko"
+
+#: core/templates/core/operator_edit_storefront.html
+msgid "Availability"
+msgstr "Mazuva aunowanikwa"
+
+#: core/templates/core/operator_edit_storefront.html
+msgid ""
+"Block the days you can't take guests. They're shown on your listing and "
+"can't be booked."
+msgstr ""
+"Vhara mazuva ausingakwanisi kugamuchira vaenzi. Anoratidzwa pachiziviso "
+"chako uye haakwanise kubhukwa."
+
+#: core/templates/core/operator_edit_storefront.html
+msgid "Open again"
+msgstr "Vhura zvakare"
+
+#: core/templates/core/operator_edit_storefront.html
+msgid "From"
+msgstr "Kubva"
+
+#: core/templates/core/operator_edit_storefront.html
+msgid "To"
+msgstr "Kusvika"
+
+#: core/templates/core/operator_edit_storefront.html
+msgid "Note"
+msgstr "Chinyorwa"
+
+#: core/templates/core/operator_edit_storefront.html
+msgid "(only you see this)"
+msgstr "(unozviona iwe chete)"
+
+#: core/templates/core/operator_edit_storefront.html
+msgid "Family wedding"
+msgstr "Muchato wemhuri"
+
+#: core/templates/core/operator_edit_storefront.html
+msgid "Block dates"
+msgstr "Vhara mazuva"
+
+#: core/templates/core/operator_edit_storefront.html
+msgid "Delete listing"
+msgstr "Dzima chiziviso"
+
+#: core/templates/core/operator_edit_storefront.html
+msgid "Back to listings"
+msgstr "Dzokera kuzviziviso"
+
+#: core/templates/core/booking_confirmation.html
+msgid "This booking was cancelled"
+msgstr "Kubhuka uku kwakakanzurwa"
+
+#: core/templates/core/booking_confirmation.html
+msgid "Your payment was refunded."
+msgstr "Mari yako yakadzoserwa."
+
+#: core/templates/core/booking_confirmation.html
+msgid "No payment was taken."
+msgstr "Hapana mari yakatorwa."
+
+#: core/templates/core/booking_confirmation.html
+msgid "Book again"
+msgstr "Bhuka zvakare"
+
+#: core/templates/core/booking_confirmation.html
+msgid "Your booking is waiting for payment"
+msgstr "Kubhuka kwako kwakamirira kubhadharwa"
+
+#: core/templates/core/booking_confirmation.html
+msgid "Check payment status"
+msgstr "Tarisa mamiriro emubhadharo"
+
+#: core/templates/core/booking_confirmation.html
+msgid "Reference <span class=\"mono\">%(ref)s</span> for %(title)s on %(when)s."
+msgstr "Nhamba <span class=\"mono\">%(ref)s</span> ye%(title)s musi wa%(when)s."
+
+#: core/templates/core/booking_confirmation.html
+#: core/templates/core/checkout.html
+msgid "Pay %(amount)s"
+msgstr "Bhadhara %(amount)s"
+
+#: core/templates/core/about.html core/templates/core/base.html
+msgid "How it works"
+msgstr "Zvinoshanda sei"
+
+#: core/templates/core/about.html
+msgid "Tourism money that reaches the village, not just the viewpoint."
+msgstr "Mari yekushanya inosvika kumusha, kwete kunzvimbo dzekuona chete."
+
+#: core/templates/core/about.html
+msgid ""
+"Most visitors to Zimbabwe see Victoria Falls and little else. Smart "
+"Dzimbabwe helps community hosts get online by voice, spreads visitors to "
+"places with room, and shows every guest exactly where their money went."
+msgstr ""
+"Vashanyi vazhinji vekuZimbabwe vanoona Victoria Falls chete. Smart Dzimbabwe"
+" inobatsira vagamuchiri venharaunda kupinda paindaneti nezwi, inoparadzira "
+"vashanyi kunzvimbo dzine nzvimbo, uye inoratidza muenzi wese kwakaenda mari "
+"yake."
+
+#: core/templates/core/about.html
+msgid "Hosts list by voice"
+msgstr "Vagamuchiri vanonyora nezwi"
+
+#: core/templates/core/about.html
+msgid ""
+"A homestay host in Binga or a carver in Masvingo records a voice note in "
+"Shona, Ndebele or English. The platform drafts the listing; the host checks "
+"it and adds photos."
+msgstr ""
+"Mugamuchiri wevaenzi kuBinga kana muvezi kuMasvingo anorekodha meseji yezwi "
+"muchiShona, chiNdebele kana Chirungu. Puratifomu inonyora chiziviso; "
+"mugamuchiri anochitarisa owedzera mifananidzo."
+
+#: core/templates/core/about.html
+msgid "Visitors are spread fairly"
+msgstr "Vashanyi vanoparadzirwa zvakaenzana"
+
+#: core/templates/core/about.html
+msgid ""
+"Every circuit has a comfortable visitor capacity. Busy places are nudged "
+"down the rankings and quiet communities nudged up — with the reasons shown "
+"on every card."
+msgstr ""
+"Nzvimbo imwe neimwe ine huwandu hwevashanyi hwakakodzera. Nzvimbo dzakazara "
+"dzinodzikiswa zvishoma pakurongwa uye nharaunda dzakanyarara "
+"dzinokwidziridzwa — zvikonzero zvichiratidzwa pakadhi rimwe nerimwe."
+
+#: core/templates/core/about.html
+msgid "Money is split in the open"
+msgstr "Mari inopatsanurwa pachena"
+
+#: core/templates/core/about.html
+msgid ""
+"Guests pay by mobile money or card. Each payment is divided into host, "
+"community, processing and platform lines that always add up to the cent."
+msgstr ""
+"Vaenzi vanobhadhara nemobile money kana kadhi. Mubhadharo wega wega "
+"unopatsanurwa kumugamuchiri, nharaunda, kubhadharisa nepuratifomu, uye zvose"
+" zvinoenzana kusvika kusendi."
+
+#: core/templates/core/about.html core/templates/core/base.html
+msgid "Fair ranking"
+msgstr "Kurongwa kwakaenzana"
+
+#: core/templates/core/about.html
+msgid "How the traffic decentralisation engine works"
+msgstr "Mashandiro ehurongwa hwekuparadzira vashanyi"
+
+#: core/templates/core/about.html
+msgid "Pressure sets the crowd level you see on every card —"
+msgstr ""
+"Kumanikidzwa ndiko kunoratidza kuzara kwaunoona pakadhi rimwe nerimwe —"
+
+#: core/templates/core/about.html core/engines/decentralization.py
+msgid "Quiet"
+msgstr "Pakanyarara"
+
+#: core/templates/core/about.html core/engines/decentralization.py
+msgid "Steady"
+msgstr "Pakagadzikana"
+
+#: core/templates/core/about.html core/engines/decentralization.py
+msgid "Busy"
+msgstr "Pakazara"
+
+#: core/templates/core/about.html
+msgid "or"
+msgstr "kana"
+
+#: core/templates/core/about.html core/engines/decentralization.py
+msgid "Very busy"
+msgstr "Pakazara zvikuru"
+
+#: core/templates/core/about.html
+msgid ""
+"— and feeds the ranking. When a place is busy, we suggest quieter places "
+"with the same character within reach."
+msgstr ""
+"— uye kunobatsira pakurongwa. Kana nzvimbo yakazara, tinokurudzira nzvimbo "
+"dzakanyarara dzakafanana dziri padhuze."
+
+#: core/templates/core/about.html
+msgid "The payment split"
+msgstr "Kupatsanurwa kwemubhadharo"
+
+#: core/templates/core/about.html
+msgid "Lower commission where visitors are fewer"
+msgstr "Komisheni shoma kune vashanyi vashoma"
+
+#: core/templates/core/about.html
+msgid ""
+"Hosts are paid automatically: as soon as a guest pays, the host's share is "
+"sent to their EcoCash, OneMoney or InnBucks wallet, with a statement for "
+"every transfer. If a booking is cancelled, the refund goes straight back to "
+"the account the guest paid with."
+msgstr ""
+"Vagamuchiri vanobhadharwa pachavo: muenzi paanongobhadhara, chikamu "
+"chemugamuchiri chinotumirwa kuEcoCash, OneMoney kana InnBucks yake, pamwe "
+"nechirevo pakutumira kwese. Kana kubhuka kwakanzurwa, mari inodzoserwa "
+"zvakananga kuakaundi yakabhadhara nayo muenzi."
+
+#: core/templates/core/about.html
+msgid "Example: $100 paid by EcoCash to a host in an established hub."
+msgstr ""
+"Muenzaniso: $100 yakabhadharwa neEcoCash kumugamuchiri ari munzvimbo "
+"inozivikanwa."
+
+#: core/templates/core/about.html core/templates/core/operator_dashboard.html
+msgid "Live listings"
+msgstr "Zviziviso zviri kushanda"
+
+#: core/templates/core/about.html
+msgid "Built by"
+msgstr "Yakagadzirwa na"
+
+#: core/templates/core/about.html
+msgid "Team Intellix Coders"
+msgstr ""
+
+#: core/templates/core/about.html
+msgid "Harare Institute of Technology"
+msgstr ""
+
+#: core/templates/core/about.html core/templates/core/explore.html
+msgid "Find a host"
+msgstr "Tsvaga mugamuchiri"
+
+#: core/templates/core/about.html core/templates/core/onboard_operator.html
+#: core/templates/core/base.html
+msgid "Become a host"
+msgstr "Iva mugamuchiri"
+
+#: core/templates/core/about.html
+msgid ""
+"For each destination we add up guest visits from bookings over the last 30 "
+"days and the next 60, giving the most weight to the next fortnight. We "
+"divide that by how many visitors the community can comfortably host to get "
+"its <strong>pressure</strong>."
+msgstr ""
+"Panzvimbo imwe neimwe tinoverenga vashanyi kubva pakubhuka kwemazuva 30 "
+"apfuura nemazuva 60 anotevera, tichinyanya kukoshesa mavhiki maviri "
+"anotevera. Tinozvigovanisa nehuwandu hwevashanyi vanogona kugamuchirwa "
+"zvakanaka nenharaunda kuti tiwane <strong>kumanikidzwa</strong> kwayo."
+
+#: core/templates/core/about.html
+msgid ""
+"Today the spread index across Zimbabwe is <strong>%(idx)s</strong> (0 = "
+"visitors spread evenly, 1 = everyone in one place)."
+msgstr ""
+"Nhasi chiyero chekuparadzirwa muZimbabwe ndi<strong>%(idx)s</strong> (0 = "
+"vashanyi vakaparadzirwa zvakaenzana, 1 = vese vari panzvimbo imwe)."
+
+#: core/templates/core/manage_booking.html
+msgid "Find your booking"
+msgstr "Tsvaga kubhuka kwako"
+
+#: core/templates/core/manage_booking.html
+msgid ""
+"Enter the reference from your receipt and the email you booked with to view,"
+" download or cancel it."
+msgstr ""
+"Isa nhamba iri parisiti yako neemail yawakabhuka nayo kuti uone, "
+"udhaunirodhe kana ukanzure."
+
+#: core/templates/core/manage_booking.html
+#: core/templates/core/storefront_detail.html
+msgid "Booking reference"
+msgstr "Nhamba yekubhuka"
+
+#: core/templates/core/manage_booking.html
+msgid "Email address"
+msgstr "Kero yeemail"
+
+#: core/templates/core/manage_booking.html
+msgid "Find booking"
+msgstr "Tsvaga kubhuka"
+
+#: core/templates/core/manage_booking.html
+msgid "Lost your reference? Email %(email)s and we'll help."
+msgstr "Warasa nhamba yako? Tumira email ku%(email)s tichakubatsira."
+
+#: core/templates/core/generate_storefront.html
+#: core/templates/core/onboard_operator.html
+msgid "1 · Your details"
+msgstr "1 · Ruzivo rwako"
+
+#: core/templates/core/generate_storefront.html
+#: core/templates/core/onboard_operator.html
+msgid "2 · Describe it"
+msgstr "2 · Zvitsanangure"
+
+#: core/templates/core/generate_storefront.html
+msgid "3 · Check &amp; publish"
+msgstr "3 · Tarisa uburitse"
+
+#: core/templates/core/generate_storefront.html
+msgid "Tell guests what you offer"
+msgstr "Udza vaenzi zvaunopa"
+
+#: core/templates/core/generate_storefront.html
+msgid ""
+"Speak or type in Shona, Ndebele or English. Mention what guests will do, "
+"where you are, how long it takes and your price."
+msgstr ""
+"Taura kana kunyora muchiShona, chiNdebele kana Chirungu. Taura zvichaitwa "
+"nevaenzi, kwauri, nguva inotorwa nemutengo wako."
+
+#: core/templates/core/generate_storefront.html
+msgid "Start recording"
+msgstr "Tanga kurekodha"
+
+#: core/templates/core/generate_storefront.html
+msgid "Language you're speaking"
+msgstr "Mutauro waunotaura"
+
+#: core/templates/core/generate_storefront.html
+msgid "Shona"
+msgstr "ChiShona"
+
+#: core/templates/core/generate_storefront.html
+msgid "Ndebele"
+msgstr "ChiNdebele"
+
+#: core/templates/core/generate_storefront.html
+#: core/templates/core/storefront_detail.html
+msgid "English"
+msgstr "Chirungu"
+
+#: core/templates/core/generate_storefront.html
+msgid "Tap the microphone and start talking"
+msgstr "Baya maikorofoni wotanga kutaura"
+
+#: core/templates/core/generate_storefront.html
+msgid "Your voice note — it will play on your listing"
+msgstr "Meseji yako yezwi — ichaitwa pachiziviso chako"
+
+#: core/templates/core/generate_storefront.html
+msgid "Or upload a voice note (WhatsApp audio works)"
+msgstr "Kana isa meseji yezwi (yeWhatsApp inoshanda)"
+
+#: core/templates/core/generate_storefront.html
+msgid "Your description"
+msgstr "Tsananguro yako"
+
+#: core/templates/core/generate_storefront.html
+msgid "— edit anything the recording got wrong"
+msgstr "— gadzirisa chero chakanyorwa zvisiri izvo"
+
+#: core/templates/core/generate_storefront.html
+msgid ""
+"e.g. I offer a homestay near Great Zimbabwe, $35 per night, breakfast "
+"included, ten minutes' walk to the monument."
+msgstr ""
+"sem. Ndinopa pekurara padhuze neGreat Zimbabwe, $35 pausiku, kudya "
+"kwemangwanani kunosanganisirwa, maminitsi gumi kufamba kusvika kumatongo."
+
+#: core/templates/core/generate_storefront.html
+msgid "Draft my listing"
+msgstr "Nyora chiziviso changu"
+
+#: core/templates/core/generate_storefront.html
+msgid "Check your listing"
+msgstr "Tarisa chiziviso chako"
+
+#: core/templates/core/generate_storefront.html
+msgid ""
+"We drafted this from your description. Change anything, add a photo, then "
+"publish."
+msgstr ""
+"Tanyora izvi kubva patsananguro yako. Chinja chero chinhu, isa mufananidzo, "
+"wozoburitsa."
+
+#: core/templates/core/generate_storefront.html
+msgid "Your voice note will be on the listing"
+msgstr "Meseji yako yezwi ichava pachiziviso"
+
+#: core/templates/core/generate_storefront.html
+msgid "Guests can play it to hear you describe the experience."
+msgstr "Vaenzi vanogona kuiridza kuti vanzwe uchitsanangura chiitiko."
+
+#: core/templates/core/generate_storefront.html
+msgid "Price in USD"
+msgstr "Mutengo muUSD"
+
+#: core/templates/core/generate_storefront.html
+msgid "Per person, or per night for a homestay."
+msgstr "Pamunhu, kana pausiku kana iri imba yevaenzi."
+
+#: core/templates/core/generate_storefront.html
+msgid "Required · shows on every card"
+msgstr "Inodiwa · inoratidzwa pakadhi rese"
+
+#: core/templates/core/generate_storefront.html
+msgid "Optional · up to 12"
+msgstr "Kana uchida · kusvika gumi nembiri"
+
+#: core/templates/core/generate_storefront.html
+msgid "Optional · under 60 MB"
+msgstr "Kana uchida · pasi pe60 MB"
+
+#: core/templates/core/generate_storefront.html
+msgid "Optional"
+msgstr "Kana uchida"
+
+#: core/templates/core/generate_storefront.html
+msgid "Start again"
+msgstr "Tanga patsva"
+
+#: core/templates/core/generate_storefront.html
+msgid "Publish listing"
+msgstr "Buritsa chiziviso"
+
+#: core/templates/core/404.html
+msgid "This path doesn't lead anywhere"
+msgstr "Nzira iyi haiendi kwese kwese"
+
+#: core/templates/core/404.html
+msgid "The page may have moved, or the listing may no longer be available."
+msgstr "Peji ingave yakatamiswa, kana chiziviso chingave chisisipo."
+
+#: core/templates/core/404.html
+msgid "Explore experiences"
+msgstr "Ongorora zviitiko"
+
+#: core/templates/core/404.html
+msgid "Go home"
+msgstr "Dzokera kumba"
+
+#: core/templates/core/operator_login.html
+msgid "Operator Portal"
+msgstr "Portal yeVagamuchiri"
+
+#: core/templates/core/operator_login.html
+msgid "For hosts, guides and artisans"
+msgstr "Kuvagamuchiri, vatungamiri nemhizha"
+
+#: core/templates/core/operator_login.html
+msgid "Your bookings and payouts, in one place."
+msgstr "Kubhuka kwako nemari yaunobhadharwa, panzvimbo imwe."
+
+#: core/templates/core/operator_login.html
+msgid ""
+"See who's visiting, update your listings and follow every dollar to your "
+"phone."
+msgstr ""
+"Ona vari kuuya, gadzirisa zviziviso zvako uye tevera dhora rega rega kusvika"
+" pafoni yako."
+
+#: core/templates/core/operator_login.html
+#: core/templates/core/onboard_operator.html
+msgid "Sign in"
+msgstr "Pinda"
+
+#: core/templates/core/operator_login.html
+msgid "Username"
+msgstr "Zita rekushandisa"
+
+#: core/templates/core/operator_login.html
+#: core/templates/core/onboard_operator.html
+msgid "Password"
+msgstr "Pasiwedhi"
+
+#: core/templates/core/operator_login.html
+msgid ""
+"Forgot your password? Ask the platform team to reset it — have your "
+"registered phone number ready."
+msgstr ""
+"Wakanganwa pasiwedhi yako? Kumbira chikwata chepuratifomu kuti vaigadzirise "
+"— gadzirira nhamba yefoni yawakanyoresa."
+
+#: core/templates/core/operator_login.html
+msgid ""
+"New here? <a href=\"%(join_url)s\">Create a host account</a> — it takes two "
+"minutes."
+msgstr ""
+"Uri mutsva? <a href=\"%(join_url)s\">Gadzira akaundi yemugamuchiri</a> — "
+"zvinotora maminitsi maviri."
+
+#: core/templates/core/operator_earnings.html
+msgid "Waiting to be paid"
+msgstr "Yakamirira kubhadharwa"
+
+#: core/templates/core/operator_earnings.html
+msgid "Fees &amp; levy"
+msgstr "Mibhadharo nemuripo"
+
+#: core/templates/core/operator_earnings.html
+msgid "Booking by booking"
+msgstr "Kubhuka kumwe nekumwe"
+
+#: core/templates/core/operator_earnings.html
+#: core/templates/core/operator_dashboard.html
+#: core/templates/core/operator_bookings.html
+msgid "Listing"
+msgstr "Chiziviso"
+
+#: core/templates/core/operator_earnings.html
+msgid "Guest paid"
+msgstr "Muenzi akabhadhara"
+
+#: core/templates/core/operator_earnings.html
+msgid "You get"
+msgstr "Unowana"
+
+#: core/templates/core/operator_earnings.html
+msgid "Payout"
+msgstr "Kubhadharwa"
+
+#: core/templates/core/operator_earnings.html
+msgid "Statement"
+msgstr "Chirevo"
+
+#: core/templates/core/operator_earnings.html
+msgid "Your earnings appear here as soon as a guest pays."
+msgstr "Mari yaunowana inoonekwa pano muenzi paanongobhadhara."
+
+#: core/templates/core/operator_earnings.html
+msgid "By listing"
+msgstr "Nechiziviso"
+
+#: core/templates/core/operator_earnings.html
+msgid "No paid bookings yet."
+msgstr "Hapasati pane kubhuka kwakabhadharwa."
+
+#: core/templates/core/operator_profile_edit.html
+msgid "Profile &amp; payouts"
+msgstr "Ruzivo rwako nekubhadharwa"
+
+#: core/templates/core/operator_profile_edit.html
+msgid "Guests see your name, photo and area. Your payout number is private."
+msgstr ""
+"Vaenzi vanoona zita rako, mufananidzo nenzvimbo yako. Nhamba yaunobhadharwa "
+"nayo yakavanzika."
+
+#: core/templates/core/operator_profile_edit.html
+msgid "About you"
+msgstr "Nezvako"
+
+#: core/templates/core/operator_profile_edit.html
+msgid "Name or business name"
+msgstr "Zita kana zita rebhizinesi"
+
+#: core/templates/core/operator_profile_edit.html
+#: core/templates/core/onboard_operator.html
+#: core/templates/core/storefront_detail.html
+msgid "Phone"
+msgstr "Foni"
+
+#: core/templates/core/operator_profile_edit.html
+#: core/templates/core/onboard_operator.html
+#: core/templates/core/storefront_detail.html
+msgid "Email"
+msgstr "Email"
+
+#: core/templates/core/operator_profile_edit.html
+msgid "(booking alerts)"
+msgstr "(zviziviso zvekubhuka)"
+
+#: core/templates/core/operator_profile_edit.html
+msgid "Where you host"
+msgstr "Kwaunogamuchira vaenzi"
+
+#: core/templates/core/operator_profile_edit.html
+msgid "Language you speak with guests"
+msgstr "Mutauro waunotaura nevaenzi"
+
+#: core/templates/core/operator_profile_edit.html
+msgid "A few words about you"
+msgstr "Mashoko mashoma nezvako"
+
+#: core/templates/core/operator_profile_edit.html
+#: core/templates/core/onboard_operator.html
+msgid "Profile photo"
+msgstr "Mufananidzo wako"
+
+#: core/templates/core/operator_profile_edit.html
+msgid "A friendly face builds trust"
+msgstr "Chiso chine ushamwari chinovaka kuvimbana"
+
+#: core/templates/core/operator_profile_edit.html
+msgid "Where we send your money"
+msgstr "Kwatinotumira mari yako"
+
+#: core/templates/core/operator_profile_edit.html
+msgid "Wallet"
+msgstr "Wallet"
+
+#: core/templates/core/operator_profile_edit.html
+#: core/templates/core/onboard_operator.html
+msgid "Wallet number"
+msgstr "Nhamba yewallet"
+
+#: core/templates/core/operator_profile_edit.html
+msgid "Must be registered in your name."
+msgstr "Inofanira kunge yakanyoreswa muzita rako."
+
+#: core/templates/core/operator_profile_edit.html
+msgid "Save profile"
+msgstr "Chengeta ruzivo"
+
+#: core/templates/core/receipt.html
+msgid "Manage or cancel"
+msgstr "Gadzirisa kana kukanzura"
+
+#: core/templates/core/receipt.html
+msgid "Refunded"
+msgstr "Yakadzoserwa"
+
+#: core/templates/core/receipt.html
+msgid "Partly refunded"
+msgstr "Yakadzoserwa chikamu"
+
+#: core/templates/core/receipt.html core/templates/core/operator_bookings.html
+msgid "Paid"
+msgstr "Yakabhadharwa"
+
+#: core/templates/core/receipt.html
+msgid "Booking ref"
+msgstr "Nhamba yekubhuka"
+
+#: core/templates/core/receipt.html core/templates/core/receipt_verify.html
+#: core/templates/core/operator_bookings.html
+msgid "Guest"
+msgstr "Muenzi"
+
+#: core/templates/core/receipt.html
+msgid "Total paid"
+msgstr "Mari yose yakabhadharwa"
+
+#: core/templates/core/receipt.html
+msgid "Where your money went"
+msgstr "Kwakaenda mari yako"
+
+#: core/templates/core/receipt.html
+msgid "Payment split"
+msgstr "Kupatsanurwa kwemubhadharo"
+
+#: core/templates/core/receipt.html
+msgid "Check this receipt is genuine"
+msgstr "Tarisa kuti risiti iri yechokwadi"
+
+#: core/templates/core/receipt.html
+msgid "You're booked, %(name)s."
+msgstr "Wabhuka, %(name)s."
+
+#: core/templates/core/receipt.html
+msgid ""
+"Your visit with %(host)s is confirmed. A copy of this receipt is on its way "
+"to %(email)s."
+msgstr ""
+"Kushanya kwako na%(host)s kwasimbiswa. Kopi yerisiti iyi iri kutumirwa "
+"ku%(email)s."
+
+#: core/templates/core/receipt.html
+msgid ""
+"Scan the code or visit <a href=\"%(url)s\" class=\"mono\" style=\"word-"
+"break:break-all\">%(url)s</a>. Hosts can scan it on arrival."
+msgstr ""
+"Skena kodhi kana shanyira <a href=\"%(url)s\" class=\"mono\" style=\"word-"
+"break:break-all\">%(url)s</a>. Vagamuchiri vanogona kuiskena paunosvika."
+
+#: core/templates/core/operator_dashboard.html
+#: core/templates/core/operator_storefronts.html
+msgid "New listing"
+msgstr "Chiziviso chitsva"
+
+#: core/templates/core/operator_dashboard.html
+msgid "Waiting to be sent"
+msgstr "Yakamirira kutumirwa"
+
+#: core/templates/core/operator_dashboard.html
+msgid "Paid out so far"
+msgstr "Yakabhadharwa kusvika parizvino"
+
+#: core/templates/core/operator_dashboard.html
+msgid "Earned this month"
+msgstr "Yawawana mwedzi uno"
+
+#: core/templates/core/operator_dashboard.html
+msgid "Upcoming visits"
+msgstr "Kushanya kuri kuuya"
+
+#: core/templates/core/operator_dashboard.html
+msgid "All bookings"
+msgstr "Kubhuka kwese"
+
+#: core/templates/core/operator_dashboard.html
+msgid ""
+"Confirmed visits appear here with the guest's name and booking reference."
+msgstr ""
+"Kushanya kwakasimbiswa kunoratidzwa pano nezita remuenzi nenhamba yekubhuka."
+
+#: core/templates/core/operator_dashboard.html
+msgid "Your rate"
+msgstr "Mwero wako"
+
+#: core/templates/core/operator_dashboard.html
+msgid "Your listings"
+msgstr "Zviziviso zvako"
+
+#: core/templates/core/operator_dashboard.html
+msgid "Manage"
+msgstr "Gadzirisa"
+
+#: core/templates/core/operator_dashboard.html
+#: core/templates/core/operator_bookings.html
+msgid "Status"
+msgstr "Mamiriro"
+
+#: core/templates/core/operator_dashboard.html
+msgid "Price"
+msgstr "Mutengo"
+
+#: core/templates/core/operator_dashboard.html
+#: core/templates/core/operator_storefronts.html
+msgid "Live"
+msgstr "Iri kushanda"
+
+#: core/templates/core/operator_dashboard.html
+#: core/templates/core/operator_storefronts.html
+msgid "Paused"
+msgstr "Yakamiswa"
+
+#: core/templates/core/operator_dashboard.html
+#: core/templates/core/operator_storefronts.html
+msgid "Edit"
+msgstr "Gadzirisa"
+
+#: core/templates/core/operator_dashboard.html
+msgid "You don't have a listing yet."
+msgstr "Hausati wava nechiziviso."
+
+#: core/templates/core/operator_dashboard.html
+msgid "Create one by voice"
+msgstr "Gadzira nezwi"
+
+#: core/templates/core/operator_dashboard.html
+msgid "You have %(n)s upcoming visit."
+msgid_plural "You have %(n)s upcoming visits."
+msgstr[0] "Une kushanya %(n)s kuri kuuya."
+msgstr[1] "Une kushanya %(n)s kuri kuuya."
+
+#: core/templates/core/operator_dashboard.html
+msgid "Sent automatically to %(method)s %(number)s"
+msgstr "Inotumirwa pachayo ku%(method)s %(number)s"
+
+#: core/templates/core/operator_dashboard.html
+msgid "%(name)s right now"
+msgstr "%(name)s izvozvi"
+
+#: core/templates/core/operator_dashboard.html
+msgid "You keep <strong>%(amount)s</strong> of every $100 booked."
+msgstr "Unowana <strong>%(amount)s</strong> pa$100 yega yega yakabhukwa."
+
+#: core/templates/core/receipt_verify.html
+msgid "Genuine receipt"
+msgstr "Risiti yechokwadi"
+
+#: core/templates/core/receipt_verify.html
+msgid "Date of visit"
+msgstr "Zuva rekushanya"
+
+#: core/templates/core/receipt_verify.html
+msgid "This receipt was refunded"
+msgstr "Risiti iyi yakadzoserwa mari"
+
+#: core/templates/core/receipt_verify.html
+msgid "We can't find that receipt"
+msgstr "Hatiwane risiti iyoyo"
+
+#: core/templates/core/receipt_verify.html
+msgid "%(num)s was paid in full through Smart Dzimbabwe."
+msgstr "%(num)s yakabhadharwa yose kuburikidza neSmart Dzimbabwe."
+
+#: core/templates/core/receipt_verify.html
+msgid "%(num)s is no longer valid for a visit."
+msgstr "%(num)s haichashandi pakushanya."
+
+#: core/templates/core/receipt_verify.html
+msgid ""
+"Check the number <span class=\"mono\">%(receipt_number)s</span>. Genuine "
+"receipts start with RCT- and are issued only after payment."
+msgstr ""
+"Tarisa nhamba <span class=\"mono\">%(receipt_number)s</span>. Marisiti "
+"echokwadi anotanga neRCT- uye anopiwa chete mushure mekubhadhara."
+
+#: core/templates/core/checkout.html
+msgid "How would you like to pay?"
+msgstr "Ungada kubhadhara sei?"
+
+#: core/templates/core/checkout.html
+msgid "Mobile money"
+msgstr "Mobile money"
+
+#: core/templates/core/checkout.html core/templates/core/base.html
+msgid "EcoCash"
+msgstr ""
+
+#: core/templates/core/checkout.html
+msgid "Approve on your phone"
+msgstr "Bvumidza pafoni yako"
+
+#: core/templates/core/checkout.html core/templates/core/base.html
+msgid "OneMoney"
+msgstr ""
+
+#: core/templates/core/checkout.html core/templates/core/base.html
+msgid "InnBucks"
+msgstr ""
+
+#: core/templates/core/checkout.html
+msgid "Approve in the app"
+msgstr "Bvumidza muapp"
+
+#: core/templates/core/checkout.html
+msgid "Mobile number that will approve the payment"
+msgstr "Nhamba yefoni ichabvumidza mubhadharo"
+
+#: core/templates/core/checkout.html
+msgid "You'll get a prompt to enter your PIN. Keep your phone nearby."
+msgstr "Uchabvunzwa kuisa PIN yako. Iva nefoni yako padhuze."
+
+#: core/templates/core/checkout.html
+msgid "Card"
+msgstr "Kadhi"
+
+#: core/templates/core/checkout.html
+msgid "Visa, Mastercard or ZimSwitch"
+msgstr "Visa, Mastercard kana ZimSwitch"
+
+#: core/templates/core/checkout.html
+msgid "Paid securely on Paynow"
+msgstr "Yakabhadharwa zvakachengeteka paPaynow"
+
+#: core/templates/core/checkout.html
+msgid ""
+"Payments are processed by Paynow. We never see your PIN or card number."
+msgstr ""
+"Mibhadharo inoitwa naPaynow. Isu hatimboone PIN yako kana nhamba yekadhi."
+
+#: core/templates/core/checkout.html
+#: core/templates/core/storefront_detail.html
+msgid "Nights × guests"
+msgstr "Husiku × vaenzi"
+
+#: core/templates/core/checkout.html
+msgid "Name"
+msgstr "Zita"
+
+#: core/templates/core/checkout.html
+msgid "Total (USD)"
+msgstr "Huwandu (USD)"
+
+#: core/templates/core/checkout.html
+msgid "Change dates or guests"
+msgstr "Chinja mazuva kana vaenzi"
+
+#: core/templates/core/checkout.html
+msgid "Booking <span class=\"mono\">%(ref)s</span> is held for you while you pay."
+msgstr ""
+"Kubhuka <span class=\"mono\">%(ref)s</span> kwakachengeterwa iwe paunenge "
+"uchibhadhara."
+
+#: core/templates/core/checkout.html
+msgid "Hosted by %(name)s"
+msgstr "Anogamuchirwa na%(name)s"
+
+#: core/templates/core/checkout.html
+msgid ""
+"<strong style=\"color:var(--msasa)\">%(amount)s</strong> goes to %(name)s "
+"and %(levy)s to the local community fund."
+msgstr ""
+"<strong style=\"color:var(--msasa)\">%(amount)s</strong> inoenda ku%(name)s "
+"uye %(levy)s kuhomwe yenharaunda."
+
+#: core/templates/core/onboard_operator.html
+msgid "Free to join"
+msgstr "Kujoina mahara"
+
+#: core/templates/core/onboard_operator.html
+msgid "Share your place, your craft, your stories."
+msgstr "Govera nzvimbo yako, basa remaoko ako, nyaya dzako."
+
+#: core/templates/core/onboard_operator.html
+msgid ""
+"No website or smartphone skills needed. Tell us about what you offer in your"
+" own language. When a guest pays, your share goes straight to your EcoCash, "
+"OneMoney or InnBucks."
+msgstr ""
+"Hapana unyanzvi hwewebhusaiti kana smartphone hunodiwa. Tiudze zvaunopa "
+"nemutauro wako. Muenzi paanobhadhara, chikamu chako chinoenda zvakananga "
+"kuEcoCash, OneMoney kana InnBucks yako."
+
+#: core/templates/core/onboard_operator.html
+msgid "3 · Publish"
+msgstr "3 · Buritsa"
+
+#: core/templates/core/onboard_operator.html
+msgid "Create your host account"
+msgstr "Gadzira akaundi yako yemugamuchiri"
+
+#: core/templates/core/onboard_operator.html
+msgid "Already hosting?"
+msgstr "Watogamuchira vaenzi?"
+
+#: core/templates/core/onboard_operator.html
+msgid "Your name or business name"
+msgstr "Zita rako kana rebhizinesi"
+
+#: core/templates/core/onboard_operator.html
+msgid "Where you host guests"
+msgstr "Kwaunogamuchira vaenzi"
+
+#: core/templates/core/onboard_operator.html
+msgid "Choose a place"
+msgstr "Sarudza nzvimbo"
+
+#: core/templates/core/onboard_operator.html
+#: core/templates/core/partials/lang_switch.html
+msgid "Language"
+msgstr "Mutauro"
+
+#: core/templates/core/onboard_operator.html
+msgid "Get paid with"
+msgstr "Bhadharwa ne"
+
+#: core/templates/core/onboard_operator.html
+msgid "— optional, for booking alerts"
+msgstr "— kana uchida, kuzviziviso zvekubhuka"
+
+#: core/templates/core/onboard_operator.html
+msgid "— leave blank to use your phone"
+msgstr "— siya pasina kuti ushandise foni yako"
+
+#: core/templates/core/onboard_operator.html
+msgid "Choose a username"
+msgstr "Sarudza zita rekushandisa"
+
+#: core/templates/core/onboard_operator.html
+msgid "— 8+ characters"
+msgstr "— mavara 8 kana kupfuura"
+
+#: core/templates/core/onboard_operator.html
+msgid "Guests book more often with a face they can see"
+msgstr "Vaenzi vanowanzobhuka kana vachiona chiso"
+
+#: core/templates/core/onboard_operator.html
+msgid "I agree to the host agreement and privacy policy"
+msgstr "Ndinobvumirana nechibvumirano chevagamuchiri nemutemo wekuvanzika"
+
+#: core/templates/core/onboard_operator.html core/templates/core/base.html
+#: core/templates/core/legal/host_agreement.html
+#: core/templates/core/legal/privacy.html
+#: core/templates/core/legal/cancellations.html
+#: core/templates/core/legal/terms.html
+msgid "Host agreement"
+msgstr "Chibvumirano chevagamuchiri"
+
+#: core/templates/core/onboard_operator.html core/templates/core/base.html
+msgid "Privacy policy"
+msgstr "Mutemo wekuvanzika"
+
+#: core/templates/core/onboard_operator.html
+msgid "Continue"
+msgstr "Enderera mberi"
+
+#: core/templates/core/operator_storefronts.html
+msgid "Pause a listing to stop new bookings without losing its reviews."
+msgstr ""
+"Misa chiziviso kuti umise kubhuka kutsva usingarasikirwe nezvakataurwa "
+"nevaenzi."
+
+#: core/templates/core/operator_storefronts.html
+msgid "add a photo"
+msgstr "isa mufananidzo"
+
+#: core/templates/core/operator_storefronts.html
+#: core/templates/core/explore.html
+msgid "View"
+msgstr "Ona"
+
+#: core/templates/core/operator_storefronts.html
+msgid "Describe your first experience"
+msgstr "Tsanangura chiitiko chako chekutanga"
+
+#: core/templates/core/operator_storefronts.html
+msgid "Record a voice note and we'll draft the listing for you."
+msgstr "Rekodha meseji yezwi tichakunyorera chiziviso."
+
+#: core/templates/core/operator_storefronts.html
+msgid "Start"
+msgstr "Tanga"
+
+#: core/templates/core/explore.html
+msgid "Search"
+msgstr "Tsvaga"
+
+#: core/templates/core/explore.html
+msgid "Try “rhino”, “cooking”, “stay near the ruins”"
+msgstr "Edza “zvipembere”, “kubika”, “kurara padhuze nematongo”"
+
+#: core/templates/core/explore.html
+msgid "Destination"
+msgstr "Nzvimbo"
+
+#: core/templates/core/explore.html
+msgid "All destinations"
+msgstr "Nzvimbo dzese"
+
+#: core/templates/core/explore.html
+msgid "Sort"
+msgstr "Ronga"
+
+#: core/templates/core/explore.html
+msgid "Recommended"
+msgstr "Zvakakurudzirwa"
+
+#: core/templates/core/explore.html
+msgid "Best reviewed"
+msgstr "Zvakarumbidzwa zvikuru"
+
+#: core/templates/core/explore.html
+msgid "Price: low to high"
+msgstr "Mutengo: kubva pasi kuenda kumusoro"
+
+#: core/templates/core/explore.html
+msgid "Price: high to low"
+msgstr "Mutengo: kubva kumusoro kuenda pasi"
+
+#: core/templates/core/explore.html
+msgid "Newest hosts"
+msgstr "Vagamuchiri vatsva"
+
+#: core/templates/core/explore.html
+msgid "Experience type"
+msgstr "Rudzi rwechiitiko"
+
+#: core/templates/core/explore.html
+msgid "All"
+msgstr "Zvese"
+
+#: core/templates/core/explore.html
+msgid "Only quiet places"
+msgstr "Nzvimbo dzakanyarara chete"
+
+#: core/templates/core/explore.html
+msgid "Clear"
+msgstr "Bvisa"
+
+#: core/templates/core/explore.html
+msgid ""
+"You can still book here. If you'd like more space, these places share its "
+"character and have room."
+msgstr ""
+"Uchiri kugona kubhuka pano. Kana uchida nzvimbo yakawanda, nzvimbo idzi "
+"dzakafanana uye dzine nzvimbo."
+
+#: core/templates/core/explore.html
+msgid "Grid"
+msgstr "Gridhi"
+
+#: core/templates/core/explore.html
+msgid "3D gallery"
+msgstr "Mifananidzo ye3D"
+
+#: core/templates/core/explore.html core/templates/core/base.html
+msgid "Map"
+msgstr "Mepu"
+
+#: core/templates/core/explore.html
+msgid "How results are ordered"
+msgstr "Kurongwa kwemhinduro"
+
+#: core/templates/core/explore.html
+msgid ""
+"Listings are ranked on four things: how well they match your search, guest "
+"reviews, how much room their area has right now, and a fair start for new "
+"hosts."
+msgstr ""
+"Zviziviso zvinorongwa nezvinhu zvina: kuenderana nezvawatsvaga, zvakataurwa "
+"nevaenzi, nzvimbo iripo munharaunda yazvo izvozvi, uye mukana wakaenzana "
+"kuvagamuchiri vatsva."
+
+#: core/templates/core/explore.html
+msgid ""
+"Places near their visitor capacity move down a little; quiet communities "
+"move up. No host can pay to be placed higher."
+msgstr ""
+"Nzvimbo dzave kuda kuzara dzinodzika zvishoma; nharaunda dzakanyarara "
+"dzinokwira. Hapana mugamuchiri anogona kubhadhara kuti akwidziridzwe."
+
+#: core/templates/core/explore.html
+msgid "Nothing matches those filters"
+msgstr "Hapana chinoenderana nezvawasarudza"
+
+#: core/templates/core/explore.html
+msgid "Try a broader search, or see every host."
+msgstr "Edza kutsvaga kwakafara, kana kuona vagamuchiri vese."
+
+#: core/templates/core/explore.html
+msgid "Show all experiences"
+msgstr "Ratidza zviitiko zvese"
+
+#: core/templates/core/explore.html
+msgid "Use left and right arrow keys to turn the gallery"
+msgstr "Shandisa makiyi emiseve kuruboshwe nekurudyi kutenderedza mifananidzo"
+
+#: core/templates/core/explore.html
+msgid "Previous"
+msgstr "Yapfuura"
+
+#: core/templates/core/explore.html
+msgid "Next"
+msgstr "Inotevera"
+
+#: core/templates/core/explore.html
+msgid "View &amp; book"
+msgstr "Ona ubhuke"
+
+#: core/templates/core/explore.html
+msgid "Map of experiences"
+msgstr "Mepu yezviitiko"
+
+#: core/templates/core/explore.html
+msgid "Results"
+msgstr "Mhinduro"
+
+#: core/templates/core/explore.html
+msgid "%(n)s experience across Zimbabwe"
+msgid_plural "%(n)s experiences across Zimbabwe"
+msgstr[0] "Chiitiko %(n)s muZimbabwe"
+msgstr[1] "Zviitiko %(n)s muZimbabwe"
+
+#: core/templates/core/explore.html
+msgid "Results for “%(q)s”"
+msgstr "Mhinduro dze“%(q)s”"
+
+#: core/templates/core/explore.html
+msgid "%(name)s is %(level)s right now (%(pct)s%% of comfortable capacity)"
+msgstr "%(name)s: %(level)s izvozvi (%(pct)s%% yehuwandu hwakakodzera)"
+
+#: core/templates/core/explore.html
+msgid "%(name)s is %(level)s right now"
+msgstr "%(name)s: %(level)s izvozvi"
+
+#: core/templates/core/explore.html
+msgid ""
+"%(pct)s%% of the visitors its community can comfortably host. Good time to "
+"go."
+msgstr ""
+"%(pct)s%% yevashanyi vanogona kugamuchirwa zvakanaka nenharaunda. Inguva "
+"yakanaka yekuenda."
+
+#: core/templates/core/base.html
+msgid "Skip to content"
+msgstr "Svetukira kune zviri mukati"
+
+#: core/templates/core/base.html
+msgid "Smart Dzimbabwe home"
+msgstr "Kumba kweSmart Dzimbabwe"
+
+#: core/templates/core/base.html
+msgid "Community tourism"
+msgstr "Kushanya kwenharaunda"
+
+#: core/templates/core/base.html
+msgid "Menu"
+msgstr "Menyu"
+
+#: core/templates/core/base.html core/templates/core/storefront_detail.html
+msgid "Explore"
+msgstr "Ongorora"
+
+#: core/templates/core/base.html
+msgid "My booking"
+msgstr "Kubhuka kwangu"
+
+#: core/templates/core/base.html
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#: core/templates/core/base.html
+msgid "Host portal"
+msgstr "Portal yevagamuchiri"
+
+#: core/templates/core/base.html
+msgid ""
+"Book directly with Zimbabwe's homestay hosts, guides and artisans. Every "
+"receipt shows how your money was split."
+msgstr ""
+"Bhuka zvakananga nevagamuchiri vevaenzi, vatungamiri nemhizha dzeZimbabwe. "
+"Risiti yega yega inoratidza kupatsanurwa kwakaitwa mari yako."
+
+#: core/templates/core/base.html
+msgid "Visa"
+msgstr ""
+
+#: core/templates/core/base.html
+msgid "Mastercard"
+msgstr ""
+
+#: core/templates/core/base.html
+msgid "ZimSwitch"
+msgstr ""
+
+#: core/templates/core/base.html
+msgid "Travel"
+msgstr "Kufamba"
+
+#: core/templates/core/base.html
+msgid "All experiences"
+msgstr "Zviitiko zvese"
+
+#: core/templates/core/base.html
+msgid "Quiet places this month"
+msgstr "Nzvimbo dzakanyarara mwedzi uno"
+
+#: core/templates/core/base.html
+msgid "Homestays"
+msgstr "Dzimba dzevaenzi"
+
+#: core/templates/core/base.html
+msgid "Manage or cancel a booking"
+msgstr "Gadzirisa kana kukanzura kubhuka"
+
+#: core/templates/core/base.html
+msgid "Cancellations &amp; refunds"
+msgstr "Kukanzura nekudzoserwa mari"
+
+#: core/templates/core/base.html
+msgid "Hosts"
+msgstr "Vagamuchiri"
+
+#: core/templates/core/base.html
+msgid "List your experience"
+msgstr "Isa chiitiko chako"
+
+#: core/templates/core/base.html
+msgid "Host sign in"
+msgstr "Kupinda kwevagamuchiri"
+
+#: core/templates/core/base.html
+msgid "How payouts work"
+msgstr "Kubhadharwa kunoitwa sei"
+
+#: core/templates/core/base.html
+msgid "Terms of service"
+msgstr "Mitemo yekushandisa"
+
+#: core/templates/core/base.html
+msgid "Open crowd data (API)"
+msgstr "Ruzivo rwekuzara rwakavhurika (API)"
+
+#: core/templates/core/base.html
+msgid "Prices in USD · Harare time"
+msgstr "Mitengo muUSD · Nguva yeHarare"
+
+#: core/templates/core/base.html
+msgid "Main"
+msgstr "Huru"
+
+#: core/templates/core/base.html
+msgid "Home"
+msgstr "Kumba"
+
+#: core/templates/core/base.html
+msgid "My trip"
+msgstr "Rwendo rwangu"
+
+#: core/templates/core/base.html
+msgid "You're offline — showing saved pages."
+msgstr "Hauna indaneti — tiri kuratidza mapeji akachengetwa."
+
+#: core/templates/core/operator_bookings.html
+msgid ""
+"Mark a visit as completed once your guests have been — it lets them leave a "
+"verified review. If you can't host a booking, cancel it here and the guest "
+"is refunded automatically."
+msgstr ""
+"Ratidza kuti kushanya kwapera vaenzi vako vachinge vauya — izvi "
+"zvinovabvumira kunyora zvavakaona zvakasimbiswa. Kana usingakwanise "
+"kugamuchira kubhuka, kukanzure pano uye muenzi anodzoserwa mari pachayo."
+
+#: core/templates/core/operator_bookings.html
+msgid "Filter bookings"
+msgstr "Sefa kubhuka"
+
+#: core/templates/core/operator_bookings.html
+msgid "Visit"
+msgstr "Kushanya"
+
+#: core/templates/core/operator_bookings.html
+msgid "Your share"
+msgstr "Chikamu chako"
+
+#: core/templates/core/operator_bookings.html core/models.py
+msgid "Completed"
+msgstr "Zvapera"
+
+#: core/templates/core/operator_bookings.html
+msgid "Cancel"
+msgstr "Kanzura"
+
+#: core/templates/core/operator_bookings.html
+msgid "The guest will be refunded <strong>in full</strong> automatically."
+msgstr "Muenzi achadzoserwa mari <strong>yose</strong> pachayo."
+
+#: core/templates/core/operator_bookings.html
+msgid "Reason the guest will see"
+msgstr "Chikonzero chichaonekwa nemuenzi"
+
+#: core/templates/core/operator_bookings.html
+msgid "No bookings here yet."
+msgstr "Hapasati pane kubhuka pano."
+
+#: core/templates/core/storefront_detail.html
+msgid "This listing is paused"
+msgstr "Chiziviso ichi chakamiswa"
+
+#: core/templates/core/storefront_detail.html
+msgid "Only you can see it. Guests can't book until you publish it again."
+msgstr ""
+"Ndiwe chete unochiona. Vaenzi havagone kubhuka kusvika wachiburitsa zvakare."
+
+#: core/templates/core/storefront_detail.html
+msgid "Share"
+msgstr "Govera"
+
+#: core/templates/core/storefront_detail.html
+msgid "Host video"
+msgstr "Vhidhiyo yemugamuchiri"
+
+#: core/templates/core/storefront_detail.html
+msgid "Open 360° view"
+msgstr "Vhura mufananidzo we360°"
+
+#: core/templates/core/storefront_detail.html
+msgid "About this experience"
+msgstr "Nezvechiitiko ichi"
+
+#: core/templates/core/storefront_detail.html
+msgid "In the host's words"
+msgstr "Nemashoko emugamuchiri"
+
+#: core/templates/core/storefront_detail.html
+msgid "Hear it in their own voice"
+msgstr "Inzwa nezwi ravo pachavo"
+
+#: core/templates/core/storefront_detail.html
+msgid "Your host"
+msgstr "Mugamuchiri wako"
+
+#: core/templates/core/storefront_detail.html
+msgid "Pay online — no cash needed on the day"
+msgstr "Bhadhara paindaneti — hapana mari inodiwa pazuva racho"
+
+#: core/templates/core/storefront_detail.html
+msgid "Expect quiet trails and unhurried hosts."
+msgstr "Tarisira nzira dzakanyarara nevagamuchiri vasingamhanyi."
+
+#: core/templates/core/storefront_detail.html
+msgid "Want more space?"
+msgstr "Unoda nzvimbo yakawanda?"
+
+#: core/templates/core/storefront_detail.html
+msgid "These places have a similar feel and far fewer visitors right now."
+msgstr "Nzvimbo idzi dzakafanana uye dzine vashanyi vashoma zvikuru izvozvi."
+
+#: core/templates/core/storefront_detail.html
+msgid "Verified stay"
+msgstr "Rwendo rwakasimbiswa"
+
+#: core/templates/core/storefront_detail.html
+msgid "No reviews yet. Guests who book can review after their visit."
+msgstr ""
+"Hapasati pane zvakataurwa. Vaenzi vanobhuka vanogona kunyora mushure "
+"mekushanya."
+
+#: core/templates/core/storefront_detail.html
+msgid "Write a review"
+msgstr "Nyora zvawakaona"
+
+#: core/templates/core/storefront_detail.html
+msgid "Your name"
+msgstr "Zita rako"
+
+#: core/templates/core/storefront_detail.html
+msgid "SDZ-XXXXXX"
+msgstr ""
+
+#: core/templates/core/storefront_detail.html
+msgid "Adds a “verified stay” badge."
+msgstr "Inowedzera chiratidzo che“rwendo rwakasimbiswa”."
+
+#: core/templates/core/storefront_detail.html
+msgid "Rating"
+msgstr "Chiyero"
+
+#: core/templates/core/storefront_detail.html
+msgid "Your review"
+msgstr "Zvawakaona"
+
+#: core/templates/core/storefront_detail.html
+msgid "What made the visit special? Anything future guests should know?"
+msgstr ""
+"Chii chakaita kuti kushanya kunakidze? Pane zvinofanira kuzivikanwa nevaenzi"
+" vanotevera here?"
+
+#: core/templates/core/storefront_detail.html
+msgid "Publish review"
+msgstr "Buritsa zvawakaona"
+
+#: core/templates/core/storefront_detail.html
+msgid "Book this experience"
+msgstr "Bhuka chiitiko ichi"
+
+#: core/templates/core/storefront_detail.html
+msgid "Arrival"
+msgstr "Kusvika"
+
+#: core/templates/core/storefront_detail.html
+msgid "Full name"
+msgstr "Zita rizere"
+
+#: core/templates/core/storefront_detail.html
+msgid "— for your receipt"
+msgstr "— yerisiti yako"
+
+#: core/templates/core/storefront_detail.html
+msgid "Country"
+msgstr "Nyika"
+
+#: core/templates/core/storefront_detail.html
+msgid "Not available:"
+msgstr "Haawanikwe:"
+
+#: core/templates/core/storefront_detail.html
+msgid "I agree to the booking terms and cancellation policy"
+msgstr "Ndinobvumirana nemitemo yekubhuka nemutemo wekukanzura"
+
+#: core/templates/core/storefront_detail.html
+#: core/templates/core/legal/host_agreement.html
+#: core/templates/core/legal/privacy.html
+#: core/templates/core/legal/cancellations.html
+#: core/templates/core/legal/terms.html
+msgid "Terms"
+msgstr "Mitemo"
+
+#: core/templates/core/storefront_detail.html
+msgid "Continue to payment"
+msgstr "Enderera kukubhadhara"
+
+#: core/templates/core/storefront_detail.html
+msgid "This listing isn't taking bookings right now."
+msgstr "Chiziviso ichi hachisi kutambira kubhuka izvozvi."
+
+#: core/templates/core/storefront_detail.html
+msgid "Nearby &amp; similar"
+msgstr "Padhuze uye zvakafanana"
+
+#: core/templates/core/storefront_detail.html
+msgid "More community hosts"
+msgstr "Vamwe vagamuchiri venharaunda"
+
+#: core/templates/core/storefront_detail.html
+msgid "Book now"
+msgstr "Bhuka izvozvi"
+
+#: core/templates/core/storefront_detail.html
+msgid "Photo gallery"
+msgstr "Mifananidzo"
+
+#: core/templates/core/storefront_detail.html
+msgid "Close"
+msgstr "Vhara"
+
+#: core/templates/core/storefront_detail.html
+msgid "Previous photo"
+msgstr "Mufananidzo wapfuura"
+
+#: core/templates/core/storefront_detail.html
+msgid "Next photo"
+msgstr "Mufananidzo unotevera"
+
+#: core/templates/core/storefront_detail.html
+msgid "%(n)s review"
+msgid_plural "%(n)s reviews"
+msgstr[0] "Muenzi %(n)s akataura"
+msgstr[1] "Vaenzi %(n)s vakataura"
+
+#: core/templates/core/storefront_detail.html
+msgid "+%(n)s more"
+msgstr "+%(n)s mimwe"
+
+#: core/templates/core/storefront_detail.html
+msgid "Photos coming soon from %(name)s"
+msgstr "Mifananidzo ichauya kubva ku%(name)s"
+
+#: core/templates/core/storefront_detail.html
+msgid "Up to %(n)s guest"
+msgid_plural "Up to %(n)s guests"
+msgstr[0] "Kusvika muenzi %(n)s"
+msgstr[1] "Kusvika vaenzi %(n)s"
+
+#: core/templates/core/storefront_detail.html
+msgid "From %(name)s's voice note"
+msgstr "Kubva pameseji yezwi ya%(name)s"
+
+#: core/templates/core/storefront_detail.html
+msgid "Hosting since %(when)s"
+msgstr "Ari kugamuchira vaenzi kubva %(when)s"
+
+#: core/templates/core/storefront_detail.html
+msgid "Paid by %(method)s"
+msgstr "Anobhadharwa ne%(method)s"
+
+#: core/templates/core/storefront_detail.html
+msgid "About %(name)s"
+msgstr "Nezve%(name)s"
+
+#: core/templates/core/storefront_detail.html
+msgid ""
+"%(pct)s%% of the visitors this community can comfortably host over the "
+"coming weeks."
+msgstr ""
+"%(pct)s%% yevashanyi vanogona kugamuchirwa zvakanaka nenharaunda iyi "
+"mumavhiki ari kuuya."
+
+#: core/templates/core/storefront_detail.html
+msgid "Free cancellation up to %(full)s hours before your visit."
+msgstr ""
+"Kukanzura mahara kusvika maawa %(full)s zuva rekushanya risati rasvika."
+
+#: core/templates/core/storefront_detail.html
+msgid ""
+"<strong data-to-host>%(amount)s</strong> of this goes to %(name)s. You won't"
+" be charged yet."
+msgstr ""
+"<strong data-to-host>%(amount)s</strong> yemari iyi inoenda ku%(name)s. "
+"Hausati wabhadhariswa."
+
+#: core/templates/core/partials/listing_card.html
+msgid "New"
+msgstr "Mutsva"
+
+#: core/templates/core/partials/lang_switch.html
+msgid "Change"
+msgstr "Chinja"
+
+#: core/templates/core/partials/alt_link.html
+msgid "%(km)s km away"
+msgstr "%(km)s km kure"
+
+#: core/templates/core/legal/host_agreement.html
+#: core/templates/core/legal/privacy.html
+#: core/templates/core/legal/cancellations.html
+#: core/templates/core/legal/terms.html
+msgid "Legal"
+msgstr "Zvemutemo"
+
+#: core/templates/core/legal/host_agreement.html
+#: core/templates/core/legal/privacy.html
+#: core/templates/core/legal/cancellations.html
+#: core/templates/core/legal/terms.html
+msgid "Last updated"
+msgstr "Yakagadziridzwa pekupedzisira"
+
+#: core/templates/core/legal/host_agreement.html
+#: core/templates/core/legal/privacy.html
+#: core/templates/core/legal/cancellations.html
+#: core/templates/core/legal/terms.html
+msgid ""
+"This page is shown in English. The English version is the one that applies."
+msgstr "Peji iyi iri muChirungu. Shanduro yeChirungu ndiyo inoshanda."
+
+#: core/templates/core/legal/host_agreement.html
+#: core/templates/core/legal/privacy.html
+#: core/templates/core/legal/cancellations.html
+#: core/templates/core/legal/terms.html
+msgid "Privacy"
+msgstr "Kuvanzika"
+
+#: core/templates/core/legal/host_agreement.html
+#: core/templates/core/legal/privacy.html
+#: core/templates/core/legal/cancellations.html
+#: core/templates/core/legal/terms.html
+msgid "Cancellations & refunds"
+msgstr "Kukanzura nekudzoserwa mari"
+
+#: core/templates/core/legal/cancellations.html
+msgid "Full refund"
+msgstr "Kudzoserwa mari yose"
+
+#: core/templates/core/legal/cancellations.html
+msgid "Partial refund"
+msgstr "Kudzoserwa chikamu"
+
+#: core/templates/core/legal/cancellations.html
+msgid "No refund"
+msgstr "Hapana kudzoserwa"
+
+#: core/templates/core/legal/cancellations.html
+msgid "Cancel %(h)s+ hours before"
+msgstr "Kanzura maawa %(h)s+ pamberi"
+
+#: core/templates/core/legal/cancellations.html
+msgid "Cancel %(h)s–%(h2)s hours before"
+msgstr "Kanzura maawa %(h)s–%(h2)s pamberi"
+
+#: core/templates/core/legal/cancellations.html
+msgid "Less than %(h)s hours before"
+msgstr "Pasi pemaawa %(h)s pamberi"
+
+#: core/frontend_views.py
+msgid "Enter the name the booking is under."
+msgstr "Isa zita rakabhukwa naro."
+
+#: core/frontend_views.py
+msgid "Enter an email address so we can send your receipt."
+msgstr "Isa email kuti tikutumire risiti."
+
+#: core/frontend_views.py
+msgid "Choose between 1 and %(n)s guests."
+msgstr "Sarudza vaenzi pakati pe1 na%(n)s."
+
+#: core/frontend_views.py
+msgid "Choose today or a future date."
+msgstr "Sarudza nhasi kana zuva riri kuuya."
+
+#: core/frontend_views.py
+msgid "Bookings open up to 18 months ahead."
+msgstr "Kubhuka kunogoneka kusvika mwedzi 18 mberi."
+
+#: core/frontend_views.py
+msgid "Choose the date of your visit."
+msgstr "Sarudza zuva rekushanya kwako."
+
+#: core/frontend_views.py
+msgid "The host isn't available on that date. Please choose another day."
+msgstr "Mugamuchiri haawanikwe musi iwoyo. Ndapota sarudza rimwe zuva."
+
+#: core/frontend_views.py
+msgid "Please accept the booking terms and cancellation policy."
+msgstr "Ndapota bvuma mitemo yekubhuka nemutemo wekukanzura."
+
+#: core/frontend_views.py
+msgid "New host sign-ups are paused at the moment. Please try again soon."
+msgstr ""
+"Kunyoresa kwevagamuchiri vatsva kwakamiswa parizvino. Ndapota edza zvakare "
+"munguva pfupi."
+
+#: core/frontend_views.py
+msgid "Please accept the host agreement and privacy policy."
+msgstr "Ndapota bvuma chibvumirano chevagamuchiri nemutemo wekuvanzika."
+
+#: core/frontend_views.py
+msgid "Published. Your listing is live and bookable."
+msgstr "Zvaburitswa. Chiziviso chako chiri kushanda uye chinobhukwa."
+
+#: core/frontend_views.py
+msgid ""
+"Sent for review. We'll publish it once the platform team has checked it."
+msgstr "Zvatumirwa kuti zviongororwe. Tichazviburitsa chikwata chatarisa."
+
+#: core/frontend_views.py
+msgid ""
+"We couldn't find a booking with that reference and email. Check both and try"
+" again."
+msgstr ""
+"Hatina kuwana kubhuka nenhamba iyoyo neemail. Tarisa zvese wozoedza zvakare."
+
+#: core/frontend_views.py
+msgid "Booking cancelled. Your refund of %(amount)s is on its way."
+msgstr "Kubhuka kwakanzurwa. Mari yako ye%(amount)s iri kudzoserwa."
+
+#: core/frontend_views.py
+msgid "Booking cancelled."
+msgstr "Kubhuka kwakanzurwa."
+
+#: core/operator_views.py
+msgid "Tell the guest why you're cancelling."
+msgstr "Udza muenzi chikonzero chaunokanzura."
+
+#: core/operator_views.py
+msgid ""
+"Booking %(ref)s cancelled. The guest is being refunded %(amt)s in full."
+msgstr "Kubhuka %(ref)s kwakanzurwa. Muenzi ari kudzoserwa %(amt)s yose."
+
+#: core/operator_views.py
+msgid "Booking %(ref)s cancelled."
+msgstr "Kubhuka %(ref)s kwakanzurwa."
+
+#: core/operator_views.py
+msgid "Choose the first and last date you're unavailable."
+msgstr "Sarudza zuva rekutanga nerekupedzisira ausingawanikwe."
+
+#: core/operator_views.py
+msgid "Dates blocked. Guests can't book them."
+msgstr "Mazuva avharwa. Vaenzi havagone kuabhuka."
+
+#: core/operator_views.py
+msgid ""
+"Note: %(n)s confirmed booking(s) already fall in that range — cancel them "
+"from Bookings if needed."
+msgstr ""
+"Cherechedza: kubhuka %(n)s kwakasimbiswa kwatove mumazuva iwayo — kukanzure "
+"kubva kuKubhuka kana zvichidiwa."
+
+#: core/operator_views.py
+msgid "Dates opened again."
+msgstr "Mazuva avhurwa zvakare."
+
+#: core/models.py
+msgid "Homestay / Accommodation"
+msgstr "Imba yevaenzi / Pekurara"
+
+#: core/models.py
+msgid "Local Guide / Tour"
+msgstr "Mutungamiri / Rwendo"
+
+#: core/models.py
+msgid "Artisan / Craft"
+msgstr "Mhizha / Basa remaoko"
+
+#: core/models.py
+msgid "Cultural Experience"
+msgstr "Chiitiko chetsika"
+
+#: core/models.py
+msgid "Other"
+msgstr "Zvimwe"
+
+#: core/models.py
+msgid "Pending"
+msgstr "Zvakamirira"
+
+#: core/models.py
+msgid "Confirmed"
+msgstr "Zvasimbiswa"
+
+#: core/models.py
+msgid "Cancelled"
+msgstr "Zvakanzurwa"
+
+#: core/templatetags/sdz.py
+msgid "Homestay"
+msgstr "Imba yevaenzi"
+
+#: core/templatetags/sdz.py
+msgid "Guided"
+msgstr "Rwendo rwunotungamirwa"
+
+#: core/templatetags/sdz.py
+msgid "Craft"
+msgstr "Basa remaoko"
+
+#: core/templatetags/sdz.py
+msgid "Welcome back"
+msgstr "Mauya zvakare"
+
+#: core/templatetags/sdz.py
+msgid "%(n)s out of 5"
+msgstr "%(n)s pa5"
+
+#: core/engines/decentralization.py
+msgid "Quiet right now in %(place)s"
+msgstr "Pakanyarara izvozvi ku%(place)s"
+
+#: core/engines/decentralization.py
+msgid "%(place)s is busy — book early"
+msgstr "%(place)s pakazara — bhuka nekukurumidza"
+
+#: core/engines/decentralization.py
+msgid "Consistently well reviewed"
+msgstr "Inogara ichirumbidzwa"
+
+#: core/engines/decentralization.py
+msgid "New host on the platform"
+msgstr "Mugamuchiri mutsva papuratifomu"
+
+#: core/engines/decentralization.py
+msgid "Close match for your search"
+msgstr "Inoenderana nezvawatsvaga"
+
+#: core/engines/refunds.py
+msgid "This booking can no longer be cancelled."
+msgstr "Kubhuka uku hakuchagoni kukanzurwa."
+
+#: core/engines/refunds.py
+msgid "The visit date has passed."
+msgstr "Zuva rekushanya rapfuura."
+
+#: core/engines/refunds.py
+msgid "Nothing has been paid, so nothing is refunded."
+msgstr "Hapana chakabhadharwa, saka hapana chinodzoserwa."
+
+#: core/engines/refunds.py
+msgid "Full refund."
+msgstr "Kudzoserwa mari yose."
+
+#: core/engines/refunds.py
+msgid "%(pct)s%% refund — cancelled within %(h)s hours of the visit."
+msgstr "Kudzoserwa %(pct)s%% — kwakanzurwa mukati memaawa %(h)s ekushanya."
+
+#: core/engines/refunds.py
+msgid "No refund — cancelled within %(h)s hours of the visit."
+msgstr "Hapana kudzoserwa — kwakanzurwa mukati memaawa %(h)s ekushanya."

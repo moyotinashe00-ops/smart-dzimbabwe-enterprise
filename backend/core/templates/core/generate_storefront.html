@@ -1,0 +1,77 @@
+{% extends "core/portal_base.html" %}
+{% load i18n static sdz %}
+{% block title %}New listing · Host portal{% endblock %}
+
+{% block portal %}
+<div class="wrap--narrow" style="margin:0;max-width:820px">
+  <ol class="progress-steps"><li class="is-done">{% translate "1 · Your details" %}</li><li class="{% if step == 'describe' %}is-current{% else %}is-done{% endif %}">{% translate "2 · Describe it" %}</li><li class="{% if step == 'review' %}is-current{% endif %}">{% translate "3 · Check &amp; publish" %}</li></ol>
+
+  {% if step == "describe" %}
+  <h1 style="font-size:var(--step-3)">{% translate "Tell guests what you offer" %}</h1>
+  <p class="lede">{% translate "Speak or type in Shona, Ndebele or English. Mention what guests will do, where you are, how long it takes and your price." %}</p>
+  <form method="post" data-once data-recorder-form>
+    {% csrf_token %}
+    <input type="hidden" name="voice_token" value="{{ draft.voice_token|default:'' }}" data-voice-token>
+    <div class="voice mt-2" data-recorder data-endpoint="{% url 'transcribe-audio' %}">
+      <div class="voice__row">
+        <button class="mic" type="button" data-mic aria-label="{% translate 'Start recording' %}"><i class="bi bi-mic-fill"></i></button>
+        <div class="wave" data-wave aria-hidden="true">{% for i in "abcdefghijklmnopqrstuvwxyzabcd" %}<i></i>{% endfor %}</div>
+        <span class="voice__time" data-time>0:00</span>
+      </div>
+      <div class="row" style="justify-content:space-between">
+        <div class="lang-pills" role="radiogroup" aria-label="{% translate "Language you're speaking" %}">
+          <label><input type="radio" name="rec_lang" value="sn" {% if operator.preferred_language == "sn" %}checked{% endif %}><span>{% translate "Shona" %}</span></label>
+          <label><input type="radio" name="rec_lang" value="nd" {% if operator.preferred_language == "nd" %}checked{% endif %}><span>{% translate "Ndebele" %}</span></label>
+          <label><input type="radio" name="rec_lang" value="en" {% if operator.preferred_language == "en" %}checked{% endif %}><span>{% translate "English" %}</span></label>
+        </div>
+        <span class="small" data-rec-status style="color:#b9c8bf" aria-live="polite">{% translate "Tap the microphone and start talking" %}</span>
+      </div>
+      <div class="voice-player" data-voice-player hidden><audio controls preload="none" data-voice-audio></audio><span class="small" style="color:#b9c8bf">{% translate "Your voice note — it will play on your listing" %}</span></div>
+      <p class="small mb-0" data-original hidden style="color:#e3ece6;font-style:italic"></p>
+    </div>
+    <label class="btn btn--ghost btn--sm mt-2" style="cursor:pointer"><i class="bi bi-upload"></i>{% translate "Or upload a voice note (WhatsApp audio works)" %}<input type="file" accept="audio/*,.ogg,.opus,.m4a,.mp3,.wav,.webm" data-audio-upload hidden></label>
+    <div class="field mt-2">
+      <label class="label" for="g-text">{% translate "Your description" %} <small>{% translate "— edit anything the recording got wrong" %}</small></label>
+      <textarea class="textarea" id="g-text" name="raw_input_text" rows="6" required minlength="15" placeholder="{% translate "e.g. I offer a homestay near Great Zimbabwe, $35 per night, breakfast included, ten minutes' walk to the monument." %}">{{ draft.raw_input_text|default:'' }}</textarea>
+    </div>
+    <button class="btn btn--lg mt-2" type="submit" name="generate" value="1"><span class="spinner"></span><i class="bi bi-magic"></i>{% translate "Draft my listing" %}</button>
+  </form>
+
+  {% else %}
+  <h1 style="font-size:var(--step-3)">{% translate "Check your listing" %}</h1>
+  <p class="lede">{% translate "We drafted this from your description. Change anything, add a photo, then publish." %}</p>
+  <form method="post" enctype="multipart/form-data" data-once>
+    {% csrf_token %}
+    <input type="hidden" name="raw_input_text" value="{{ draft.raw_input_text }}">
+    <input type="hidden" name="voice_token" value="{{ draft.voice_token|default:'' }}">
+    {% if draft.voice_token %}<div class="callout callout--green mb-2"><i class="bi bi-mic-fill"></i><div><h3>{% translate "Your voice note will be on the listing" %}</h3><p class="mb-0">{% translate "Guests can play it to hear you describe the experience." %}</p></div></div>{% endif %}
+    <section class="panel">
+      <div class="field"><label class="label" for="d-title">{% translate "Title" %}</label><input class="input" id="d-title" name="title" value="{{ draft.title }}" maxlength="150" required></div>
+      <div class="field"><label class="label" for="d-desc">{% translate "Description" %}</label><textarea class="textarea" id="d-desc" name="description" rows="5" required>{{ draft.description }}</textarea></div>
+      <div class="form-grid mt-2">
+        <div class="field"><label class="label" for="d-type">{% translate "Type" %}</label><select class="select" id="d-type" name="service_type">{% for v, l in service_types %}<option value="{{ v }}" {% if v == draft.service_type %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+        <div class="field"><label class="label" for="d-price">{% translate "Price in USD" %}</label><input class="input" id="d-price" type="number" name="price" step="0.01" min="1" value="{{ draft.price }}" required><span class="hint">{% translate "Per person, or per night for a homestay." %}</span></div>
+        <div class="field"><label class="label" for="d-dur">{% translate "Duration" %}</label><input class="input" id="d-dur" name="duration" value="{{ draft.duration|default:'' }}" placeholder="{% translate 'Half day, 1 night…' %}"></div>
+        <div class="field"><label class="label" for="d-max">{% translate "Most guests" %}</label><input class="input" id="d-max" type="number" name="max_guests" min="1" max="50" value="{{ draft.max_guests|default:8 }}"></div>
+      </div>
+      <div class="field mt-2"><label class="label" for="d-hl">{% translate "What's included" %} <small>{% translate "— separate with commas" %}</small></label><input class="input" id="d-hl" name="highlights" value="{{ draft.highlights }}"></div>
+    </section>
+    <section class="panel">
+      <h2>{% translate "Photos &amp; video" %}</h2>
+      <div class="grid grid--2" style="--gap:.75rem">
+        <label class="dropzone"><span class="dropzone__preview"></span><i class="bi bi-image"></i><strong>{% translate "Main photo" %}</strong><span class="small" data-file-label data-empty="Required · shows on every card">{% translate "Required · shows on every card" %}</span><input type="file" name="image_file" accept="image/*" required></label>
+        <label class="dropzone"><span class="dropzone__preview"></span><i class="bi bi-images"></i><strong>{% translate "More photos" %}</strong><span class="small" data-file-label data-empty="Optional · up to 12">{% translate "Optional · up to 12" %}</span><input type="file" name="gallery_files" accept="image/*" multiple></label>
+        <label class="dropzone"><span class="dropzone__preview"></span><i class="bi bi-camera-video"></i><strong>{% translate "Short video" %}</strong><span class="small" data-file-label data-empty="Optional · under 60 MB">{% translate "Optional · under 60 MB" %}</span><input type="file" name="video_file" accept="video/*"></label>
+        <label class="dropzone"><span class="dropzone__preview"></span><i class="bi bi-badge-vr"></i><strong>{% translate "360° photo" %}</strong><span class="small" data-file-label data-empty="Optional">{% translate "Optional" %}</span><input type="file" name="panorama_file" accept="image/*"></label>
+      </div>
+    </section>
+    <div class="row mt-3" style="justify-content:space-between">
+      <a class="btn btn--ghost" href="?restart=1"><i class="bi bi-arrow-counterclockwise"></i>{% translate "Start again" %}</a>
+      <button class="btn btn--lg" type="submit" name="publish" value="1"><span class="spinner"></span><i class="bi bi-send"></i>{% translate "Publish listing" %}</button>
+    </div>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}{% if step == "describe" %}<script src="{% static 'core/js/recorder.js' %}" defer></script>{% endif %}{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "core/portal_base.html" %}
+{% load sdz %}
+{% block title %}Payout batch {{ batch.reference }}{% endblock %}
+
+{% block portal %}
+<div class="portal__head">
+  <div><a class="small" href="{% url 'admin_dashboard' %}#payouts"><i class="bi bi-arrow-left"></i> Payouts</a><h1 class="mono" style="font-size:var(--step-2)">{{ batch.reference }}</h1><p>{{ batch.entry_count }} bookings · created {{ batch.created_at|date:"j M Y, H:i" }}{% if batch.created_by %} by {{ batch.created_by.username }}{% endif %}</p></div>
+  <div class="row" style="--gap:.5rem">
+    <span class="status status--{{ batch.status }}">{{ batch.get_status_display }}</span>
+    <a class="btn btn--ghost" href="?format=csv"><i class="bi bi-filetype-csv"></i>Download CSV</a>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi kpi--dark"><div class="kpi__label">Total to send</div><div class="kpi__value">{{ batch.total_amount|money }}</div></div>
+  <div class="kpi"><div class="kpi__label">Transfers</div><div class="kpi__value">{{ transfers|length }}</div><div class="kpi__note">one per host</div></div>
+</div>
+
+<div class="callout callout--falls mb-3"><i class="bi bi-info-circle"></i><div><h3>Send each transfer, then record it here</h3><p>Pay each host from the platform's mobile-money business account or the Paynow payout portal, then enter the transfer reference so the host's statement shows it.</p></div></div>
+
+<section class="box">
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Host</th><th>Wallet</th><th class="num">Bookings</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for t in transfers %}
+    <tr>
+      <td><strong>{{ t.operator__full_name }}</strong></td>
+      <td>{{ t.payout_channel|method_label }} <span class="mono small">{{ t.payout_phone }}</span></td>
+      <td class="num">{{ t.entries }}</td>
+      <td class="num"><strong>{{ t.total|money }}</strong></td>
+      <td><span class="status status--{{ t.status }}">{% if t.status == "batched" %}To send{% else %}{{ t.status|title }}{% endif %}</span></td>
+      <td>{% if t.status == "batched" %}
+        <form method="post" class="row" style="--gap:.4rem;flex-wrap:nowrap">{% csrf_token %}<input type="hidden" name="operator_id" value="{{ t.operator_id }}"><input class="input mono" style="min-height:36px;width:150px;padding:.3rem .6rem" name="transfer_reference" placeholder="Transfer ref" aria-label="Transfer reference for {{ t.operator__full_name }}"><button class="btn btn--sm" type="submit">Mark paid</button></form>
+      {% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% endblock %}

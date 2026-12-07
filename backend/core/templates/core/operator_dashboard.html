@@ -1,0 +1,83 @@
+{% extends "core/portal_base.html" %}
+{% load i18n static sdz %}
+{% block title %}Today · Host portal{% endblock %}
+
+{% block portal %}
+<div class="portal__head">
+  <div>
+    <span class="eyebrow">{% now "l j F" %}</span>
+    <h1>{{ operator.preferred_language|greeting }}, {{ operator.full_name|first_name }}</h1>
+    <p>{% if upcoming %}{% blocktranslate count n=upcoming|length %}You have {{ n }} upcoming visit.{% plural %}You have {{ n }} upcoming visits.{% endblocktranslate %}{% else %}No visits booked yet — share your listing link to get your first guests.{% endif %}</p>
+  </div>
+  <a class="btn" href="{% url 'generate_storefront' operator.pk %}?restart=1"><i class="bi bi-mic-fill"></i>{% translate "New listing" %}</a>
+</div>
+
+<div class="kpis">
+  <div class="kpi kpi--dark"><div class="kpi__label"><i class="bi bi-hourglass-split"></i>{% translate "Waiting to be sent" %}</div><div class="kpi__value">{{ awaiting|money }}</div><div class="kpi__note">{% blocktranslate with method=operator.get_payout_method_display|default:"mobile money" number=operator.payout_number|default:"" %}Sent automatically to {{ method }} {{ number }}{% endblocktranslate %}</div></div>
+  <div class="kpi"><div class="kpi__label"><i class="bi bi-check2-circle"></i>{% translate "Paid out so far" %}</div><div class="kpi__value">{{ paid_out|money }}</div></div>
+  <div class="kpi"><div class="kpi__label"><i class="bi bi-calendar3"></i>{% translate "Earned this month" %}</div><div class="kpi__value">{{ earned_month|money }}</div></div>
+  <div class="kpi"><div class="kpi__label"><i class="bi bi-shop"></i>{% translate "Live listings" %}</div><div class="kpi__value">{{ active_count }}<span class="muted" style="font-size:1rem"> / {{ storefronts|length }}</span></div></div>
+</div>
+
+<div class="cols">
+  <section class="box">
+    <div class="box__head"><h2>{% translate "Upcoming visits" %}</h2><a class="small" href="{% url 'operator_bookings' %}">{% translate "All bookings" %}</a></div>
+    {% if upcoming %}
+    <ul class="mini-list">
+      {% for b in upcoming %}
+      <li>
+        <span class="date-tile"><small>{{ b.booking_date|date:"M" }}</small><b>{{ b.booking_date|date:"j" }}</b></span>
+        <div style="flex:1;min-width:0"><strong>{{ b.guest_name }}</strong> · {{ b.num_people }} guest{{ b.num_people|pluralize }}<br><span class="small muted">{{ b.storefront.title }}{% if b.tourist_country %} · from {{ b.tourist_country }}{% endif %}</span></div>
+        <span class="mono small">{{ b.reference }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="box__body empty" style="padding:2.5rem 1rem"><i class="bi bi-calendar2-heart"></i><p class="muted mt-1 mb-0">{% translate "Confirmed visits appear here with the guest's name and booking reference." %}</p></div>
+    {% endif %}
+  </section>
+
+  <div class="stack">
+    {% if load %}
+    <section class="box">
+      <div class="box__head"><h2>{% blocktranslate with name=operator.destination.name %}{{ name }} right now{% endblocktranslate %}</h2>{% include "core/partials/crowd.html" with load=load %}</div>
+      <div class="box__body">
+        <div class="meter" style="--crowd-color:var(--crowd-{{ load.level }})"><span style="width:{{ load.meter_pct }}%"></span></div>
+        <p class="small muted mt-1 mb-0">{% if load.level == "quiet" or load.level == "steady" %}Your area has room, so your listings are shown higher in search ({{ load.recommended_boost }}× boost).{% else %}Your area is busy. Guests may be shown quieter places alongside yours — great reviews keep you visible.{% endif %}</p>
+      </div>
+    </section>
+    {% endif %}
+    <section class="box">
+      <div class="box__head"><h2>{% translate "Your rate" %}</h2><span class="chip">{{ split.tier|title }} circuit</span></div>
+      <div class="box__body">
+        <p class="mb-1">{% blocktranslate with amount=split.host_net|money %}You keep <strong>{{ amount }}</strong> of every $100 booked.{% endblocktranslate %}</p>
+        <div class="split-bar" style="height:12px" aria-hidden="true">{% for s in split.as_bar %}<span class="split--{{ s.party }}" style="flex:{{ s.pct }}"></span>{% endfor %}</div>
+        <p class="small muted mt-1 mb-0">{{ split.commission_rate|rate_pct }} platform commission and a {{ split.levy_rate|rate_pct }} community levy. Payment fees are covered by the platform.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="box mt-3">
+  <div class="box__head"><h2>{% translate "Your listings" %}</h2><a class="small" href="{% url 'operator_storefronts' %}">{% translate "Manage" %}</a></div>
+  {% if storefronts %}
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>{% translate "Listing" %}</th><th>{% translate "Status" %}</th><th class="num">{% translate "Price" %}</th><th class="num">{% translate "Bookings" %}</th><th class="num">{% translate "Reviews" %}</th><th></th></tr></thead>
+    <tbody>
+    {% for sf in storefronts %}
+      <tr>
+        <td><div class="title-cell"><span class="thumb">{% include "core/partials/media_or_pattern.html" with sf=sf %}</span><a href="{% url 'storefront_detail' sf.pk %}">{{ sf.title }}</a></div></td>
+        <td>{% if sf.is_active %}<span class="status status--confirmed">{% translate "Live" %}</span>{% else %}<span class="status">{% translate "Paused" %}</span>{% endif %}</td>
+        <td class="num">{{ sf.price|money }}</td>
+        <td class="num">{{ sf.n_bookings }}</td>
+        <td class="num">{{ sf.n_reviews }}</td>
+        <td class="num"><a class="btn btn--ghost btn--sm" href="{% url 'operator_edit_storefront' sf.pk %}">{% translate "Edit" %}</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+  <div class="box__body empty"><i class="bi bi-mic"></i><p class="muted mt-1">{% translate "You don't have a listing yet." %}</p><a class="btn" href="{% url 'generate_storefront' operator.pk %}?restart=1">{% translate "Create one by voice" %}</a></div>
+  {% endif %}
+</section>
+{% endblock %}

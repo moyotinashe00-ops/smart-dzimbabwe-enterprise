@@ -1,0 +1,31 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}Cancellation &amp; refund policy · Smart Dzimbabwe{% endblock %}
+{% block content %}
+<section class="explore-head on-dark"><div class="wrap--narrow" style="max-width:820px">
+  <span class="eyebrow">{% translate "Legal" %}</span>
+  <h1 style="font-size:var(--step-3)">Cancellation &amp; refund policy</h1>
+  <p style="color:#b9c8bf;margin:0">{% translate "Last updated" %} {{ updated }}</p>
+</div></section>
+<div class="wrap--narrow section--tight legal" style="max-width:820px">
+  {% get_current_language as LANG %}{% if LANG != "en" %}<div class="callout callout--falls mb-3"><i class="bi bi-translate"></i><div><p>{% translate "This page is shown in English. The English version is the one that applies." %}</p></div></div>{% endif %}
+  <nav class="segmented mb-3" style="flex-wrap:wrap"><a href="{% url 'legal' 'terms' %}" {% if slug == "terms" %}aria-current="true"{% endif %}>{% translate "Terms" %}</a><a href="{% url 'legal' 'privacy' %}" {% if slug == "privacy" %}aria-current="true"{% endif %}>{% translate "Privacy" %}</a><a href="{% url 'legal' 'cancellations' %}" {% if slug == "cancellations" %}aria-current="true"{% endif %}>{% translate "Cancellations & refunds" %}</a><a href="{% url 'legal' 'host-agreement' %}" {% if slug == "host-agreement" %}aria-current="true"{% endif %}>{% translate "Host agreement" %}</a></nav>
+<div class="kpis">
+  <div class="kpi kpi--dark"><div class="kpi__label">{% translate "Full refund" %}</div><div class="kpi__value">100%</div><div class="kpi__note">{% blocktranslate with h=policy.full_refund_hours %}Cancel {{ h }}+ hours before{% endblocktranslate %}</div></div>
+  <div class="kpi"><div class="kpi__label">{% translate "Partial refund" %}</div><div class="kpi__value">{{ policy.partial_refund_percent }}%</div><div class="kpi__note">{% blocktranslate with h=policy.partial_refund_hours h2=policy.full_refund_hours %}Cancel {{ h }}–{{ h2 }} hours before{% endblocktranslate %}</div></div>
+  <div class="kpi"><div class="kpi__label">{% translate "No refund" %}</div><div class="kpi__value">0%</div><div class="kpi__note">{% blocktranslate with h=policy.partial_refund_hours %}Less than {{ h }} hours before{% endblocktranslate %}</div></div>
+</div>
+<h2>How to cancel</h2>
+<p>Go to <a href="{% url 'manage_booking' %}">Manage booking</a>, enter your booking reference and email, and choose Cancel. You'll see exactly how much comes back before you confirm. Times are counted to 08:00 Harare time on the day of your visit.</p>
+<h2>How refunds are paid</h2>
+<p>Refunds are sent automatically to the account you paid with. Mobile-money refunds (EcoCash, OneMoney, InnBucks) usually arrive within minutes. Card refunds are returned through the card network and can take 5–10 working days to appear. You'll get an email when your refund is sent.</p>
+<h2>When the host or platform cancels</h2>
+<p>If your host cancels, or we cancel for safety, weather or any other reason, you always get a 100% refund.</p>
+<h2>Unpaid bookings</h2>
+<p>A booking that isn't paid within {{ policy.unpaid_booking_hold_minutes }} minutes is released so the date opens up for other guests.</p>
+<h2>Partial refunds and your host</h2>
+<p>When part of a payment is refunded, your host keeps the matching share of what isn't refunded, so they're compensated for a late cancellation.</p>
+
+  <p class="small muted mt-4">Questions: <a href="mailto:{{ policy.support_email }}">{{ policy.support_email }}</a> · {{ policy.support_phone }}</p>
+</div>
+{% endblock %}

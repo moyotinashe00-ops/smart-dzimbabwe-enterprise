@@ -1,0 +1,77 @@
+{% extends "core/base.html" %}
+{% load i18n static sdz %}
+{% block title %}How Smart Dzimbabwe works{% endblock %}
+
+{% block content %}
+<section class="explore-head on-dark">
+  <div class="wrap">
+    <span class="eyebrow">{% translate "How it works" %}</span>
+    <h1 style="font-size:var(--step-4);max-width:16ch">{% translate "Tourism money that reaches the village, not just the viewpoint." %}</h1>
+    <p class="lede" style="color:#c8d6cd">{% translate "Most visitors to Zimbabwe see Victoria Falls and little else. Smart Dzimbabwe helps community hosts get online by voice, spreads visitors to places with room, and shows every guest exactly where their money went." %}</p>
+  </div>
+</section>
+<div class="frieze" aria-hidden="true"></div>
+
+<section class="section">
+  <div class="wrap grid grid--3">
+    <div class="principle reveal"><i class="bi bi-mic"></i><h3>{% translate "Hosts list by voice" %}</h3><p class="mb-0 muted">{% translate "A homestay host in Binga or a carver in Masvingo records a voice note in Shona, Ndebele or English. The platform drafts the listing; the host checks it and adds photos." %}</p></div>
+    <div class="principle reveal"><i class="bi bi-signpost-split"></i><h3>{% translate "Visitors are spread fairly" %}</h3><p class="mb-0 muted">{% translate "Every circuit has a comfortable visitor capacity. Busy places are nudged down the rankings and quiet communities nudged up — with the reasons shown on every card." %}</p></div>
+    <div class="principle reveal"><i class="bi bi-cash-coin"></i><h3>{% translate "Money is split in the open" %}</h3><p class="mb-0 muted">{% translate "Guests pay by mobile money or card. Each payment is divided into host, community, processing and platform lines that always add up to the cent." %}</p></div>
+  </div>
+</section>
+
+<section class="section section--white" id="fair-ranking">
+  <div class="wrap grid grid--2" style="--gap:3rem;align-items:start">
+    <div>
+      <span class="eyebrow">{% translate "Fair ranking" %}</span>
+      <h2>{% translate "How the traffic decentralisation engine works" %}</h2>
+      <p>{% blocktranslate %}For each destination we add up guest visits from bookings over the last 30 days and the next 60, giving the most weight to the next fortnight. We divide that by how many visitors the community can comfortably host to get its <strong>pressure</strong>.{% endblocktranslate %}</p>
+      <p>{% translate "Pressure sets the crowd level you see on every card —" %} <span class="crowd crowd--quiet"><span class="crowd__bars"><i></i><i></i><i></i><i></i></span>{% translate "Quiet" %}</span>, <span class="crowd crowd--steady"><span class="crowd__bars"><i></i><i></i><i></i><i></i></span>{% translate "Steady" %}</span>, <span class="crowd crowd--busy"><span class="crowd__bars"><i></i><i></i><i></i><i></i></span>{% translate "Busy" %}</span> {% translate "or" %} <span class="crowd crowd--saturated"><span class="crowd__bars"><i></i><i></i><i></i><i></i></span>{% translate "Very busy" %}</span> {% translate "— and feeds the ranking. When a place is busy, we suggest quieter places with the same character within reach." %}</p>
+      <p class="muted small">{% blocktranslate with idx=spread_index|floatformat:2 %}Today the spread index across Zimbabwe is <strong>{{ idx }}</strong> (0 = visitors spread evenly, 1 = everyone in one place).{% endblocktranslate %}</p>
+    </div>
+    <div class="formula" aria-label="Ranking formula">pressure  = Σ guests × 0.5<sup>|days away| ÷ 14</sup> ÷ (capacity × days)
+
+<b>score</b>     = 0.32 × <b>quality</b>      (reviews, smoothed for new hosts)
+          + 0.30 × <b>dispersal</b>    (room in the area + boost)
+          + 0.22 × <b>appeal</b>       (bookings so far)
+          + 0.16 × <b>fair start</b>   (new hosts get seen)
+          [+ relevance when you search]
+
+<b>boost</b>     = 1 + ½ × (capacity share − demand share)
+            ÷ capacity share,   kept between 0.6 and 1.8
+
+then: one destination can't fill the top of the list</div>
+  </div>
+</section>
+
+<section class="section section--night" id="money">
+  <div class="wrap grid grid--2" style="--gap:3rem;align-items:center">
+    <div>
+      <span class="eyebrow">{% translate "The payment split" %}</span>
+      <h2>{% translate "Lower commission where visitors are fewer" %}</h2>
+      <p style="color:#b9c8bf">Commission is {{ policy_rates.commission.hub|rate_pct }} for hosts in established hubs, {{ policy_rates.commission.emerging|rate_pct }} in emerging circuits and {{ policy_rates.commission.remote|rate_pct }} in remote communities. A {{ policy_rates.community_levy|rate_pct }} levy goes to a development fund for the host's area. Card and mobile-money fees come out of the platform's share, so a host's take-home never depends on how the guest paid.</p>
+      <p style="color:#b9c8bf">{% translate "Hosts are paid automatically: as soon as a guest pays, the host's share is sent to their EcoCash, OneMoney or InnBucks wallet, with a statement for every transfer. If a booking is cancelled, the refund goes straight back to the account the guest paid with." %}</p>
+    </div>
+    <div>
+      <div class="split-bar" role="img" aria-label="{% translate 'Split of a $100 payment' %}">{% for s in example_split.as_bar %}<span class="split--{{ s.party }}" style="flex:{{ s.pct }}">{% if s.pct > 8 %}{{ s.amount|money0 }}{% endif %}</span>{% endfor %}</div>
+      <ul class="split-legend">{% for s in example_split.as_bar %}<li><i class="split--{{ s.party }}"></i><span>{{ s.label }}</span><b>{{ s.amount|money }}</b></li>{% endfor %}</ul>
+      <p class="small mt-2" style="color:#9fb4a7">{% translate "Example: $100 paid by EcoCash to a host in an established hub." %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid grid--4">
+      <div class="kpi"><div class="kpi__label">{% translate "Community hosts" %}</div><div class="kpi__value">{{ total_operators }}</div></div>
+      <div class="kpi"><div class="kpi__label">{% translate "Live listings" %}</div><div class="kpi__value">{{ total_storefronts }}</div></div>
+      <div class="kpi"><div class="kpi__label">{% translate "Trips booked" %}</div><div class="kpi__value">{{ total_bookings }}</div></div>
+      <div class="kpi kpi--dark"><div class="kpi__label">{% translate "Built by" %}</div><div class="kpi__value" style="font-size:1.3rem">{% translate "Team Intellix Coders" %}</div><div class="kpi__note">{% translate "Harare Institute of Technology" %}</div></div>
+    </div>
+    <div class="row mt-4" style="justify-content:center">
+      <a class="btn btn--lg" href="{% url 'explore' %}">{% translate "Find a host" %}</a>
+      <a class="btn btn--ghost btn--lg" href="{% url 'onboard_operator' %}"><i class="bi bi-mic"></i>{% translate "Become a host" %}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

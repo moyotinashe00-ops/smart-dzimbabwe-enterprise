@@ -1,0 +1,73 @@
+{% extends "core/portal_base.html" %}
+{% load i18n sdz %}
+{% block title %}Edit {{ storefront.title }} · Host portal{% endblock %}
+
+{% block portal %}
+<div class="portal__head">
+  <div><a class="small" href="{% url 'operator_storefronts' %}"><i class="bi bi-arrow-left"></i> {% translate "Listings" %}</a><h1>{% translate "Edit listing" %}</h1></div>
+  <a class="btn btn--ghost" href="{% url 'storefront_detail' storefront.pk %}"><i class="bi bi-eye"></i>{% translate "Preview" %}</a>
+</div>
+
+<form method="post" enctype="multipart/form-data" data-once>
+  {% csrf_token %}
+  <div class="cols">
+    <div class="stack">
+      <section class="panel">
+        <h2>{% translate "Details" %}</h2>
+        <div class="field"><label class="label" for="e-title">{% translate "Title" %}</label><input class="input" id="e-title" name="title" value="{{ storefront.title }}" maxlength="150" required></div>
+        <div class="field"><label class="label" for="e-desc">{% translate "Description" %}</label><textarea class="textarea" id="e-desc" name="description" rows="6" required>{{ storefront.description }}</textarea></div>
+        <div class="form-grid mt-2">
+          <div class="field"><label class="label" for="e-type">{% translate "Type" %}</label><select class="select" id="e-type" name="service_type">{% for v, l in service_types %}<option value="{{ v }}" {% if v == storefront.service_type %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+          <div class="field"><label class="label" for="e-price">{% translate "Price (USD)" %} <small>per {{ storefront|per_unit }}</small></label><input class="input" id="e-price" name="price" type="number" step="0.01" min="1" value="{{ storefront.price }}" required></div>
+          <div class="field"><label class="label" for="e-dur">{% translate "Duration" %}</label><input class="input" id="e-dur" name="duration" value="{{ storefront.duration }}" placeholder="{% translate 'Half day, 1 night…' %}" maxlength="60"></div>
+          <div class="field"><label class="label" for="e-max">{% translate "Most guests" %}</label><input class="input" id="e-max" name="max_guests" type="number" min="1" max="50" value="{{ storefront.max_guests }}"></div>
+        </div>
+        <div class="field mt-2"><label class="label" for="e-hl">{% translate "What's included" %} <small>{% translate "— separate with commas" %}</small></label><input class="input" id="e-hl" name="highlights" value="{{ storefront.highlights }}" placeholder="{% translate 'Breakfast included, Transport from town' %}"></div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="panel">
+        <h2>{% translate "Photos &amp; video" %}</h2>
+        <label class="dropzone">
+          <span class="dropzone__preview">{% if storefront.image_url %}<img src="{{ storefront.image_url }}" alt="">{% endif %}</span>
+          <i class="bi bi-image"></i><strong>{% translate "Main photo" %}</strong><span class="small" data-file-label data-empty="{% if storefront.image_url %}Tap to replace{% else %}Tap to add — JPG or PNG{% endif %}">{% if storefront.image_url %}Tap to replace{% else %}Tap to add — JPG or PNG{% endif %}</span>
+          <input type="file" name="image_file" accept="image/*">
+        </label>
+        <label class="dropzone mt-1">
+          <span class="dropzone__preview"></span>
+          <i class="bi bi-images"></i><strong>{% translate "More photos" %}</strong><span class="small" data-file-label data-empty="{{ storefront.gallery_file_list|length }} in gallery · add more">{{ storefront.gallery_file_list|length }} in gallery · add more</span>
+          <input type="file" name="gallery_files" accept="image/*" multiple>
+        </label>
+        <label class="check mt-1"><input type="checkbox" name="replace_gallery">{% translate "Replace the current gallery instead of adding" %}</label>
+        {% if storefront.gallery_file_list %}<label class="check mt-1"><input type="checkbox" name="clear_gallery">{% translate "Remove all gallery photos" %}</label>{% endif %}
+        <label class="dropzone mt-2">
+          <span class="dropzone__preview"></span>
+          <i class="bi bi-camera-video"></i><strong>{% translate "Short video" %}</strong><span class="small" data-file-label data-empty="{% if storefront.video_url %}Tap to replace{% else %}Optional · under 60 MB{% endif %}">{% if storefront.video_url %}Tap to replace{% else %}Optional · under 60 MB{% endif %}</span>
+          <input type="file" name="video_file" accept="video/*">
+        </label>
+        {% if storefront.video_url %}<label class="check mt-1"><input type="checkbox" name="remove_video">{% translate "Remove the video" %}</label>{% endif %}
+        <div class="field mt-2"><label class="label" for="e-pano">{% translate "360° photo" %} <small>{% translate "(optional)" %}</small></label><input class="input" id="e-pano" type="file" name="panorama_file" accept="image/*"></div>
+      </section>
+    </div>
+  </div>
+  <div class="row mt-3" style="justify-content:flex-end"><button class="btn btn--lg" type="submit"><span class="spinner"></span>{% translate "Save changes" %}</button></div>
+</form>
+
+<section class="panel mt-3" id="availability">
+  <h2>{% translate "Availability" %}</h2>
+  <p class="muted small">{% translate "Block the days you can't take guests. They're shown on your listing and can't be booked." %}</p>
+  {% if blocks %}<ul class="mini-list mb-2" style="border:1px solid var(--granite-100);border-radius:12px">{% for b in blocks %}<li><i class="bi bi-calendar-x" style="color:var(--red)"></i><div style="flex:1"><strong>{{ b.start_date|date:"D j M" }}{% if b.end_date != b.start_date %} – {{ b.end_date|date:"D j M Y" }}{% endif %}</strong>{% if b.note %}<br><span class="small muted">{{ b.note }}</span>{% endif %}</div><form method="post" action="{% url 'operator_remove_block' storefront.pk b.pk %}">{% csrf_token %}<button class="btn btn--ghost btn--sm" type="submit">{% translate "Open again" %}</button></form></li>{% endfor %}</ul>{% endif %}
+  <form method="post" action="{% url 'operator_add_block' storefront.pk %}" class="form-grid">{% csrf_token %}
+    <div class="field"><label class="label" for="bl-s">{% translate "From" %}</label><input class="input" id="bl-s" type="date" name="start_date" min="{{ today|date:'Y-m-d' }}" required></div>
+    <div class="field"><label class="label" for="bl-e">{% translate "To" %}</label><input class="input" id="bl-e" type="date" name="end_date" min="{{ today|date:'Y-m-d' }}"></div>
+    <div class="field"><label class="label" for="bl-n">{% translate "Note" %} <small>{% translate "(only you see this)" %}</small></label><input class="input" id="bl-n" name="note" maxlength="120" placeholder="{% translate 'Family wedding' %}"></div>
+    <div class="field" style="align-self:end"><button class="btn" type="submit"><i class="bi bi-calendar-x"></i>{% translate "Block dates" %}</button></div>
+  </form>
+</section>
+
+<div class="row mt-3" style="justify-content:space-between">
+    <a class="btn btn--ghost" href="{% url 'operator_delete_storefront' storefront.pk %}" style="--fg:var(--red)"><i class="bi bi-trash"></i>{% translate "Delete listing" %}</a>
+    <a class="btn btn--ghost" href="{% url 'operator_storefronts' %}">{% translate "Back to listings" %}</a>
+</div>
+{% endblock %}

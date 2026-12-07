@@ -1,0 +1,142 @@
+{% extends "core/base.html" %}
+{% load i18n static sdz %}
+{% block title %}{% if selected_dest %}{{ selected_dest.name }} — hosts and experiences{% else %}Explore community experiences{% endif %} · Smart Dzimbabwe{% endblock %}
+{% block extra_head %}{% if view == "map" %}<link rel="stylesheet" href="{% static 'core/vendor/leaflet/leaflet.css' %}">{% endif %}{% endblock %}
+
+{% block content %}
+<section class="explore-head on-dark">
+  <div class="wrap">
+    <span class="eyebrow">{% if selected_dest %}{{ selected_dest.province }}{% else %}{% blocktranslate count n=ranked|length %}{{ n }} experience across Zimbabwe{% plural %}{{ n }} experiences across Zimbabwe{% endblocktranslate %}{% endif %}</span>
+    <h1>{% if selected_dest %}{{ selected_dest.name }}{% if selected_dest.tagline %} <span style="color:#b9c8bf;font-size:.6em">— {{ selected_dest.tagline }}</span>{% endif %}{% elif q %}{% blocktranslate %}Results for “{{ q }}”{% endblocktranslate %}{% else %}{% translate "Find a host" %}{% endif %}</h1>
+
+    <form class="filters" method="get" action="{% url 'explore' %}" role="search">
+      <input type="hidden" name="view" value="{{ view }}">
+      <div class="filters__bar">
+        <label class="visually-hidden" for="f-q">{% translate "Search" %}</label>
+        <input class="input" id="f-q" type="search" name="q" value="{{ q }}" placeholder="{% translate 'Try “rhino”, “cooking”, “stay near the ruins”' %}" autocomplete="off">
+        <label class="visually-hidden" for="f-dest">{% translate "Destination" %}</label>
+        <select class="select" id="f-dest" name="destination" data-autosubmit>
+          <option value="">{% translate "All destinations" %}</option>
+          {% for l in destinations %}<option value="{{ l.destination.slug }}" {% if l.destination.slug == current_destination %}selected{% endif %}>{{ l.destination.name }} · {{ l.level_label|lower }}</option>{% endfor %}
+        </select>
+        <label class="visually-hidden" for="f-sort">{% translate "Sort" %}</label>
+        <select class="select" id="f-sort" name="sort" data-autosubmit>
+          <option value="recommended" {% if current_sort == "recommended" %}selected{% endif %}>{% translate "Recommended" %}</option>
+          <option value="rating" {% if current_sort == "rating" %}selected{% endif %}>{% translate "Best reviewed" %}</option>
+          <option value="price_low" {% if current_sort == "price_low" %}selected{% endif %}>{% translate "Price: low to high" %}</option>
+          <option value="price_high" {% if current_sort == "price_high" %}selected{% endif %}>{% translate "Price: high to low" %}</option>
+          <option value="newest" {% if current_sort == "newest" %}selected{% endif %}>{% translate "Newest hosts" %}</option>
+        </select>
+        <button class="btn btn--gold" type="submit"><i class="bi bi-search"></i>{% translate "Search" %}</button>
+      </div>
+      <div class="filters__row">
+        <div class="filter-chips" role="group" aria-label="{% translate 'Experience type' %}">
+          <a class="filter-chip {% if not current_type %}is-active{% endif %}" href="{% qs type='' %}">{% translate "All" %}</a>
+          {% for value, label in service_types %}{% if value != "other" %}
+          <a class="filter-chip {% if current_type == value %}is-active{% endif %}" href="{% qs type=value %}"><i class="bi {{ value|service_icon }}"></i>{{ value|service_short }}</a>
+          {% endif %}{% endfor %}
+        </div>
+        <div class="filter-chips">
+          <a class="filter-chip {% if current_crowd == 'quiet' %}is-active{% endif %}" href="{% if current_crowd == 'quiet' %}{% qs crowd='' %}{% else %}{% qs crowd='quiet' %}{% endif %}"><i class="bi bi-wind"></i>{% translate "Only quiet places" %}</a>
+          {% if has_filters %}<a class="filter-chip" href="{% url 'explore' %}?view={{ view }}"><i class="bi bi-x-lg"></i>{% translate "Clear" %}</a>{% endif %}
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div class="wrap">
+  {% if alternatives %}
+  <div class="divert mt-3">
+    <div class="divert__icon"><i class="bi bi-people-fill"></i></div>
+    <div>
+      <h3>{% blocktranslate with name=selected_dest.name level=selected_load.level_label|lower pct=selected_load.pressure_pct %}{{ name }} is {{ level }} right now ({{ pct }}% of comfortable capacity){% endblocktranslate %}</h3>
+      <p>{% translate "You can still book here. If you'd like more space, these places share its character and have room." %}</p>
+    </div>
+    <div class="divert__alts">{% for alt in alternatives %}{% include "core/partials/alt_link.html" %}{% endfor %}</div>
+  </div>
+  {% elif selected_load %}
+  <div class="callout callout--green mt-3"><i class="bi bi-wind"></i><div><h3>{% blocktranslate with name=selected_dest.name level=selected_load.level_label|lower %}{{ name }} is {{ level }} right now{% endblocktranslate %}</h3><p>{% blocktranslate with pct=selected_load.pressure_pct %}{{ pct }}% of the visitors its community can comfortably host. Good time to go.{% endblocktranslate %}</p></div></div>
+  {% endif %}
+
+  <div class="toolbar">
+    <nav class="segmented" aria-label="{% translate 'View' %}">
+      <a href="{% qs view='grid' %}" {% if view == "grid" %}aria-current="true"{% endif %}><i class="bi bi-grid-3x2-gap"></i>{% translate "Grid" %}</a>
+      <a href="{% qs view='gallery' %}" {% if view == "gallery" %}aria-current="true"{% endif %}><i class="bi bi-box"></i>{% translate "3D gallery" %}</a>
+      <a href="{% qs view='map' %}" {% if view == "map" %}aria-current="true"{% endif %}><i class="bi bi-map"></i>{% translate "Map" %}</a>
+    </nav>
+    <details class="why-rank" id="fair-ranking">
+      <summary><i class="bi bi-info-circle"></i>{% translate "How results are ordered" %}</summary>
+      <div class="why-rank__body">
+        <p class="mb-1">{% translate "Listings are ranked on four things: how well they match your search, guest reviews, how much room their area has right now, and a fair start for new hosts." %}</p>
+        <p class="mb-0">{% translate "Places near their visitor capacity move down a little; quiet communities move up. No host can pay to be placed higher." %}</p>
+      </div>
+    </details>
+  </div>
+
+  {% if not ranked %}
+  <div class="empty">
+    <i class="bi bi-compass"></i>
+    <h2 class="mt-2" style="font-size:var(--step-2)">{% translate "Nothing matches those filters" %}</h2>
+    <p class="muted">{% translate "Try a broader search, or see every host." %}</p>
+    <a class="btn" href="{% url 'explore' %}">{% translate "Show all experiences" %}</a>
+  </div>
+
+  {% elif view == "gallery" %}
+  <section aria-label="{% translate '3D gallery' %}" class="mb-3">
+    <div class="ring-stage" data-ring tabindex="0" aria-roledescription="carousel" aria-label="{% translate 'Use left and right arrow keys to turn the gallery' %}">
+      <div class="ring" data-ring-track>
+        {% for item in ranked|slice:":18" %}{% with sf=item.storefront %}
+        <div class="ring__item" data-index="{{ forloop.counter0 }}"
+             data-title="{{ sf.title }}" data-place="{% if item.destination %}{{ item.destination.name }}{% else %}{{ sf.operator.location }}{% endif %}"
+             data-price="{{ sf.price|money0 }} / {{ sf|per_unit }}" data-host="{{ sf.operator.full_name }}"
+             data-url="{% url 'storefront_detail' sf.pk %}" data-why="{{ item.reasons.0|default:'' }}" data-level="{{ item.load.level_label|default:'' }}">
+          {% include "core/partials/media_or_pattern.html" with sf=sf %}
+          <div class="ring__label"><small>{% if item.destination %}{{ item.destination.name }}{% else %}{{ sf.operator.location }}{% endif %}</small><strong>{{ sf.title }}</strong></div>
+        </div>
+        {% endwith %}{% endfor %}
+      </div>
+      <div class="ring-controls">
+        <button class="ring-btn" type="button" data-ring-prev aria-label="{% translate 'Previous' %}"><i class="bi bi-arrow-left"></i></button>
+        <span class="ring-count" data-ring-count aria-live="polite">1 / {{ ranked|slice:":18"|length }}</span>
+        <button class="ring-btn" type="button" data-ring-next aria-label="{% translate 'Next' %}"><i class="bi bi-arrow-right"></i></button>
+      </div>
+    </div>
+    <div class="ring-detail" data-ring-detail>
+      <div>
+        <span class="card__place" data-d-place></span>
+        <h3 data-d-title></h3>
+        <p><span data-d-host></span> · <strong data-d-price></strong> <span data-d-why></span></p>
+      </div>
+      <a class="btn btn--lg" data-d-url href="#">{% translate "View &amp; book" %} <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="grid grid--3 ring-fallback">{% for item in ranked %}{% include "core/partials/listing_card.html" %}{% endfor %}</div>
+  </section>
+
+  {% elif view == "map" %}
+  <section class="map-layout mb-3" aria-label="{% translate 'Map of experiences' %}">
+    <div class="map-list">
+      {% for item in ranked %}{% with sf=item.storefront %}
+      <a class="alt" href="{% url 'storefront_detail' sf.pk %}" data-map-item="{{ sf.pk }}" style="background:var(--spray)">
+        <span class="alt__thumb">{% include "core/partials/media_or_pattern.html" with sf=sf %}</span>
+        <span><strong>{{ sf.title }}</strong><span>{% if item.destination %}{{ item.destination.name }}{% endif %} · {{ sf.price|money0 }} · {{ item.load.level_label|default:"" }}</span></span>
+      </a>
+      {% endwith %}{% endfor %}
+    </div>
+    <div class="map" id="map" role="region" aria-label="{% translate 'Map' %}"></div>
+  </section>
+  {{ map_points|json_script:"map-points" }}
+
+  {% else %}
+  <section class="grid grid--3 mb-3" aria-label="{% translate 'Results' %}">
+    {% for item in ranked %}{% include "core/partials/listing_card.html" %}{% endfor %}
+  </section>
+  {% endif %}
+</div>
+<div class="section--tight"></div>
+{% endblock %}
+
+{% block extra_scripts %}
+{% if view == "map" %}<script src="{% static 'core/vendor/leaflet/leaflet.js' %}" defer></script>{% endif %}
+<script src="{% static 'core/js/explore.js' %}" defer></script>
+{% endblock %}

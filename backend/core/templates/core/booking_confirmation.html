@@ -1,0 +1,23 @@
+{% extends "core/base.html" %}
+{% load i18n sdz %}
+{% block title %}Booking {{ booking.reference }} · Smart Dzimbabwe{% endblock %}
+
+{% block content %}
+<section class="wrap--narrow approve">
+  {% if booking.status == "cancelled" %}
+    <div class="phone-pulse" style="background:var(--red);color:#fff"><i class="bi bi-x-lg"></i></div>
+    <h1 style="font-size:var(--step-3)">{% translate "This booking was cancelled" %}</h1>
+    <p class="lede" style="margin-inline:auto">{% if payment and payment.status == "refunded" %}{% translate "Your payment was refunded." %}{% else %}{% translate "No payment was taken." %}{% endif %}</p>
+    <a class="btn mt-2" href="{% url 'storefront_detail' booking.storefront_id %}">{% translate "Book again" %}</a>
+  {% else %}
+    <div class="phone-pulse"><i class="bi bi-hourglass-split"></i></div>
+    <h1 style="font-size:var(--step-3)">{% translate "Your booking is waiting for payment" %}</h1>
+    <p class="lede" style="margin-inline:auto">{% blocktranslate with ref=booking.reference title=booking.storefront.title when=booking.booking_date|date:"j F Y" %}Reference <span class="mono">{{ ref }}</span> for {{ title }} on {{ when }}.{% endblocktranslate %}</p>
+    {% if payment and payment.status == "pending" %}
+      <a class="btn mt-2" href="{% url 'payment_pending' booking.pk %}">{% translate "Check payment status" %}</a>
+    {% else %}
+      <a class="btn mt-2" href="{% url 'checkout' booking.pk %}"><i class="bi bi-lock-fill"></i>{% blocktranslate with amount=booking.total_amount|money %}Pay {{ amount }}{% endblocktranslate %}</a>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

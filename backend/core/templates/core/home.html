@@ -1,0 +1,182 @@
+{% extends "core/base.html" %}
+{% load i18n static sdz %}
+{% block title %}Smart Dzimbabwe — Zimbabwe, hosted by the people who live here{% endblock %}
+{% block header_class %} site-header--overlay{% endblock %}
+{% block extra_head %}<link rel="preload" as="image" href="{% static 'core/img/falls-poster.webp' %}" fetchpriority="high">{% endblock %}
+
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__media" aria-hidden="true">
+    <video data-hero-video muted loop playsinline preload="none"
+           poster="{% static 'core/img/falls-poster.webp' %}"
+           data-src-large="{% static 'core/videos/falls-1080.mp4' %}"
+           data-src-small="{% static 'core/videos/falls-720.mp4' %}"></video>
+  </div>
+  <div class="wrap hero__inner on-dark">
+    <div>
+      <span class="eyebrow">{% translate "From Mosi-oa-Tunya to Dzimba dza mabwe" %}</span>
+      <h1 id="hero-title">{% translate "Zimbabwe, hosted by the people who" %} <em>{% translate "live&nbsp;here" %}</em>.</h1>
+      <p class="hero__lede">{% blocktranslate with pct=example_split.host_share_pct %}Stay with families beside Great Zimbabwe, track rhino with Matobo guides, carve stone with Masvingo artisans. Pay by EcoCash, OneMoney, InnBucks or card — at least {{ pct }}% goes straight to your host.{% endblocktranslate %}</p>
+
+      <form class="search" action="{% url 'explore' %}" method="get" role="search">
+        <div class="search__field">
+          <label for="s-where">{% translate "Where" %}</label>
+          <select id="s-where" name="destination">
+            <option value="">{% translate "Anywhere in Zimbabwe" %}</option>
+            {% for d in destinations %}<option value="{{ d.slug }}">{{ d.name }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="search__field">
+          <label for="s-what">{% translate "What" %}</label>
+          <select id="s-what" name="type">
+            <option value="">{% translate "Any experience" %}</option>
+            {% for value, label in service_types %}{% if value != "other" %}<option value="{{ value }}">{{ label }}</option>{% endif %}{% endfor %}
+          </select>
+        </div>
+        <button class="btn btn--gold btn--lg" type="submit"><i class="bi bi-search"></i>{% translate "Find hosts" %}</button>
+      </form>
+
+      {% if room %}
+      <p class="hero__quiet"><i class="bi bi-wind" aria-hidden="true"></i> {% translate "Quiet this month:" %}
+        {% for l in room|slice:":3" %}<a href="{% url 'explore' %}?destination={{ l.destination.slug }}">{{ l.destination.name }}</a>{% if not forloop.last %} ·{% endif %}{% endfor %}
+      </p>
+      {% endif %}
+    </div>
+
+    <figure class="arch" aria-label="{% translate 'Great Zimbabwe' %}">
+      <div class="arch__frame"><img src="{% static 'core/img/destinations/great-zimbabwe-960.webp' %}" alt="{% translate 'The conical tower inside the Great Enclosure at Great Zimbabwe' %}" width="960" height="639"></div>
+      <figcaption class="arch__caption"><strong>{% translate "Great Zimbabwe" %}</strong><span>{% translate "The stone city that gave the country its name · Masvingo" %}</span></figcaption>
+    </figure>
+  </div>
+</section>
+<div class="frieze" aria-hidden="true"></div>
+<dl class="facts">
+  <div><dt>{% translate "Community hosts" %}</dt><dd>{{ total_operators }}</dd></div>
+  <div><dt>{% translate "Circuits with hosts" %}</dt><dd>{{ total_destinations }}</dd></div>
+  <div><dt>{% translate "Trips booked" %}</dt><dd>{{ total_bookings }}</dd></div>
+  <div><dt>{% translate "Of every payment to the host" %}</dt><dd>{{ example_split.host_share_pct }}%<small>+</small></dd></div>
+</dl>
+
+<section class="section" aria-labelledby="room-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{% translate "Where there's room" %}</span>
+        <h2 id="room-title">{% translate "Go where the crowds aren't" %}</h2>
+        <p>{% translate "Each place is measured against how many visitors its community can comfortably host. Quieter places mean more space for you and income where it's needed most." %}</p>
+      </div>
+      <a class="btn btn--ghost" href="{% url 'explore' %}?crowd=quiet">{% translate "All quiet places" %} <i class="bi bi-arrow-right"></i></a>
+    </div>
+
+    {% for b in busy %}
+    <div class="divert reveal mb-3">
+      <div class="divert__icon"><i class="bi bi-people-fill"></i></div>
+      <div>
+        <h3>{% blocktranslate with name=b.destination.name pct=b.pressure_pct %}{{ name }} is busy — {{ pct }}% of comfortable capacity{% endblocktranslate %}</h3>
+        <p>{% translate "Hosts there still have dates, but these places share what makes it special and have far more room right now." %}</p>
+      </div>
+      <div class="divert__alts">{% for alt in b.alternatives %}{% include "core/partials/alt_link.html" %}{% endfor %}</div>
+    </div>
+    {% endfor %}
+
+    <div class="dest-rail">
+      {% for l in room %}
+      <a class="dest-card" href="{% url 'explore' %}?destination={{ l.destination.slug }}">
+        {% if l.destination.image %}<img src="{% static l.destination.image_large %}" alt="" loading="lazy">{% else %}<span class="pattern-art pattern-art--theme-{{ l.destination|first_theme }}"><i class="bi bi-geo-alt"></i></span>{% endif %}
+        <div class="dest-card__body">
+          <span class="dest-card__province">{{ l.destination.province }}</span>
+          <h3>{{ l.destination.name }}</h3>
+          <p>{{ l.destination.tagline }}</p>
+          <div class="crowd-row">{% include "core/partials/crowd.html" with load=l glass=True %}<span>{% blocktranslate count n=l.listing_count %}{{ n }} host{% plural %}{{ n }} hosts{% endblocktranslate %}</span></div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="hosts-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{% translate "Hosts worth the drive" %}</span>
+        <h2 id="hosts-title">{% translate "Book straight from the community" %}</h2>
+        <p>{% translate "Ranked on reviews, how busy each place is, and giving new hosts a fair start — never on who pays for placement." %}</p>
+      </div>
+      <a class="btn btn--ghost" href="{% url 'explore' %}">{% translate "See every host" %} <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="grid grid--3">
+      {% for item in ranked %}{% include "core/partials/listing_card.html" %}{% empty %}
+      <div class="empty"><i class="bi bi-house-heart"></i><p>{% translate "No listings yet." %} <a href="{% url 'onboard_operator' %}">{% translate "Be the first host" %}</a>.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--night" id="money" aria-labelledby="money-title">
+  <div class="wrap grid grid--2" style="--gap:3rem;align-items:center">
+    <div>
+      <span class="eyebrow">{% translate "Where your money goes" %}</span>
+      <h2 id="money-title">{% blocktranslate with amount=example_split.host_net|money0 %}Of a $100 booking, {{ amount }} reaches your host{% endblocktranslate %}</h2>
+      <p style="color:#b9c8bf">{% translate "The moment you pay, your host's share goes straight to their EcoCash, OneMoney or InnBucks wallet. A community levy funds the area you visit. Hosts in remote circuits pay a lower commission, so the money follows the same direction as the crowds we steer." %}</p>
+      <a class="btn btn--ghost mt-2" href="{% url 'about' %}#money">{% translate "How the split works" %}</a>
+    </div>
+    <div class="reveal">
+      <div class="split-bar" role="img" aria-label="{% translate 'Split of a $100 payment' %}">
+        {% for s in example_split.as_bar %}<span class="split--{{ s.party }}" style="flex:{{ s.pct }}">{% if s.pct > 8 %}{{ s.amount|money0 }}{% endif %}</span>{% endfor %}
+      </div>
+      <ul class="split-legend">
+        {% for s in example_split.as_bar %}<li><i class="split--{{ s.party }}"></i><span>{{ s.label }}</span><b>{{ s.amount|money }}</b></li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="host-title">
+  <div class="wrap grid grid--2" style="--gap:3rem;align-items:center">
+    <div>
+      <span class="eyebrow">{% translate "For hosts" %}</span>
+      <h2 id="host-title">{% translate "Say what you offer. We'll build the listing." %}</h2>
+      <p class="lede">{% translate "Record a voice note in Shona, Ndebele or English. The platform writes the listing, sets it up for bookings, and pays you to EcoCash, OneMoney or InnBucks." %}</p>
+      <ol class="stack mt-3" style="padding-left:1.2rem;--stack:.6rem">
+        <li>{% translate "<strong>Speak.</strong> Describe your homestay, tour or craft in your own words." %}</li>
+        <li>{% translate "<strong>Check.</strong> Read the listing we draft, fix anything, add a photo." %}</li>
+        <li>{% translate "<strong>Get paid.</strong> Guests pay online; your share arrives on your phone straight away." %}</li>
+      </ol>
+      <a class="btn btn--lg mt-3" href="{% url 'onboard_operator' %}"><i class="bi bi-mic-fill"></i>{% translate "Start hosting" %}</a>
+    </div>
+    <div class="reveal">
+      <div class="voice">
+        <div class="voice__row"><span class="mic" aria-hidden="true"><i class="bi bi-mic-fill"></i></span><div class="wave is-live" aria-hidden="true">{% for i in "abcdefghijklmnopqrstuvwxyz" %}<i style="height:{% cycle '30%' '70%' '45%' '90%' '55%' '35%' '80%' '40%' %}"></i>{% endfor %}</div><span class="voice__time">0:14</span></div>
+        <p class="mb-0" style="font-style:italic;color:#fff">{% translate "\"Ndinopa pekurara padhuze neGreat Zimbabwe, madhora makumi matatu nemashanu pausiku, kudya kwemangwanani kunosanganisirwa.\"" %}</p>
+      </div>
+      <div class="card mt-2" style="transform:rotate(-1.2deg)">
+        <div class="card__body">
+          <span class="card__place">{% translate "Great Zimbabwe · drafted from voice" %}</span>
+          <h3 class="card__title">{% translate "Homestay below the Hill Complex" %}</h3>
+          <p class="small muted mb-0">{% translate "A thatched rondavel ten minutes' walk from the Great Enclosure. Breakfast included." %}</p>
+          <div class="card__foot"><span class="price">$35 <small>{% translate "/ night" %}</small></span><span class="chip"><i class="bi bi-check2-circle"></i>{% translate "Ready to publish" %}</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if reviews %}
+<section class="section section--white section--tight" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <span class="eyebrow">{% translate "From guests" %}</span>
+    <h2 id="reviews-title" class="mb-3">{% translate "Verified stays, in their words" %}</h2>
+    <div class="grid grid--3">
+      {% for r in reviews %}
+      <figure class="principle reveal" style="margin:0">
+        {{ r.rating|stars }}
+        <blockquote class="mt-1" style="margin:0 0 1rem;font-family:var(--font-display);font-size:1.12rem;line-height:1.4">"{{ r.comment }}"</blockquote>
+        <figcaption class="small muted"><strong style="color:var(--ink)">{{ r.guest_name }}</strong>{% if r.is_verified_guest %} · <i class="bi bi-patch-check-fill" style="color:var(--msasa)"></i> {% translate "verified stay" %}{% endif %}<br><a href="{% url 'storefront_detail' r.storefront.pk %}">{{ r.storefront.title }}</a></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

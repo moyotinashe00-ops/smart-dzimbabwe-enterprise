@@ -1,0 +1,58 @@
+{% extends "core/base.html" %}
+{% load static i18n %}
+{% block title %}Become a host · Smart Dzimbabwe{% endblock %}
+{% block body_class %}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block bottom_nav %}{% endblock %}
+
+{% block content %}
+<div class="auth">
+  <div class="auth__art on-dark">
+    <img src="{% static 'core/img/destinations/bird-carving-960.webp' %}" alt="">
+    <a class="brand" href="{% url 'home' %}"><img class="brand__mark" src="{% static 'core/img/icons/icon-192.png' %}" alt="" width="40" height="40"><span class="brand__name">{% translate "Smart Dzimbabwe" %}<span class="brand__sub">{% translate "Become a host" %}</span></span></a>
+    <div>
+      <span class="eyebrow">{% translate "Free to join" %}</span>
+      <h2>{% translate "Share your place, your craft, your stories." %}</h2>
+      <p>{% translate "No website or smartphone skills needed. Tell us about what you offer in your own language. When a guest pays, your share goes straight to your EcoCash, OneMoney or InnBucks." %}</p>
+    </div>
+  </div>
+  <div class="auth__form">
+    <div>
+      <div class="row mb-2" style="justify-content:flex-end">{% include "core/partials/lang_switch.html" with light=True %}</div>
+      <ol class="progress-steps"><li class="is-current">{% translate "1 · Your details" %}</li><li>{% translate "2 · Describe it" %}</li><li>{% translate "3 · Publish" %}</li></ol>
+      <h1 style="font-size:var(--step-3)">{% translate "Create your host account" %}</h1>
+      <p class="muted">{% translate "Already hosting?" %} <a href="{% url 'operator_login' %}">{% translate "Sign in" %}</a></p>
+      <form method="post" enctype="multipart/form-data" class="panel mt-2" data-once>
+        {% csrf_token %}
+        <div class="form-grid">
+          <div class="field" style="grid-column:1/-1"><label class="label" for="o-name">{% translate "Your name or business name" %}</label><input class="input" id="o-name" name="full_name" value="{{ form.full_name|default:'' }}" required autocomplete="name"></div>
+          <div class="field"><label class="label" for="o-phone">{% translate "Phone" %}</label><input class="input" id="o-phone" name="phone_number" type="tel" value="{{ form.phone_number|default:'' }}" placeholder="077 123 4567" required autocomplete="tel"></div>
+          <div class="field"><label class="label" for="o-dest">{% translate "Where you host guests" %}</label>
+            <select class="select" id="o-dest" name="destination" required>
+              <option value="">{% translate "Choose a place" %}</option>
+              {% for d in destinations %}<option value="{{ d.slug }}" {% if form.destination == d.slug %}selected{% endif %}>{{ d.name }} · {{ d.province }}</option>{% endfor %}
+            </select></div>
+          <div class="field"><label class="label" for="o-lang">{% translate "Language" %}</label><select class="select" id="o-lang" name="preferred_language">{% for v, l in languages %}<option value="{{ v }}" {% if form.preferred_language == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+          <div class="field"><label class="label" for="o-pm">{% translate "Get paid with" %}</label><select class="select" id="o-pm" name="payout_method">{% for v, l in payout_methods %}<option value="{{ v }}" {% if form.payout_method == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+          <div class="field" style="grid-column:1/-1"><label class="label" for="o-email">{% translate "Email" %} <small>{% translate "— optional, for booking alerts" %}</small></label><input class="input" id="o-email" type="email" name="email" value="{{ form.email|default:'' }}" autocomplete="email"></div>
+          <div class="field" style="grid-column:1/-1"><label class="label" for="o-payout">{% translate "Wallet number" %} <small>{% translate "— leave blank to use your phone" %}</small></label><input class="input" id="o-payout" name="payout_number" type="tel" value="{{ form.payout_number|default:'' }}"></div>
+        </div>
+        <hr>
+        <div class="form-grid">
+          <div class="field"><label class="label" for="o-user">{% translate "Choose a username" %}</label><input class="input" id="o-user" name="username" value="{{ form.username|default:'' }}" required autocomplete="username" autocapitalize="none" pattern="[A-Za-z0-9_.@+-]+"></div>
+          <div class="field"><label class="label" for="o-pass">{% translate "Password" %} <small>{% translate "— 8+ characters" %}</small></label><input class="input" id="o-pass" type="password" name="password" minlength="8" required autocomplete="new-password"></div>
+        </div>
+        <label class="dropzone mt-2" style="min-height:110px">
+          <span class="dropzone__preview"></span>
+          <i class="bi bi-person-circle"></i><strong>{% translate "Profile photo" %} <span class="muted small">{% translate "(optional)" %}</span></strong><span class="small" data-file-label data-empty="Guests book more often with a face they can see">{% translate "Guests book more often with a face they can see" %}</span>
+          <input type="file" name="profile_picture" accept="image/*">
+        </label>
+        <label class="check mt-2 small"><input type="checkbox" name="accept_terms" value="1" required>{% translate "I agree to the host agreement and privacy policy" %}</label>
+        <p class="small muted mt-1 mb-0"><a href="{% url 'legal' 'host-agreement' %}" target="_blank">{% translate "Host agreement" %}</a> · <a href="{% url 'legal' 'privacy' %}" target="_blank">{% translate "Privacy policy" %}</a></p>
+        <button class="btn btn--lg btn--block mt-3" type="submit"><span class="spinner"></span>{% translate "Continue" %}</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "core/portal_base.html" %}
+{% load i18n sdz %}
+{% block title %}Bookings · Host portal{% endblock %}
+
+{% block portal %}
+<div class="portal__head"><div><h1>{% translate "Bookings" %}</h1><p>{% translate "Mark a visit as completed once your guests have been — it lets them leave a verified review. If you can't host a booking, cancel it here and the guest is refunded automatically." %}</p></div></div>
+
+<nav class="segmented mb-2" aria-label="{% translate 'Filter bookings' %}" style="flex-wrap:wrap">
+  <a href="?" {% if not status_filter %}aria-current="true"{% endif %}>All · {{ total }}</a>
+  <a href="?status=confirmed" {% if status_filter == "confirmed" %}aria-current="true"{% endif %}>Confirmed · {{ counts.confirmed|default:0 }}</a>
+  <a href="?status=pending" {% if status_filter == "pending" %}aria-current="true"{% endif %}>Awaiting payment · {{ counts.pending|default:0 }}</a>
+  <a href="?status=completed" {% if status_filter == "completed" %}aria-current="true"{% endif %}>Completed · {{ counts.completed|default:0 }}</a>
+  <a href="?status=cancelled" {% if status_filter == "cancelled" %}aria-current="true"{% endif %}>Cancelled · {{ counts.cancelled|default:0 }}</a>
+</nav>
+
+<section class="box">
+  {% if bookings %}
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>{% translate "Visit" %}</th><th>{% translate "Guest" %}</th><th>{% translate "Listing" %}</th><th>{% translate "Status" %}</th><th class="num">{% translate "Paid" %}</th><th class="num">{% translate "Your share" %}</th><th></th></tr></thead>
+    <tbody>
+    {% for b in bookings %}
+    <tr>
+      <td><strong>{{ b.booking_date|date:"D j M" }}</strong><br><span class="mono small muted">{{ b.reference }}</span></td>
+      <td>{{ b.guest_name }}<br><span class="small muted">{{ b.num_people }} guest{{ b.num_people|pluralize }}{% if b.tourist_country %} · {{ b.tourist_country }}{% endif %}</span></td>
+      <td>{{ b.storefront.title|truncatechars:34 }}</td>
+      <td><span class="status status--{{ b.status }}">{% if b.status == "pending" %}Awaiting payment{% else %}{{ b.get_status_display }}{% endif %}</span></td>
+      <td class="num">{{ b.total_amount|money }}</td>
+      <td class="num">{% if b.payment and b.payment.status == "success" %}{{ b.payment.net_operator_amount|money }}{% else %}—{% endif %}</td>
+      <td class="num">{% if b.status == "confirmed" and b.booking_date <= today %}<form method="post" action="{% url 'operator_complete_booking' b.pk %}">{% csrf_token %}<button class="btn btn--ghost btn--sm" type="submit"><i class="bi bi-check2"></i>{% translate "Completed" %}</button></form>{% elif b.status == "confirmed" %}<details class="host-cancel"><summary class="btn btn--ghost btn--sm" style="--fg:var(--red)">{% translate "Cancel" %}</summary><form method="post" action="{% url 'operator_cancel_booking' b.pk %}" class="panel" style="position:absolute;right:0;z-index:5;width:300px;text-align:left;box-shadow:var(--shadow-2)">{% csrf_token %}<p class="small mb-1">{% translate "The guest will be refunded <strong>in full</strong> automatically." %}</p><input class="input" name="reason" required maxlength="300" placeholder="{% translate 'Reason the guest will see' %}"><button class="btn btn--danger btn--sm mt-1" type="submit" data-confirm="Cancel {{ b.reference }} and refund the guest in full?">{% translate "Cancel booking" %}</button></form></details>{% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+  <div class="box__body empty"><i class="bi bi-calendar2"></i><p class="muted mt-1 mb-0">{% translate "No bookings here yet." %}</p></div>
+  {% endif %}
+</section>
+{% endblock %}

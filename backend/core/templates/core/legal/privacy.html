@@ -1,0 +1,31 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}Privacy policy · Smart Dzimbabwe{% endblock %}
+{% block content %}
+<section class="explore-head on-dark"><div class="wrap--narrow" style="max-width:820px">
+  <span class="eyebrow">{% translate "Legal" %}</span>
+  <h1 style="font-size:var(--step-3)">Privacy policy</h1>
+  <p style="color:#b9c8bf;margin:0">{% translate "Last updated" %} {{ updated }}</p>
+</div></section>
+<div class="wrap--narrow section--tight legal" style="max-width:820px">
+  {% get_current_language as LANG %}{% if LANG != "en" %}<div class="callout callout--falls mb-3"><i class="bi bi-translate"></i><div><p>{% translate "This page is shown in English. The English version is the one that applies." %}</p></div></div>{% endif %}
+  <nav class="segmented mb-3" style="flex-wrap:wrap"><a href="{% url 'legal' 'terms' %}" {% if slug == "terms" %}aria-current="true"{% endif %}>{% translate "Terms" %}</a><a href="{% url 'legal' 'privacy' %}" {% if slug == "privacy" %}aria-current="true"{% endif %}>{% translate "Privacy" %}</a><a href="{% url 'legal' 'cancellations' %}" {% if slug == "cancellations" %}aria-current="true"{% endif %}>{% translate "Cancellations & refunds" %}</a><a href="{% url 'legal' 'host-agreement' %}" {% if slug == "host-agreement" %}aria-current="true"{% endif %}>{% translate "Host agreement" %}</a></nav>
+<p>We collect only what we need to run bookings and pay hosts, and we process it in line with Zimbabwe's Cyber and Data Protection Act [Chapter 12:07].</p>
+<h2>What we collect</h2>
+<ul><li><strong>Guests:</strong> name, email, phone (optional), country, booking dates and party size, the mobile-money number or card reference used to pay (we never receive PINs or full card numbers).</li>
+<li><strong>Hosts:</strong> name, phone, email, location, payout wallet number, profile photo, listing content and any voice notes you record.</li>
+<li><strong>Everyone:</strong> basic technical logs (IP address, browser) kept for security, and your language choice.</li></ul>
+<h2>Why we use it</h2>
+<ul><li>To take bookings, send receipts and let you manage or cancel them.</li><li>To pay hosts and send refunds to the account that paid.</li><li>To send booking, payout and refund messages by SMS and email.</li><li>To work out how busy each destination is (we use booking counts, not personal details) so visitors are spread fairly.</li><li>To prevent fraud and keep reviews genuine.</li></ul>
+<h2>Who we share it with</h2>
+<p>Your host sees your name, party size, date, country and booking reference — never your payment details. Payment providers (Paynow, EcoCash, OneMoney, InnBucks, card networks) receive what they need to move money. SMS and email providers deliver messages. Voice notes are sent to Google's Gemini service to be transcribed. We do not sell personal data.</p>
+<h2>Cookies</h2>
+<p>We use only essential cookies: one to keep you signed in or remember your bookings in this browser, one for security (CSRF), and one to remember your language. No advertising or tracking cookies.</p>
+<h2>How long we keep it</h2>
+<p>Booking and payment records are kept for seven years for tax and accounting. Voice notes are kept while the listing exists. You can ask us to delete anything else.</p>
+<h2>Your rights</h2>
+<p>You can ask to see, correct or delete your personal information, or object to how it's used, by emailing <a href="mailto:{{ policy.support_email }}">{{ policy.support_email }}</a>. You may also complain to the Data Protection Authority (POTRAZ).</p>
+
+  <p class="small muted mt-4">Questions: <a href="mailto:{{ policy.support_email }}">{{ policy.support_email }}</a> · {{ policy.support_phone }}</p>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "core/portal_base.html" %}
+{% load sdz %}
+{% block title %}Destinations · Admin{% endblock %}
+{% block portal %}
+<div class="portal__head"><div><h1>Destinations</h1><p>Capacity is the number of guest visits per day the platform should comfortably send to each circuit. It drives crowd levels, ranking and suggested alternatives.</p></div>
+<form method="post" action="{% url 'admin_rebalance' %}">{% csrf_token %}<button class="btn" type="submit"><i class="bi bi-sliders"></i>Apply recommended boosts</button></form></div>
+<section class="box"><div class="table-wrap"><table class="table">
+  <thead><tr><th>Destination</th><th>Now</th><th>Tier</th><th>Capacity / day</th><th>Tagline</th><th>Themes</th><th>Active</th><th></th></tr></thead>
+  <tbody>{% for d, l in rows %}
+  <tr><form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ d.pk }}">
+    <td><strong>{{ d.name }}</strong><br><span class="small muted">{{ d.province }} · {{ d.devolution_boost|floatformat:2 }}× boost</span></td>
+    <td>{% if l %}{% include "core/partials/crowd.html" with load=l %}<br><span class="small muted">{{ l.listing_count }} listing{{ l.listing_count|pluralize }}</span>{% endif %}</td>
+    <td><select class="select" name="tier" style="min-height:38px;padding:.3rem 2rem .3rem .6rem"><option value="hub" {% if d.tier == "hub" %}selected{% endif %}>Hub</option><option value="emerging" {% if d.tier == "emerging" %}selected{% endif %}>Emerging</option><option value="remote" {% if d.tier == "remote" %}selected{% endif %}>Remote</option></select></td>
+    <td><input class="input" type="number" min="1" name="daily_capacity" value="{{ d.daily_capacity }}" style="min-height:38px;width:90px"></td>
+    <td><input class="input" name="tagline" value="{{ d.tagline }}" style="min-height:38px;min-width:200px"></td>
+    <td><input class="input" name="themes" value="{{ d.themes }}" style="min-height:38px;min-width:150px"></td>
+    <td><input type="checkbox" name="is_active" {% if d.is_active %}checked{% endif %} style="width:20px;height:20px;accent-color:var(--msasa)"></td>
+    <td><button class="btn btn--ghost btn--sm" type="submit">Save</button></td>
+  </form></tr>
+  {% endfor %}</tbody>
+</table></div></section>
+{% endblock %}

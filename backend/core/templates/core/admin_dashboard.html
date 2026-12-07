@@ -1,0 +1,115 @@
+{% extends "core/portal_base.html" %}
+{% load static sdz %}
+{% block title %}Platform overview · Smart Dzimbabwe admin{% endblock %}
+{% block portal_head %}<link rel="stylesheet" href="{% static 'core/vendor/leaflet/leaflet.css' %}">{% endblock %}
+
+{% block portal %}
+<div class="portal__head">
+  <div><span class="eyebrow">Platform admin</span><h1>Overview</h1><p>Last 30 days unless noted. Figures update on every page load.</p></div>
+  <div class="row" style="--gap:.5rem">
+    <a class="btn btn--ghost" href="/api/destinations/load/"><i class="bi bi-braces"></i>Crowd data API</a>
+    <a class="btn btn--ghost" href="/admin/"><i class="bi bi-database"></i>Records</a>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi kpi--dark"><div class="kpi__label">Guest payments · all time</div><div class="kpi__value">{{ gmv|money }}</div><div class="kpi__note">{{ gmv_30|money }} in the last 30 days</div></div>
+  <div class="kpi"><div class="kpi__label"><i class="bi bi-person-heart"></i>To hosts</div><div class="kpi__value">{{ host_total|money }}</div><div class="kpi__note">{% if gmv %}{% widthratio host_total gmv 100 %}% of every dollar{% endif %}</div></div>
+  <div class="kpi"><div class="kpi__label"><i class="bi bi-buildings"></i>Community funds</div><div class="kpi__value">{{ community_total|money }}</div></div>
+  <div class="kpi"><div class="kpi__label"><i class="bi bi-bank"></i>Platform net</div><div class="kpi__value">{{ platform_total|money }}</div><div class="kpi__note">after {{ processor_total|money }} processing</div></div>
+  <div class="kpi"><div class="kpi__label"><i class="bi bi-calendar2-check"></i>Bookings</div><div class="kpi__value">{{ bookings_30 }}</div><div class="kpi__note">{{ confirmed_30 }} paid · {{ total_storefronts }} live listings</div></div>
+</div>
+
+<div class="cols">
+  <section class="box">
+    <div class="box__head"><h2>Bookings per day</h2><span class="small muted">last 30 days</span></div>
+    <div class="box__body"><div class="chart-box"><canvas id="chart-daily" aria-label="Bookings per day"></canvas></div></div>
+  </section>
+  <section class="box">
+    <div class="box__head"><h2>Revenue by destination</h2></div>
+    <div class="box__body"><div class="chart-box"><canvas id="chart-dest" aria-label="Revenue by destination"></canvas></div></div>
+  </section>
+</div>
+
+<section class="box mt-3" id="routing">
+  <div class="box__head">
+    <div><h2>Demand routing</h2><span class="small muted">How busy each circuit is against its comfortable capacity, and what the ranking engine is doing about it.</span></div>
+    <form method="post" action="{% url 'admin_rebalance' %}">{% csrf_token %}<button class="btn btn--sm" type="submit" data-confirm="Apply the recommended ranking boosts to every destination and its hosts?"><i class="bi bi-sliders"></i>Apply recommended boosts</button></form>
+  </div>
+  <div class="cols" style="gap:0;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);border-bottom:1px solid var(--granite-100)">
+    <div class="box__body stack" style="--stack:1.5rem">
+      <div><div class="kpi__label">Spread index</div><div class="kpi__value">{{ spread_index|floatformat:2 }}</div><div class="kpi__note">Gini of crowd pressure across circuits · 0 = even, 1 = all in one place</div></div>
+      <div><div class="kpi__label">Demand in hubs</div><div class="kpi__value">{{ hub_share|pct }}</div><div class="kpi__note">Share of guest visits going to Victoria Falls &amp; Harare</div></div>
+      <div class="row small" style="--gap:.9rem">{% for lvl in "quiet steady busy saturated"|split_list:" " %}<span class="crowd crowd--{{ lvl }}"><span class="crowd__bars"><i></i><i></i><i></i><i></i></span>{% if lvl == "saturated" %}Very busy{% else %}{{ lvl|title }}{% endif %}</span>{% endfor %}</div>
+    </div>
+    <div style="border-left:1px solid var(--granite-100);padding:1rem"><div class="map" id="admin-map" style="height:320px"></div></div>
+  </div>
+  <div class="route-row route-row--head"><span>Destination</span><span>Load</span><span>Boost</span><span>Action</span><span>Why</span></div>
+  {% for l in report %}
+  <div class="route-row">
+    <span><strong>{{ l.destination.name }}</strong><br><span class="small muted">{{ l.destination.get_tier_display }} · {{ l.listing_count }} listing{{ l.listing_count|pluralize }}</span></span>
+    <span><div class="meter" style="--crowd-color:var(--crowd-{{ l.level }})"><span style="width:{{ l.meter_pct }}%"></span></div><span class="small">{% include "core/partials/crowd.html" with load=l %}</span></span>
+    <span class="mono">{{ l.destination.devolution_boost|floatformat:2 }}×{% if l.recommended_boost != l.destination.devolution_boost %}<br><span class="small muted">→ {{ l.recommended_boost }}×</span>{% endif %}</span>
+    <span><span class="action-tag action-tag--{{ l.action }}">{{ l.action }}</span></span>
+    <span class="small muted">{{ l.reason }}{% if l.alternatives %}<br><strong style="color:var(--ink)">Suggest instead:</strong> {% for a in l.alternatives %}{{ a.destination.name }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}</span>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="box mt-3" id="payouts">
+  <div class="box__head">
+    <div><h2>Host payouts</h2><span class="small muted">One transfer per host. Hosts below {{ min_payout|money }} roll over to the next batch.</span></div>
+    {% if pending_rows %}<form method="post" action="{% url 'admin_create_batch' %}">{% csrf_token %}<button class="btn btn--gold btn--sm" type="submit" data-confirm="Create a payout batch for {{ pending_total|money }}?"><i class="bi bi-send"></i>Batch {{ pending_total|money }} for payout</button></form>{% endif %}
+  </div>
+  <div class="cols" style="gap:0">
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Host</th><th>Wallet</th><th class="num">Bookings</th><th class="num">Owed</th></tr></thead>
+        <tbody>
+        {% for r in pending_rows %}
+        <tr><td>{{ r.operator__full_name }}</td><td><span class="small">{{ r.operator__payout_method|method_label }}</span> <span class="mono small">{{ r.operator__payout_number|default:r.operator__phone_number }}</span></td><td class="num">{{ r.entries }}</td><td class="num"><strong>{{ r.total|money }}</strong>{% if r.total < min_payout %}<br><span class="small muted">rolls over</span>{% endif %}</td></tr>
+        {% empty %}<tr><td colspan="4" class="muted">Nothing owed — every host is paid up.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div style="border-left:1px solid var(--granite-100)">
+      <div class="box__head" style="border-bottom:1px solid var(--granite-100)"><h2 style="font-size:1.05rem">Recent batches</h2></div>
+      <ul class="mini-list">
+        {% for b in batches %}<li><span class="status status--{{ b.status }}">{{ b.get_status_display }}</span><div style="flex:1"><a class="mono small" href="{% url 'admin_payout_batch' b.reference %}">{{ b.reference }}</a><br><span class="small muted">{{ b.created_at|date:"j M Y" }} · {{ b.entry_count }} bookings</span></div><strong class="mono">{{ b.total_amount|money }}</strong></li>{% empty %}<li class="small muted">No batches yet.</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="cols mt-3">
+  <section class="box" id="bookings">
+    <div class="box__head"><h2>Latest bookings</h2><a class="small" href="/admin/core/booking/">All bookings</a></div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th>Booking</th><th>Listing</th><th>Status</th><th class="num">Amount</th></tr></thead>
+      <tbody>{% for b in recent_bookings %}
+        <tr><td><span class="mono small">{{ b.reference }}</span><br><span class="small muted">{{ b.guest_name }} · {{ b.created_at|date:"j M" }}</span></td><td>{{ b.storefront.title|truncatechars:30 }}<br><span class="small muted">{{ b.storefront.operator.destination.name|default:b.storefront.operator.location }}</span></td><td><span class="status status--{{ b.status }}">{{ b.get_status_display }}</span></td><td class="num">{{ b.total_amount|money }}{% if b.payment and b.payment.receipt_number %}<br><a class="small" href="{% url 'receipt' b.reference %}">Receipt</a>{% endif %}</td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+  </section>
+  <section class="box">
+    <div class="box__head"><h2>Top-earning hosts</h2>{% if flagged_reviews %}<a class="chip chip--red" href="/admin/core/review/?ai_flagged_spam__exact=1"><i class="bi bi-flag"></i>{{ flagged_reviews }} flagged review{{ flagged_reviews|pluralize }}</a>{% endif %}</div>
+    <ul class="mini-list">
+      {% for op in top_operators %}
+      <li><span class="avatar avatar--sm">{{ op.full_name|initials }}</span><div style="flex:1"><strong>{{ op.full_name }}</strong><br><span class="small muted">{{ op.destination.name|default:op.location }} · {{ op.n_bookings }} paid booking{{ op.n_bookings|pluralize }}</span></div><span class="mono">{{ op.earned|default:0|money }}</span>
+        {% if op.is_active %}<form method="post" action="{% url 'delete_operator' op.pk %}">{% csrf_token %}<button class="icon-btn" style="color:var(--granite-500);border-color:var(--granite-100);width:34px;height:34px;font-size:.9rem" type="submit" title="Deactivate host" aria-label="Deactivate {{ op.full_name }}" data-confirm="Deactivate {{ op.full_name }} and hide their listings? Their payment history is kept."><i class="bi bi-slash-circle"></i></button></form>{% else %}<span class="status">Inactive</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+
+{{ chart_daily|json_script:"chart-daily-data" }}
+{{ chart_dest|json_script:"chart-dest-data" }}
+{{ map_destinations|json_script:"admin-map-data" }}
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'core/vendor/chartjs/chart.umd.js' %}" defer></script>
+<script src="{% static 'core/vendor/leaflet/leaflet.js' %}" defer></script>
+<script src="{% static 'core/js/admin.js' %}" defer></script>
+{% endblock %}

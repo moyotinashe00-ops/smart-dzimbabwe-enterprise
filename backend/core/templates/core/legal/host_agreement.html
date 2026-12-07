@@ -1,0 +1,31 @@
+{% extends "core/base.html" %}
+{% load i18n sdz %}
+{% block title %}Host agreement · Smart Dzimbabwe{% endblock %}
+{% block content %}
+<section class="explore-head on-dark"><div class="wrap--narrow" style="max-width:820px">
+  <span class="eyebrow">{% translate "Legal" %}</span>
+  <h1 style="font-size:var(--step-3)">Host agreement</h1>
+  <p style="color:#b9c8bf;margin:0">{% translate "Last updated" %} {{ updated }}</p>
+</div></section>
+<div class="wrap--narrow section--tight legal" style="max-width:820px">
+  {% get_current_language as LANG %}{% if LANG != "en" %}<div class="callout callout--falls mb-3"><i class="bi bi-translate"></i><div><p>{% translate "This page is shown in English. The English version is the one that applies." %}</p></div></div>{% endif %}
+  <nav class="segmented mb-3" style="flex-wrap:wrap"><a href="{% url 'legal' 'terms' %}" {% if slug == "terms" %}aria-current="true"{% endif %}>{% translate "Terms" %}</a><a href="{% url 'legal' 'privacy' %}" {% if slug == "privacy" %}aria-current="true"{% endif %}>{% translate "Privacy" %}</a><a href="{% url 'legal' 'cancellations' %}" {% if slug == "cancellations" %}aria-current="true"{% endif %}>{% translate "Cancellations & refunds" %}</a><a href="{% url 'legal' 'host-agreement' %}" {% if slug == "host-agreement" %}aria-current="true"{% endif %}>{% translate "Host agreement" %}</a></nav>
+<p>This agreement applies to everyone who lists an experience on Smart Dzimbabwe.</p>
+<h2>1. Your listing</h2>
+<p>Describe your experience honestly, use your own photos and voice notes, and keep prices and availability up to date. Block dates you can't host so guests can't book them. Listings may be reviewed before they go live and can be paused if they break these rules.</p>
+<h2>2. Fees and payouts</h2>
+<p>For each booking, the guest pays the listed price. The platform keeps a commission ({{ policy.commission_hub|rate_pct }} of a hub booking, less in emerging and remote areas) and a community levy for your area; payment processing fees are paid by the platform. Your share is sent automatically to the EcoCash, OneMoney or InnBucks number on your profile once the guest has paid, provided your balance is at least ${{ policy.min_payout }}. Each payout comes with a statement in your portal.</p>
+<h2>3. Cancellations</h2>
+<p>If you cancel a booking, the guest is refunded in full. If a guest cancels late and receives a partial refund, you keep your share of the part they don't get back. If a refund happens after you've been paid, the amount is taken from your next payout.</p>
+<h2>4. Safety and conduct</h2>
+<p>Keep guests safe, follow national park, heritage-site and local rules, and hold any licences your activity needs (for example, guiding licences in national parks). Treat guests with respect and never ask them to pay you outside the platform for a booking made here.</p>
+<h2>5. Taxes</h2>
+<p>You are responsible for declaring your income and any taxes due on it.</p>
+<h2>6. Your data</h2>
+<p>We handle your information as described in the <a href="{% url 'legal' 'privacy' %}">privacy policy</a>. Guests see your name, area, photo and the phone number on your listing so they can reach you.</p>
+<h2>7. Ending the agreement</h2>
+<p>You can close your account at any time once upcoming bookings are completed or cancelled. We may suspend accounts that put guests at risk or break this agreement.</p>
+
+  <p class="small muted mt-4">Questions: <a href="mailto:{{ policy.support_email }}">{{ policy.support_email }}</a> · {{ policy.support_phone }}</p>
+</div>
+{% endblock %}

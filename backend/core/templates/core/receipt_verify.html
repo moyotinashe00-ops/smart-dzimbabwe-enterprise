@@ -1,0 +1,32 @@
+{% extends "core/base.html" %}
+{% load i18n sdz %}
+{% block title %}Verify receipt · Smart Dzimbabwe{% endblock %}
+{% block extra_head %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+<section class="wrap--narrow approve">
+  {% if payment and payment.status == "success" %}
+    <div class="phone-pulse" style="background:var(--msasa);color:#fff"><i class="bi bi-patch-check-fill"></i></div>
+    <h1 style="font-size:var(--step-3)">{% translate "Genuine receipt" %}</h1>
+    <p class="lede" style="margin-inline:auto">{% blocktranslate with num=payment.receipt_number %}{{ num }} was paid in full through Smart Dzimbabwe.{% endblocktranslate %}</p>
+    <div class="panel mt-3" style="text-align:left">
+      <dl class="kv">
+        <div><dt>{% translate "Experience" %}</dt><dd>{{ payment.booking.storefront.title }}</dd></div>
+        <div><dt>{% translate "Host" %}</dt><dd>{{ payment.booking.storefront.operator.full_name }}</dd></div>
+        <div><dt>{% translate "Date of visit" %}</dt><dd>{{ payment.booking.booking_date|date:"j M Y" }}</dd></div>
+        <div><dt>{% translate "Guests" %}</dt><dd>{{ payment.booking.num_people }}</dd></div>
+        <div><dt>{% translate "Guest" %}</dt><dd>{{ payment.booking.guest_name|initials }}</dd></div>
+        <div><dt>{% translate "Amount" %}</dt><dd>{{ payment.gross_amount|money }}</dd></div>
+      </dl>
+    </div>
+  {% elif payment and payment.status == "refunded" %}
+    <div class="phone-pulse" style="background:var(--red);color:#fff"><i class="bi bi-arrow-counterclockwise"></i></div>
+    <h1 style="font-size:var(--step-3)">{% translate "This receipt was refunded" %}</h1>
+    <p class="lede" style="margin-inline:auto">{% blocktranslate with num=payment.receipt_number %}{{ num }} is no longer valid for a visit.{% endblocktranslate %}</p>
+  {% else %}
+    <div class="phone-pulse" style="background:var(--red);color:#fff"><i class="bi bi-question-lg"></i></div>
+    <h1 style="font-size:var(--step-3)">{% translate "We can't find that receipt" %}</h1>
+    <p class="lede" style="margin-inline:auto">{% blocktranslate %}Check the number <span class="mono">{{ receipt_number }}</span>. Genuine receipts start with RCT- and are issued only after payment.{% endblocktranslate %}</p>
+  {% endif %}
+</section>
+{% endblock %}

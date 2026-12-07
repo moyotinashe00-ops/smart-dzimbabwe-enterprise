@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}Page not found · Smart Dzimbabwe{% endblock %}
+{% block content %}
+<section class="lost">
+  <div>
+    <div class="lost__num" aria-hidden="true">404</div>
+    <h1 style="font-size:var(--step-3)">{% translate "This path doesn't lead anywhere" %}</h1>
+    <p class="lede" style="margin-inline:auto">{% translate "The page may have moved, or the listing may no longer be available." %}</p>
+    <div class="row mt-3" style="justify-content:center">
+      <a class="btn" href="{% url 'explore' %}"><i class="bi bi-compass"></i>{% translate "Explore experiences" %}</a>
+      <a class="btn btn--ghost" href="{% url 'home' %}">{% translate "Go home" %}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

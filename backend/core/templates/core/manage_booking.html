@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Find your booking" %} · Smart Dzimbabwe{% endblock %}
+{% block content %}
+<section class="wrap--narrow approve" style="max-width:560px">
+  <div class="phone-pulse" style="animation:none"><i class="bi bi-ticket-perforated"></i></div>
+  <h1 style="font-size:var(--step-3)">{% translate "Find your booking" %}</h1>
+  <p class="lede" style="margin-inline:auto">{% translate "Enter the reference from your receipt and the email you booked with to view, download or cancel it." %}</p>
+  <form method="post" class="panel mt-3" style="text-align:left" data-once>{% csrf_token %}
+    <div class="field"><label class="label" for="m-ref">{% translate "Booking reference" %}</label><input class="input mono" id="m-ref" name="reference" value="{{ form.reference|default:'' }}" placeholder="SDZ-XXXXXX" autocomplete="off" autocapitalize="characters" required></div>
+    <div class="field"><label class="label" for="m-email">{% translate "Email address" %}</label><input class="input" id="m-email" type="email" name="email" value="{{ form.email|default:'' }}" autocomplete="email" required></div>
+    <button class="btn btn--lg btn--block mt-2" type="submit"><span class="spinner"></span>{% translate "Find booking" %}</button>
+  </form>
+  <p class="small muted mt-2">{% blocktranslate with email=platform.support_email %}Lost your reference? Email {{ email }} and we'll help.{% endblocktranslate %}</p>
+</section>
+{% endblock %}

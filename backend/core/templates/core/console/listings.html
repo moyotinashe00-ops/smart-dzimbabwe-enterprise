@@ -1,0 +1,25 @@
+{% extends "core/portal_base.html" %}
+{% load sdz %}
+{% block title %}Listings · Admin{% endblock %}
+{% block portal %}
+<div class="portal__head"><div><h1>Listings</h1><p>Approve new listings, feature the best on the home page, or pause anything that breaks the rules.</p></div></div>
+<form class="row mb-2" method="get" style="--gap:.5rem">
+  <input class="input" style="max-width:280px" type="search" name="q" value="{{ q }}" placeholder="Title or host">
+  <select class="select" style="max-width:220px" name="destination" data-autosubmit><option value="">All destinations</option>{% for d in destinations %}<option value="{{ d.slug }}" {% if d.slug == dest %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select>
+  <nav class="segmented" style="flex-wrap:wrap"><a href="{% qs state='' page='' %}" {% if not state %}aria-current="true"{% endif %}>All</a><a href="{% qs state='review' page='' %}" {% if state == "review" %}aria-current="true"{% endif %}>Needs review · {{ review_count }}</a><a href="{% qs state='live' page='' %}" {% if state == "live" %}aria-current="true"{% endif %}>Live</a><a href="{% qs state='paused' page='' %}" {% if state == "paused" %}aria-current="true"{% endif %}>Paused</a><a href="{% qs state='featured' page='' %}" {% if state == "featured" %}aria-current="true"{% endif %}>Featured</a><a href="{% qs state='no_photo' page='' %}" {% if state == "no_photo" %}aria-current="true"{% endif %}>No photo</a></nav>
+  <button class="btn btn--sm" type="submit"><i class="bi bi-search"></i>Search</button>
+</form>
+<section class="box"><div class="table-wrap"><table class="table">
+  <thead><tr><th>Listing</th><th>Host</th><th class="num">Price</th><th class="num">Bookings</th><th>Status</th><th></th></tr></thead>
+  <tbody>{% for sf in page %}
+  <tr><td><div class="title-cell"><span class="thumb">{% include "core/partials/media_or_pattern.html" with sf=sf %}</span><div><a href="{% url 'storefront_detail' sf.pk %}">{{ sf.title }}</a>{% if sf.is_featured %} <i class="bi bi-star-fill" style="color:var(--gold)" title="Featured"></i>{% endif %}<br><span class="small muted">{{ sf.get_service_type_display }} · {{ sf.operator.destination.name|default:sf.operator.location }}</span></div></div></td>
+  <td><a href="{% url 'console_account' sf.operator_id %}">{{ sf.operator.full_name }}</a></td>
+  <td class="num">{{ sf.price|money }}</td><td class="num">{{ sf.n_bookings }}</td>
+  <td>{% if not sf.is_approved %}<span class="status status--pending">Needs review</span>{% elif not sf.is_active %}<span class="status">Paused</span>{% else %}<span class="status status--confirmed">Live</span>{% endif %}</td>
+  <td class="num"><form method="post" action="{% url 'console_listing_action' sf.pk %}" class="row" style="--gap:.3rem;justify-content:flex-end;flex-wrap:nowrap">{% csrf_token %}<input type="hidden" name="back" value="{{ request.get_full_path }}">
+    {% if not sf.is_approved %}<button class="btn btn--sm" name="action" value="approve">Approve</button><button class="btn btn--ghost btn--sm" name="action" value="reject" style="--fg:var(--red)">Reject</button>
+    {% else %}<button class="btn btn--ghost btn--sm" name="action" value="feature" title="Feature on home page"><i class="bi {% if sf.is_featured %}bi-star-fill{% else %}bi-star{% endif %}"></i></button><button class="btn btn--ghost btn--sm" name="action" value="toggle">{% if sf.is_active %}Pause{% else %}Publish{% endif %}</button>{% endif %}
+  </form></td></tr>
+  {% empty %}<tr><td colspan="6" class="muted">No listings match.</td></tr>{% endfor %}</tbody>
+</table></div><div class="box__body">{% include "core/partials/pager.html" %}</div></section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "core/portal_base.html" %}
+{% load i18n sdz %}
+{% block title %}Profile · Host portal{% endblock %}
+
+{% block portal %}
+<div class="portal__head"><div><h1>{% translate "Profile &amp; payouts" %}</h1><p>{% translate "Guests see your name, photo and area. Your payout number is private." %}</p></div></div>
+<form method="post" enctype="multipart/form-data" data-once>
+  {% csrf_token %}
+  <div class="cols">
+    <section class="panel">
+      <h2>{% translate "About you" %}</h2>
+      <div class="form-grid">
+        <div class="field"><label class="label" for="p-name">{% translate "Name or business name" %}</label><input class="input" id="p-name" name="full_name" value="{{ operator.full_name }}" required autocomplete="name"></div>
+        <div class="field"><label class="label" for="p-phone">{% translate "Phone" %}</label><input class="input" id="p-phone" name="phone_number" type="tel" value="{{ operator.phone_number }}" required autocomplete="tel"></div>
+        <div class="field"><label class="label" for="p-email">{% translate "Email" %} <small>{% translate "(booking alerts)" %}</small></label><input class="input" id="p-email" type="email" name="email" value="{{ operator.email }}" autocomplete="email"></div>
+        <div class="field"><label class="label" for="p-dest">{% translate "Where you host" %}</label><select class="select" id="p-dest" name="destination">{% for d in destinations %}<option value="{{ d.slug }}" {% if operator.destination_id == d.id %}selected{% endif %}>{{ d.name }} · {{ d.province }}</option>{% endfor %}</select></div>
+        <div class="field"><label class="label" for="p-lang">{% translate "Language you speak with guests" %}</label><select class="select" id="p-lang" name="preferred_language">{% for v, l in languages %}<option value="{{ v }}" {% if v == operator.preferred_language %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+      </div>
+      <div class="field mt-2"><label class="label" for="p-desc">{% translate "A few words about you" %} <small>{% translate "(optional)" %}</small></label><textarea class="textarea" id="p-desc" name="description" rows="3">{{ operator.description }}</textarea></div>
+      <label class="dropzone mt-2" style="min-height:120px">
+        <span class="dropzone__preview">{% if operator.profile_picture %}<img src="{{ operator.profile_picture.url }}" alt="">{% endif %}</span>
+        <i class="bi bi-person-circle"></i><strong>{% translate "Profile photo" %}</strong><span class="small" data-file-label data-empty="A friendly face builds trust">{% translate "A friendly face builds trust" %}</span>
+        <input type="file" name="profile_picture" accept="image/*">
+      </label>
+    </section>
+    <section class="panel">
+      <h2>{% translate "Where we send your money" %}</h2>
+      <fieldset><legend class="label mb-1">{% translate "Wallet" %}</legend>
+        <div class="choices" style="grid-template-columns:1fr">
+          {% for v, l in payout_methods %}<label class="choice"><input type="radio" name="payout_method" value="{{ v }}" {% if v == operator.payout_method %}checked{% endif %}><span class="choice__title">{{ l }}</span><span class="choice__tick"></span></label>{% endfor %}
+        </div>
+      </fieldset>
+      <div class="field mt-2"><label class="label" for="p-payout">{% translate "Wallet number" %}</label><input class="input mono" id="p-payout" name="payout_number" type="tel" value="{{ operator.payout_number }}"><span class="hint">{% translate "Must be registered in your name." %}</span></div>
+    </section>
+  </div>
+  <div class="row mt-3" style="justify-content:flex-end"><button class="btn btn--lg" type="submit"><span class="spinner"></span>{% translate "Save profile" %}</button></div>
+</form>
+{% endblock %}

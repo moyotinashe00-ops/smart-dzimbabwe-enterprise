@@ -1,0 +1,40 @@
+{% extends "core/portal_base.html" %}
+{% load i18n static sdz %}
+{% block title %}Payout statement {{ batch.reference }}{% endblock %}
+
+{% block portal %}
+<div class="receipt-actions no-print" style="justify-content:flex-start">
+  <a class="btn btn--ghost" href="{% url 'operator_earnings_view' %}"><i class="bi bi-arrow-left"></i>{% translate "Earnings" %}</a>
+  <button class="btn" type="button" onclick="window.print()"><i class="bi bi-printer"></i>{% translate "Print or save as PDF" %}</button>
+</div>
+<article class="ticket" style="max-width:760px;margin:0">
+  <header class="ticket__head">
+    <div>
+      <span class="ticket__paid">{% if batch.status == "paid" %}<i class="bi bi-check-circle-fill"></i>Paid{% else %}<i class="bi bi-hourglass-split"></i>Being sent{% endif %}</span>
+      <h1>{% translate "Payout statement" %}</h1>
+      <span class="mono" style="color:var(--gold-300)">{{ batch.reference }}</span>
+    </div>
+    <img class="brand__mark" src="{% static 'core/img/icons/icon-192.png' %}" alt="{% translate 'Smart Dzimbabwe' %}">
+  </header>
+  <div class="ticket__perf" aria-hidden="true"></div>
+  <section class="ticket__section">
+    <dl class="kv">
+      <div><dt>{% translate "Paid to" %}</dt><dd>{{ operator.full_name }}</dd></div>
+      <div><dt>{{ entries.0.get_payout_channel_display|default:"Wallet" }}</dt><dd class="mono">{{ entries.0.payout_phone }}</dd></div>
+      <div><dt>{% translate "Date" %}</dt><dd>{{ batch.processed_at|default:batch.created_at|date:"j M Y" }}</dd></div>
+      {% if entries.0.transfer_reference %}<div><dt>{% translate "Transfer ref" %}</dt><dd class="mono">{{ entries.0.transfer_reference }}</dd></div>{% endif %}
+    </dl>
+  </section>
+  <section class="ticket__section ticket__notch">
+    <table class="lines">
+      {% for e in entries %}
+      <tr><td><span class="mono small">{{ e.payment.booking.reference }}</span> · {{ e.payment.booking.storefront.title|truncatechars:30 }} · {{ e.payment.booking.booking_date|date:"j M" }}<br><span class="small muted">Guest paid {{ e.payment.gross_amount|money }}</span></td><td>{{ e.amount|money }}</td></tr>
+      {% endfor %}
+      <tr><td class="muted">{% translate "Guests paid in total" %}</td><td>{{ gross|money }}</td></tr>
+      <tr><td class="muted">{% translate "Commission and community levy" %}</td><td>-{{ fees|money }}</td></tr>
+      <tr class="total"><td>{% translate "Paid to you" %}</td><td>{{ total|money }}</td></tr>
+    </table>
+  </section>
+  <footer class="ticket__foot">{% translate "Smart Dzimbabwe Enterprise · Questions about a payout? Reply to your payout SMS or contact support with the statement number." %}</footer>
+</article>
+{% endblock %}

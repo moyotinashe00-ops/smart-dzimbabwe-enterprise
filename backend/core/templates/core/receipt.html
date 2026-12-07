@@ -1,0 +1,72 @@
+{% extends "core/base.html" %}
+{% load static i18n sdz %}
+{% block title %}Receipt {{ payment.receipt_number }} · Smart Dzimbabwe{% endblock %}
+{% block extra_head %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+<section class="receipt-page">
+  <div class="wrap">
+    {% if just_paid or request.GET.new %}
+    <div class="center mb-3">
+      <h1 style="font-size:var(--step-3)">{% blocktranslate with name=booking.guest_name|first_name %}You're booked, {{ name }}.{% endblocktranslate %}</h1>
+      <p class="lede" style="margin-inline:auto">{% blocktranslate with host=operator.full_name email=booking.guest_email|mask_email %}Your visit with {{ host }} is confirmed. A copy of this receipt is on its way to {{ email }}.{% endblocktranslate %}</p>
+    </div>
+    {% endif %}
+    <div class="receipt-actions">
+      <button class="btn" type="button" onclick="window.print()"><i class="bi bi-printer"></i>{% translate "Print or save as PDF" %}</button>
+      {% if booking.status == "confirmed" %}<a class="btn btn--ghost" href="{% url 'booking_ics' booking.reference %}"><i class="bi bi-calendar-plus"></i>{% translate "Add to calendar" %}</a>{% endif %}
+      <a class="btn btn--ghost" href="{% url 'manage_booking' %}"><i class="bi bi-gear"></i>{% translate "Manage or cancel" %}</a>
+    </div>
+
+    <article class="ticket" aria-label="{% translate 'Receipt' %}">
+      <header class="ticket__head">
+        <div>
+          <span class="ticket__paid{% if payment.status == 'refunded' or payment.status == 'partially_refunded' %} ticket__paid--refunded{% endif %}"><i class="bi {% if payment.status == 'refunded' or payment.status == 'partially_refunded' %}bi-arrow-counterclockwise{% else %}bi-check-circle-fill{% endif %}"></i>{% if payment.status == "refunded" %}{% translate "Refunded" %}{% elif payment.status == "partially_refunded" %}{% translate "Partly refunded" %}{% else %}{% translate "Paid" %}{% endif %}</span>
+          <h1>{% translate "Receipt" %}</h1>
+          <span class="mono" style="color:var(--gold-300)">{{ payment.receipt_number }}</span>
+        </div>
+        <img class="brand__mark" src="{% static 'core/img/icons/icon-192.png' %}" alt="{% translate 'Smart Dzimbabwe' %}">
+      </header>
+      <div class="ticket__perf" aria-hidden="true"></div>
+
+      <section class="ticket__section">
+        <span class="card__place">{% if destination %}{{ destination.name }}, {{ destination.province }}{% else %}{{ operator.location }}{% endif %}</span>
+        <h2 style="font-size:1.45rem;margin:.2rem 0 1rem">{{ storefront.title }}</h2>
+        <dl class="kv">
+          <div><dt>{% translate "Date" %}</dt><dd>{{ booking.booking_date|date:"D j M Y" }}</dd></div>
+          <div><dt>{% translate "Guests" %}</dt><dd>{{ booking.num_people }}</dd></div>
+          <div><dt>{% translate "Booking ref" %}</dt><dd class="mono">{{ booking.reference }}</dd></div>
+          <div><dt>{% translate "Guest" %}</dt><dd>{{ booking.guest_name }}</dd></div>
+          <div><dt>{% translate "Host" %}</dt><dd>{{ operator.full_name }}</dd></div>
+          <div><dt>{% translate "Host phone" %}</dt><dd>{{ operator.phone_number|default:"—" }}</dd></div>
+        </dl>
+      </section>
+
+      <section class="ticket__section ticket__notch">
+        <table class="lines">
+          <tr><td>{{ storefront.title|truncatechars:38 }} · {{ booking.num_people }} × {{ unit_price|money }}</td><td>{{ payment.gross_amount|default:payment.amount|money }}</td></tr>
+          <tr class="total"><td>{% translate "Total paid" %} ({{ payment.currency }})</td><td>{{ payment.gross_amount|default:payment.amount|money }}</td></tr>
+        </table>
+        <p class="small muted mt-1 mb-0">Paid {{ payment.paid_at|default:payment.created_at|date:"j M Y, H:i" }} by {{ payment.method|method_label }} · Paynow ref <span class="mono">{{ payment.paynow_reference|default:payment.reference }}</span></p>
+      </section>
+
+      <section class="ticket__section">
+        <h3 style="font-family:var(--font-body);font-weight:800;font-size:1rem">{% translate "Where your money went" %}</h3>
+        <div class="split-bar mt-1" role="img" aria-label="{% translate 'Payment split' %}">{% for s in split_bar %}<span class="split--{{ s.party }}" style="flex:{{ s.pct }}">{% if s.pct > 12 %}{{ s.pct|floatformat:0 }}%{% endif %}</span>{% endfor %}</div>
+        <ul class="split-legend">{% for s in split_bar %}<li><i class="split--{{ s.party }}"></i><span>{{ s.label }}</span><b>{{ s.amount|money }}</b></li>{% endfor %}</ul>
+      </section>
+
+      {% if qr_svg %}
+      <section class="ticket__section ticket__verify">
+        {{ qr_svg|safe }}
+        <div>
+          <strong>{% translate "Check this receipt is genuine" %}</strong>
+          <p class="small muted mb-0">{% blocktranslate with url=verify_url %}Scan the code or visit <a href="{{ url }}" class="mono" style="word-break:break-all">{{ url }}</a>. Hosts can scan it on arrival.{% endblocktranslate %}</p>
+        </div>
+      </section>
+      {% endif %}
+      <footer class="ticket__foot">Smart Dzimbabwe Enterprise · Harare, Zimbabwe · Questions about your visit? Call {{ operator.full_name|first_name }} on {{ operator.phone_number|default:"the number in your booking email" }}.</footer>
+    </article>
+  </div>
+</section>
+{% endblock %}

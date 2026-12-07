@@ -1,0 +1,20 @@
+{% load sdz %}You're booked, {{ booking.guest_name|first_name }}.
+
+RECEIPT {{ payment.receipt_number }}
+Booking reference: {{ booking.reference }}
+
+{{ storefront.title }}
+{% if destination %}{{ destination.name }}, {{ destination.province }}{% else %}{{ operator.location }}{% endif %}
+Date: {{ booking.booking_date|date:"D j M Y" }}
+Guests: {{ booking.num_people }}
+Host: {{ operator.full_name }}{% if operator.phone_number %} ({{ operator.phone_number }}){% endif %}
+
+Total paid: {{ payment.gross_amount|money }} by {{ payment.method|method_label }}
+
+Where your money went:
+{% for l in split_lines %}  {{ l.label }}: {{ l.amount|money }}
+{% endfor %}
+View or print: {{ receipt_url }}
+Verify: {{ verify_url }}
+
+Smart Dzimbabwe Enterprise

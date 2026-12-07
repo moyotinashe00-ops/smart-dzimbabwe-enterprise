@@ -1,0 +1,23 @@
+{% extends "core/portal_base.html" %}
+{% load sdz %}
+{% block title %}Refunds · Admin{% endblock %}
+{% block portal %}
+<div class="portal__head"><div><h1>Refunds</h1><p>Refunds go back to the wallet or card that paid, automatically through <strong>{{ platform.get_refund_provider_display }}</strong>. Anything the gateway can't send lands in “Needs manual refund”.</p></div><a class="btn btn--ghost" href="{% url 'console_settings' %}#refunds"><i class="bi bi-sliders"></i>Refund policy</a></div>
+<div class="kpis">
+  <div class="kpi kpi--dark"><div class="kpi__label">Refunded to guests</div><div class="kpi__value">{{ total_out|money }}</div></div>
+  <div class="kpi"><div class="kpi__label">Needs manual refund</div><div class="kpi__value">{{ counts.manual|default:0 }}</div></div>
+  <div class="kpi"><div class="kpi__label">Failed, retrying</div><div class="kpi__value">{{ counts.failed|default:0 }}</div></div>
+</div>
+<nav class="segmented mb-2" style="flex-wrap:wrap"><a href="?" {% if not state %}aria-current="true"{% endif %}>All</a><a href="?status=manual" {% if state == "manual" %}aria-current="true"{% endif %}>Needs manual</a><a href="?status=failed" {% if state == "failed" %}aria-current="true"{% endif %}>Failed</a><a href="?status=refunded" {% if state == "refunded" %}aria-current="true"{% endif %}>Refunded</a></nav>
+<section class="box"><div class="table-wrap"><table class="table">
+  <thead><tr><th>Booking</th><th>Requested</th><th>To</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead>
+  <tbody>{% for r in page %}
+  <tr><td><span class="mono small">{{ r.booking.reference }}</span><br><span class="small muted">{{ r.booking.storefront.title|truncatechars:26 }}</span></td>
+  <td>{{ r.created_at|date:"j M, H:i" }}<br><span class="small muted">by {{ r.requested_by }} · {{ r.percent }}%</span></td>
+  <td class="small">{{ r.channel|method_label }} <span class="mono">{{ r.destination }}</span></td>
+  <td class="num"><strong>{{ r.amount|money }}</strong></td>
+  <td><span class="status status--{% if r.status == 'refunded' %}paid{% elif r.status == 'manual' or r.status == 'pending' %}pending{% elif r.status == 'none' %}completed{% else %}failed{% endif %}">{{ r.get_status_display }}</span>{% if r.last_error %}<br><span class="small muted">{{ r.last_error|truncatechars:60 }}</span>{% endif %}{% if r.gateway_reference %}<br><span class="mono small">{{ r.gateway_reference }}</span>{% endif %}</td>
+  <td class="num">{% if r.status == "manual" or r.status == "failed" %}<form method="post" action="{% url 'console_refund_action' r.pk %}" class="row" style="--gap:.3rem;flex-wrap:nowrap;justify-content:flex-end">{% csrf_token %}<button class="btn btn--ghost btn--sm" name="action" value="retry">Retry</button><input class="input mono" style="min-height:34px;width:120px;padding:.25rem .5rem" name="reference" placeholder="Transfer ref"><button class="btn btn--sm" name="action" value="mark_sent">Mark sent</button></form>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="6" class="muted">No refunds.</td></tr>{% endfor %}</tbody>
+</table></div><div class="box__body">{% include "core/partials/pager.html" %}</div></section>
+{% endblock %}

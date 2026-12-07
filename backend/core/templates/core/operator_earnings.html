@@ -1,0 +1,59 @@
+{% extends "core/portal_base.html" %}
+{% load i18n sdz %}
+{% block title %}Earnings · Host portal{% endblock %}
+
+{% block portal %}
+<div class="portal__head"><div><h1>{% translate "Earnings" %}</h1><p>Every booking, what it paid, and when it reached your {{ operator.get_payout_method_display|default:"mobile money" }}.</p></div></div>
+
+<div class="kpis">
+  <div class="kpi kpi--dark"><div class="kpi__label">{% translate "Waiting to be paid" %}</div><div class="kpi__value">{{ awaiting|money }}</div><div class="kpi__note">To {{ operator.payout_number|default:operator.phone_number }}</div></div>
+  <div class="kpi"><div class="kpi__label">{% translate "Paid to you" %}</div><div class="kpi__value">{{ paid_out|money }}</div></div>
+  <div class="kpi"><div class="kpi__label">{% translate "Guests paid in total" %}</div><div class="kpi__value">{{ totals.gross|default:0|money }}</div></div>
+  <div class="kpi"><div class="kpi__label">{% translate "Fees &amp; levy" %}</div><div class="kpi__value">{{ totals.fees|default:0|money }}</div><div class="kpi__note">{{ split.commission_rate|rate_pct }} commission + {{ split.levy_rate|rate_pct }} community levy</div></div>
+</div>
+
+<div class="cols">
+  <section class="box">
+    <div class="box__head"><h2>{% translate "Booking by booking" %}</h2></div>
+    {% if ledger %}
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th>{% translate "Booking" %}</th><th>{% translate "Listing" %}</th><th class="num">{% translate "Guest paid" %}</th><th class="num">{% translate "You get" %}</th><th>{% translate "Payout" %}</th></tr></thead>
+      <tbody>
+      {% for e in ledger %}
+      <tr>
+        <td><span class="mono small">{{ e.payment.booking.reference }}</span><br><span class="small muted">{{ e.created_at|date:"j M Y" }}</span></td>
+        <td>{{ e.payment.booking.storefront.title|truncatechars:30 }}</td>
+        <td class="num">{{ e.payment.gross_amount|money }}</td>
+        <td class="num"><strong>{{ e.amount|money }}</strong></td>
+        <td><span class="status status--{{ e.status }}">{% if e.status == "batched" or e.status == "processing" %}Sending{% elif e.status == "failed" %}Retrying{% elif e.status == "pending" %}Waiting{% else %}{{ e.get_status_display }}{% endif %}</span>{% if e.kind == "adjustment" %}<br><span class="small muted">{{ e.note }}</span>{% endif %}{% if e.batch %}<br><a class="small" href="{% url 'operator_payout_statement' e.batch.reference %}">{% translate "Statement" %}</a>{% endif %}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    {% else %}
+    <div class="box__body empty"><i class="bi bi-wallet2"></i><p class="muted mt-1 mb-0">{% translate "Your earnings appear here as soon as a guest pays." %}</p></div>
+    {% endif %}
+  </section>
+
+  <div class="stack">
+    <section class="box">
+      <div class="box__head"><h2>{% translate "Payouts" %}</h2></div>
+      {% if batches %}
+      <ul class="mini-list">
+        {% for b in batches %}
+        <li><i class="bi bi-send-check" style="font-size:1.3rem;color:var(--msasa)"></i><div style="flex:1"><strong>{{ b.my_total|money }}</strong> · {{ b.my_count }} booking{{ b.my_count|pluralize }}<br><span class="small muted">{{ b.created_at|date:"j M Y" }} · <span class="mono">{{ b.reference }}</span></span></div><a class="btn btn--ghost btn--sm" href="{% url 'operator_payout_statement' b.reference %}">{% translate "Statement" %}</a></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="box__body"><p class="muted small mb-0">Your share is sent to your wallet as soon as a guest pays, once your balance is at least {{ platform.min_payout|money }}.</p></div>
+      {% endif %}
+    </section>
+    <section class="box">
+      <div class="box__head"><h2>{% translate "By listing" %}</h2></div>
+      <ul class="mini-list">
+        {% for row in by_listing %}<li><div style="flex:1"><strong>{{ row.booking__storefront__title }}</strong><br><span class="small muted">{{ row.n }} paid booking{{ row.n|pluralize }}</span></div><span class="mono">{{ row.net|money }}</span></li>{% empty %}<li class="muted small">{% translate "No paid bookings yet." %}</li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

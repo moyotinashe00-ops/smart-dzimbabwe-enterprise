@@ -1,0 +1,22 @@
+{% load i18n sdz %}{% with sf=item.storefront %}<article class="card reveal">
+  <div class="card__media">
+    {% include "core/partials/media_or_pattern.html" with sf=sf %}
+    <div class="card__badges">
+      <span class="chip chip--glass"><i class="bi {{ sf.service_type|service_icon }}"></i>{{ sf.service_type|service_short }}</span>
+      {% include "core/partials/crowd.html" with load=item.load glass=True short=True %}
+    </div>
+  </div>
+  <div class="card__body">
+    <span class="card__place">{% if item.destination %}{{ item.destination.name }}{% else %}{{ sf.operator.location }}{% endif %}</span>
+    <h3 class="card__title"><a href="{% url 'storefront_detail' sf.pk %}">{{ sf.title }}</a></h3>
+    <div class="card__meta">
+      <span><i class="bi bi-person"></i> {{ sf.operator.full_name }}</span>
+      {% if sf.duration %}<span><i class="bi bi-clock"></i> {{ sf.duration }}</span>{% endif %}
+    </div>
+    {% if item.reasons %}<p class="card__why mb-0"><i class="bi bi-compass"></i>{{ item.reasons.0 }}</p>{% endif %}
+    <div class="card__foot">
+      <span class="price">{{ sf.price|money0 }} <small>/ {{ sf|per_unit }}</small></span>
+      {% if sf.review_count %}<span class="rating"><i class="bi bi-star-fill"></i>{{ sf.average_rating }} <span class="muted">({{ sf.review_count }})</span></span>{% else %}<span class="chip chip--gold">{% translate "New" %}</span>{% endif %}
+    </div>
+  </div>
+</article>{% endwith %}
