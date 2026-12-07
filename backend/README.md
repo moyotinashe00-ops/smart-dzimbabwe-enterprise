@@ -164,6 +164,26 @@ gunicorn smart_dzimbabwe.wsgi --workers 3 --bind 0.0.0.0:8000
 ```
 Serve `/media/` (host uploads) from your web server or object storage. Point Paynow's result URL at `https://<your-domain>/api/payments/paynow-webhook/`.
 
+### On Railway (how the live copy runs)
+
+One service, `web`, built from this folder of the repo (root directory `/backend`, redeploys on changes under
+`backend/`), with a 500 MB volume at `/data`:
+
+| Setting | Value |
+|---|---|
+| Build command | `python manage.py collectstatic --noinput` |
+| Start command | `sh start.sh` — migrates, runs `prepare_site`, runs the periodic jobs every 10 minutes, starts gunicorn |
+| Health check | `/healthz/` |
+| `DATABASE_URL` | `sqlite:////data/db.sqlite3` (on the volume). With a paid plan, add Railway Postgres and set `${{Postgres.DATABASE_URL}}` instead |
+| `MEDIA_ROOT`, `SERVE_MEDIA` | `/data/media`, `1` — listing photos and voice notes on the volume |
+| `DJANGO_ADMIN_USERNAME` / `DJANGO_ADMIN_PASSWORD` | the staff account `prepare_site` creates |
+| `SEED_DEMO`, `DEMO_HOST_PASSWORD` | `1` loads the demo hosts once on an empty site; delete `SEED_DEMO` for a real launch |
+| Also | `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, `DJANGO_ALLOWED_HOSTS` (include `healthcheck.railway.app`), `DJANGO_CSRF_TRUSTED_ORIGINS`, `SITE_URL` |
+
+Without `PAYNOW_INTEGRATION_ID` / `PAYNOW_INTEGRATION_KEY` payments run in mock mode (they approve themselves);
+add the keys in Railway's Variables tab to take real money. `GEMINI_API_KEY` turns on the AI listing drafts and
+translations (they fall back to simple rules without it).
+
 Fonts, icons, Leaflet and Chart.js are self-hosted under `core/static/core/vendor/` (SIL OFL / MIT), so pages work offline and make no third-party requests apart from map tiles.
 
 ## Roadmap

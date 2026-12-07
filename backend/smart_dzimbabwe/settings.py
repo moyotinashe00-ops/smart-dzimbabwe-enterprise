@@ -109,7 +109,17 @@ WSGI_APPLICATION = 'smart_dzimbabwe.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-if os.environ.get("DATABASE_URL"):
+if os.environ.get("DATABASE_URL", "").startswith("sqlite:///"):
+    # SQLite in a chosen place, e.g. sqlite:////data/db.sqlite3 on a persistent volume (a small single-server site).
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": os.environ["DATABASE_URL"][len("sqlite:///"):],
+            "OPTIONS": {"timeout": 20, "transaction_mode": "IMMEDIATE",
+                        "init_command": "PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;"},
+        }
+    }
+elif os.environ.get("DATABASE_URL"):
     # Hosts like Railway give one connection string: postgresql://user:pass@host:port/name
     from urllib.parse import unquote, urlparse
     _db = urlparse(os.environ["DATABASE_URL"])
