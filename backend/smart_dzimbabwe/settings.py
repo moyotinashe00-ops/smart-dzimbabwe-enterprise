@@ -214,11 +214,6 @@ MEDIA_ROOT = Path(os.environ["MEDIA_ROOT"]) if os.environ.get("MEDIA_ROOT") else
 # Serve uploaded photos and voice notes from Django itself. Fine for a small site; put a CDN or object storage in
 # front when traffic grows.
 SERVE_MEDIA = env_bool("SERVE_MEDIA", False)
-# Small container images may lack these, and photos would then be sent as application/octet-stream.
-import mimetypes  # noqa: E402
-mimetypes.add_type("image/webp", ".webp")
-mimetypes.add_type("audio/webm", ".webm")
-mimetypes.add_type("audio/mp4", ".m4a")
 # Where the Android apps can be downloaded (the "Get the app" links go here).
 APPS_DOWNLOAD_URL = os.environ.get(
     "APPS_DOWNLOAD_URL", "https://github.com/moyotinashe00-ops/smart-dzimbabwe-mobile/releases/tag/apps-latest")

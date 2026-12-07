@@ -45,6 +45,21 @@ def service_worker_view(request):
         return response
     return HttpResponse('// sw not found', content_type='application/javascript')
 
+_MEDIA_TYPES = {".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
+                ".gif": "image/gif", ".mp4": "video/mp4", ".webm": "video/webm", ".m4a": "audio/mp4",
+                ".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".wav": "audio/wav"}
+
+
+def serve_media(request, path):
+    """Uploaded photos and voice notes, with the right type even where the server's MIME list lacks it."""
+    response = serve_file(request, path, document_root=settings.MEDIA_ROOT)
+    ext = os.path.splitext(path)[1].lower()
+    if ext in _MEDIA_TYPES:
+        response["Content-Type"] = _MEDIA_TYPES[ext]
+    response["Cache-Control"] = "public, max-age=86400"
+    return response
+
+
 def get_apps(request):
     """/apps/: the latest traveler and partner APKs."""
     return HttpResponseRedirect(settings.APPS_DOWNLOAD_URL)
@@ -63,6 +78,6 @@ urlpatterns = [
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 elif settings.SERVE_MEDIA:
-    urlpatterns.insert(0, re_path(r'^media/(?P<path>.*)$', serve_file, {'document_root': settings.MEDIA_ROOT}))
+    urlpatterns.insert(0, re_path(r'^media/(?P<path>.*)$', serve_media))
 
 handler404 = 'core.frontend_views.custom_404'

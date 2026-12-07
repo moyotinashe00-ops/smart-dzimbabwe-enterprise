@@ -355,3 +355,16 @@ class AppsLinkTests(TestCase):
         self.assertEqual(r.status_code, 302)
         self.assertIn("releases", r["Location"])
         self.assertContains(self.client.get("/"), 'href="/apps/"')
+
+
+@override_settings(SERVE_MEDIA=True, MEDIA_ROOT="/tmp/sdz-test-media")
+class MediaServingTests(TestCase):
+    def test_photos_are_sent_with_their_image_type(self):
+        import os
+        from smart_dzimbabwe.urls import serve_media
+        from django.test import RequestFactory
+        os.makedirs("/tmp/sdz-test-media/storefronts", exist_ok=True)
+        with open("/tmp/sdz-test-media/storefronts/x.webp", "wb") as fh:
+            fh.write(b"RIFF0000WEBP")
+        r = serve_media(RequestFactory().get("/media/storefronts/x.webp"), "storefronts/x.webp")
+        self.assertEqual(r["Content-Type"], "image/webp")
