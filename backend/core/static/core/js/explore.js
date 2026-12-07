@@ -106,9 +106,11 @@
       if (!window.L) { setTimeout(boot, 60); return; }
       var points = JSON.parse(dataEl.textContent);
       var map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true }).setView([-19.0, 29.8], 6);
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-        maxZoom: 18, subdomains: "abcd",
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        // OpenStreetMap's own tiles: free with this credit line, no key needed. (CARTO's tiles now
+        // need an API key away from localhost.) Swap in a keyed provider here if traffic grows.
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       }).addTo(map);
       var colors = { quiet: "#1c6b4c", steady: "#4c7a93", busy: "#c98a0c", saturated: "#c8102e" };
       var markers = {};
