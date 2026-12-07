@@ -167,7 +167,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
         title: Text(
           _currentStep == _Step.step2VoiceRecord ? 'Back to account details' : _currentStep == _Step.step3MediaUpload ? 'Back to voice description' : '',
-          style: const TextStyle(color: AppColors.textOnDarkMuted, fontSize: 13, fontFamily: 'Manrope'),
+          style: const TextStyle(color: AppColors.textOnDarkMuted, fontSize: 13, fontFamily: 'HankenGrotesk'),
         ),
       ),
       body: SafeArea(
@@ -291,7 +291,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 labelStyle: TextStyle(
                   color: selected ? AppColors.ink : AppColors.textOnDarkMuted,
                   fontWeight: FontWeight.w700,
-                  fontFamily: 'Manrope',
+                  fontFamily: 'HankenGrotesk',
                 ),
                 onSelected: (val) => setState(() => _selectedLanguage = lang),
                 side: BorderSide(color: selected ? AppColors.gold : AppColors.lineOnDark),
@@ -324,7 +324,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               dropdownColor: AppColors.inkPanel,
               isExpanded: true,
               icon: const Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.textOnDarkMuted),
-              style: const TextStyle(color: AppColors.textOnDark, fontFamily: 'Manrope', fontSize: 14, fontWeight: FontWeight.w600),
+              style: const TextStyle(color: AppColors.textOnDark, fontFamily: 'HankenGrotesk', fontSize: 14, fontWeight: FontWeight.w600),
               items: _payoutWallets.map((w) => DropdownMenuItem(value: w, child: Text(w))).toList(),
               onChanged: (val) {
                 if (val != null) setState(() => _payoutWallet = val);
@@ -339,7 +339,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         const SizedBox(height: 6),
         const Text(
           'This number is private and used solely for settlement. Travellers see your separate contact number above.',
-          style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11.5, fontFamily: 'Manrope'),
+          style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11.5, fontFamily: 'HankenGrotesk'),
         ),
         const SizedBox(height: 32),
 
@@ -356,7 +356,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 onTap: () => Navigator.of(context).pushReplacement(
                   MaterialPageRoute(builder: (_) => const LoginScreen(role: UserRole.operator)),
                 ),
-                child: const Text('Log in', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold, fontFamily: 'Manrope')),
+                child: const Text('Log in', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold, fontFamily: 'HankenGrotesk')),
               ),
             ],
           ),
@@ -398,7 +398,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 labelStyle: TextStyle(
                   color: selected ? AppColors.ink : AppColors.textOnDarkMuted,
                   fontWeight: FontWeight.w700,
-                  fontFamily: 'Manrope',
+                  fontFamily: 'HankenGrotesk',
                 ),
                 onSelected: (val) => setState(() => _selectedLanguage = lang),
                 side: BorderSide(color: selected ? AppColors.gold : AppColors.lineOnDark),
@@ -442,14 +442,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
             const Center(
               child: Text(
                 'Tap the microphone to start recording',
-                style: TextStyle(color: AppColors.textOnDark, fontWeight: FontWeight.w600, fontSize: 15, fontFamily: 'Manrope'),
+                style: TextStyle(color: AppColors.textOnDark, fontWeight: FontWeight.w600, fontSize: 15, fontFamily: 'HankenGrotesk'),
               ),
             ),
             const SizedBox(height: 6),
             const Center(
               child: Text(
                 'Speak clearly in your chosen language about your experience details',
-                style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 12.5, fontFamily: 'Manrope'),
+                style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 12.5, fontFamily: 'HankenGrotesk'),
                 textAlign: TextAlign.center,
               ),
             ),
@@ -477,7 +477,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
             ),
             const SizedBox(height: 20),
-            Text('$minStr:$secStr', style: const TextStyle(color: AppColors.textOnDark, fontSize: 32, fontWeight: FontWeight.bold, fontFamily: 'Manrope')),
+            Text('$minStr:$secStr', style: const TextStyle(color: AppColors.textOnDark, fontSize: 32, fontWeight: FontWeight.bold, fontFamily: 'HankenGrotesk')),
             const SizedBox(height: 4),
             Text('RECORDING · ${_selectedLanguage.toUpperCase()}',
                 style: const TextStyle(color: AppColors.textOnDarkMuted, fontSize: 11.5, fontWeight: FontWeight.bold, letterSpacing: 1.2)),
@@ -491,7 +491,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
               ),
               icon: const Icon(Icons.stop_rounded, color: AppColors.danger, size: 20),
-              label: const Text('Stop recording', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w700, fontSize: 14)),
+              label: const Text('Stop recording', style: TextStyle(fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700, fontSize: 14)),
             ),
           ],
         );
@@ -533,7 +533,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                   ),
                   const SizedBox(width: 14),
-                  const Text('00:16', style: TextStyle(color: AppColors.textOnDarkMuted, fontFamily: 'Manrope', fontSize: 12.5)),
+                  const Text('00:16', style: TextStyle(color: AppColors.textOnDarkMuted, fontFamily: 'HankenGrotesk', fontSize: 12.5)),
                 ],
               ),
             ),
@@ -548,7 +548,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       side: const BorderSide(color: AppColors.lineOnDark),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
                     ),
-                    child: const Text('Re-record', style: TextStyle(color: AppColors.textOnDark, fontWeight: FontWeight.w700, fontFamily: 'Manrope')),
+                    child: const Text('Re-record', style: TextStyle(color: AppColors.textOnDark, fontWeight: FontWeight.w700, fontFamily: 'HankenGrotesk')),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -595,10 +595,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text("Here's what we created from your story", style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700, fontSize: 12.5, fontFamily: 'Manrope')),
+                  const Text("Here's what we created from your story", style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700, fontSize: 12.5, fontFamily: 'HankenGrotesk')),
                   GestureDetector(
                     onTap: () => setState(() => _recordState = _RecordState.idle),
-                    child: const Text('Record again', style: TextStyle(color: AppColors.textOnDark, fontWeight: FontWeight.bold, fontSize: 12, fontFamily: 'Manrope')),
+                    child: const Text('Record again', style: TextStyle(color: AppColors.textOnDark, fontWeight: FontWeight.bold, fontSize: 12, fontFamily: 'HankenGrotesk')),
                   ),
                 ],
               ),
@@ -630,20 +630,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         children: [
                           Icon(Icons.graphic_eq_rounded, color: AppColors.gold, size: 18),
                           SizedBox(width: 8),
-                          Text('Your voice description', style: TextStyle(color: AppColors.textOnDark, fontWeight: FontWeight.bold, fontSize: 13, fontFamily: 'Manrope')),
+                          Text('Your voice description', style: TextStyle(color: AppColors.textOnDark, fontWeight: FontWeight.bold, fontSize: 13, fontFamily: 'HankenGrotesk')),
                         ],
                       ),
                       TextButton.icon(
                         onPressed: () {},
                         icon: const Icon(Icons.play_circle_outline_rounded, size: 16, color: AppColors.gold),
-                        label: const Text('Replay audio', style: TextStyle(color: AppColors.gold, fontSize: 12, fontWeight: FontWeight.bold, fontFamily: 'Manrope')),
+                        label: const Text('Replay audio', style: TextStyle(color: AppColors.gold, fontSize: 12, fontWeight: FontWeight.bold, fontFamily: 'HankenGrotesk')),
                       ),
                     ],
                   ),
                   const SizedBox(height: 8),
                   const Text(
                     '"I offer wood carving near Avondale. People come to my yard, we carve together and I show them how I make my pieces. After we eat sadza together. It is three hours, about fifteen dollars for each person. Children are welcome."',
-                    style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 13, fontStyle: FontStyle.italic, height: 1.4, fontFamily: 'Manrope'),
+                    style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 13, fontStyle: FontStyle.italic, height: 1.4, fontFamily: 'HankenGrotesk'),
                   ),
                 ],
               ),
@@ -683,7 +683,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ],
                   ),
                   const SizedBox(height: 12),
-                  const Text('3 hours  ·  US\$15 / person', style: TextStyle(color: AppColors.goldDeep, fontWeight: FontWeight.w800, fontSize: 15, fontFamily: 'Manrope')),
+                  const Text('3 hours  ·  US\$15 / person', style: TextStyle(color: AppColors.goldDeep, fontWeight: FontWeight.w800, fontSize: 15, fontFamily: 'HankenGrotesk')),
                   const SizedBox(height: 10),
                   Text(
                     'Learn to carve in a family yard, then share a home-cooked meal...',
@@ -709,7 +709,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 children: [
                   const Text(
                     'It will be discoverable across Smart Dzimbabwe once you approve.',
-                    style: TextStyle(color: AppColors.textOnDark, fontWeight: FontWeight.bold, fontSize: 13.5, fontFamily: 'Manrope'),
+                    style: TextStyle(color: AppColors.textOnDark, fontWeight: FontWeight.bold, fontSize: 13.5, fontFamily: 'HankenGrotesk'),
                   ),
                   const SizedBox(height: 10),
                   _checkOnDark('You keep 92% of every booking'),
@@ -765,7 +765,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                 ),
                 icon: const Icon(Icons.add_a_photo_rounded, size: 18, color: AppColors.gold),
-                label: const Text('Add photos', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700, fontFamily: 'Manrope')),
+                label: const Text('Add photos', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700, fontFamily: 'HankenGrotesk')),
               ),
             ),
             const SizedBox(width: 12),
@@ -778,7 +778,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                 ),
                 icon: const Icon(Icons.videocam_rounded, size: 18, color: AppColors.textOnDarkMuted),
-                label: const Text('Add video (opt.)', style: TextStyle(color: AppColors.textOnDark, fontWeight: FontWeight.w700, fontFamily: 'Manrope')),
+                label: const Text('Add video (opt.)', style: TextStyle(color: AppColors.textOnDark, fontWeight: FontWeight.w700, fontFamily: 'HankenGrotesk')),
               ),
             ),
           ],
@@ -848,7 +848,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             child: const Center(
               child: Text(
                 'No photos or videos added yet. You can add them now or publish right away.',
-                style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 12.5, fontFamily: 'Manrope'),
+                style: TextStyle(color: AppColors.textOnDarkMuted, fontSize: 12.5, fontFamily: 'HankenGrotesk'),
                 textAlign: TextAlign.center,
               ),
             ),
@@ -867,7 +867,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 title: Text('Storefront published!', style: Theme.of(context).textTheme.headlineSmall),
                 content: const Text(
                   'Your listing and services are now live on Smart Dzimbabwe. Sign in to your operator dashboard to manage bookings.',
-                  style: TextStyle(fontFamily: 'Manrope', fontSize: 13.5),
+                  style: TextStyle(fontFamily: 'HankenGrotesk', fontSize: 13.5),
                 ),
                 actions: [
                   TextButton(
@@ -904,7 +904,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             style: TextStyle(
               color: completed || active ? AppColors.textOnDark : AppColors.textOnDarkMuted,
               fontWeight: active ? FontWeight.bold : FontWeight.w500,
-              fontFamily: 'Manrope',
+              fontFamily: 'HankenGrotesk',
               fontSize: 14,
             ),
           ),
@@ -914,7 +914,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   Widget _darkLabel(String text) {
-    return Text(text, style: const TextStyle(color: AppColors.textOnDark, fontWeight: FontWeight.w600, fontSize: 13, fontFamily: 'Manrope'));
+    return Text(text, style: const TextStyle(color: AppColors.textOnDark, fontWeight: FontWeight.w600, fontSize: 13, fontFamily: 'HankenGrotesk'));
   }
 
   Widget _darkTextField(TextEditingController controller, {String? hint, bool obscure = false, TextInputType? keyboardType}) {
@@ -922,12 +922,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
       controller: controller,
       obscureText: obscure,
       keyboardType: keyboardType,
-      style: const TextStyle(color: AppColors.textOnDark, fontFamily: 'Manrope', fontSize: 14),
+      style: const TextStyle(color: AppColors.textOnDark, fontFamily: 'HankenGrotesk', fontSize: 14),
       decoration: InputDecoration(
         filled: true,
         fillColor: AppColors.inkPanel,
         hintText: hint,
-        hintStyle: const TextStyle(color: AppColors.textOnDarkMuted, fontSize: 13, fontFamily: 'Manrope'),
+        hintStyle: const TextStyle(color: AppColors.textOnDarkMuted, fontSize: 13, fontFamily: 'HankenGrotesk'),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
         enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.lineOnDark)),
         focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.gold, width: 1.6)),
@@ -939,7 +939,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(color: AppColors.cream, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.line)),
-      child: Text(text, style: const TextStyle(color: AppColors.textOnLightMuted, fontSize: 11.5, fontWeight: FontWeight.bold, fontFamily: 'Manrope')),
+      child: Text(text, style: const TextStyle(color: AppColors.textOnLightMuted, fontSize: 11.5, fontWeight: FontWeight.bold, fontFamily: 'HankenGrotesk')),
     );
   }
 
@@ -950,7 +950,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         children: [
           const Icon(Icons.check_rounded, size: 15, color: AppColors.goldDeep),
           const SizedBox(width: 8),
-          Expanded(child: Text(text, style: const TextStyle(color: AppColors.textOnLight, fontSize: 13, fontFamily: 'Manrope'))),
+          Expanded(child: Text(text, style: const TextStyle(color: AppColors.textOnLight, fontSize: 13, fontFamily: 'HankenGrotesk'))),
         ],
       ),
     );
@@ -963,7 +963,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         children: [
           const Icon(Icons.check_circle_rounded, size: 15, color: AppColors.gold),
           const SizedBox(width: 8),
-          Expanded(child: Text(text, style: const TextStyle(color: AppColors.textOnDarkMuted, fontSize: 12.5, fontFamily: 'Manrope'))),
+          Expanded(child: Text(text, style: const TextStyle(color: AppColors.textOnDarkMuted, fontSize: 12.5, fontFamily: 'HankenGrotesk'))),
         ],
       ),
     );

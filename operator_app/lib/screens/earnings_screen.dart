@@ -45,10 +45,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
         slivers: [
           SliverToBoxAdapter(
             child: Container(
-              decoration: const BoxDecoration(
-                color: AppColors.ink,
-                borderRadius: BorderRadius.only(bottomLeft: Radius.circular(28), bottomRight: Radius.circular(28)),
-              ),
+              decoration: const FriezeDecoration(),
               padding: const EdgeInsets.fromLTRB(20, 56, 20, 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -132,7 +129,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
                                   style: TextStyle(
                                       color: b.status == BookingStatus.cancelled ? AppColors.danger : AppColors.success,
                                       fontWeight: FontWeight.w800,
-                                      fontFamily: 'Manrope'),
+                                      fontFamily: 'HankenGrotesk'),
                                 ),
                               ],
                             ),

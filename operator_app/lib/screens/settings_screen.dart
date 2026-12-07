@@ -77,7 +77,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget _switchRow(String label, bool value, ValueChanged<bool> onChanged) {
     return Row(
       children: [
-        Expanded(child: Text(label, style: const TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w600, fontSize: 14))),
+        Expanded(child: Text(label, style: const TextStyle(fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w600, fontSize: 14))),
         Switch(value: value, activeThumbColor: AppColors.gold, onChanged: onChanged),
       ],
     );

@@ -42,10 +42,7 @@ class _SettlementsScreenState extends State<SettlementsScreen> {
         slivers: [
           SliverToBoxAdapter(
             child: Container(
-              decoration: const BoxDecoration(
-                color: AppColors.ink,
-                borderRadius: BorderRadius.only(bottomLeft: Radius.circular(28), bottomRight: Radius.circular(28)),
-              ),
+              decoration: const FriezeDecoration(),
               padding: const EdgeInsets.fromLTRB(20, 56, 20, 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,7 +102,7 @@ class _SettlementsScreenState extends State<SettlementsScreen> {
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Text('\$${s.amount.toStringAsFixed(2)}', style: Theme.of(context).textTheme.titleMedium),
-                            Text(s.status, style: TextStyle(color: isPaid ? AppColors.success : AppColors.goldDeep, fontSize: 11.5, fontWeight: FontWeight.w700, fontFamily: 'Manrope')),
+                            Text(s.status, style: TextStyle(color: isPaid ? AppColors.success : AppColors.goldDeep, fontSize: 11.5, fontWeight: FontWeight.w700, fontFamily: 'HankenGrotesk')),
                           ],
                         ),
                       ],

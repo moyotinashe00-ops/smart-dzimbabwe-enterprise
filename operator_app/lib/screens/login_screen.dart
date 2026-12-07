@@ -86,7 +86,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: TextButton(
                         onPressed: () {},
                         child: const Text('Forgot password?',
-                            style: TextStyle(color: AppColors.gold, fontFamily: 'Manrope', fontWeight: FontWeight.w700, fontSize: 12.5)),
+                            style: TextStyle(color: AppColors.gold, fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700, fontSize: 12.5)),
                       ),
                     ),
                   ],
@@ -101,7 +101,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     GestureDetector(
                       onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const RegisterScreen())),
                       child: const Text('Register your business',
-                          style: TextStyle(color: AppColors.gold, fontFamily: 'Manrope', fontWeight: FontWeight.w700, fontSize: 13.5)),
+                          style: TextStyle(color: AppColors.gold, fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700, fontSize: 13.5)),
                     ),
                   ]),
                 ),
@@ -123,14 +123,14 @@ class _LoginScreenState extends State<LoginScreen> {
     return TextField(
       controller: controller,
       obscureText: obscure,
-      style: const TextStyle(color: AppColors.textOnDark, fontFamily: 'Manrope'),
+      style: const TextStyle(color: AppColors.textOnDark, fontFamily: 'HankenGrotesk'),
       decoration: InputDecoration(
         filled: true,
         fillColor: AppColors.inkPanel,
         prefixIcon: Icon(icon, color: AppColors.textOnDarkMuted, size: 19),
         suffixIcon: suffix,
         labelText: label,
-        labelStyle: const TextStyle(color: AppColors.textOnDarkMuted, fontFamily: 'Manrope', fontSize: 13),
+        labelStyle: const TextStyle(color: AppColors.textOnDarkMuted, fontFamily: 'HankenGrotesk', fontSize: 13),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
         enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.lineOnDark)),
         focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.gold, width: 1.6)),

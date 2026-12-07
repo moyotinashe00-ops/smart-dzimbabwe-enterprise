@@ -83,7 +83,7 @@ class _ReservationDatesScreenState extends State<ReservationDatesScreen> {
                                             ? AppColors.textOnDark
                                             : AppColors.textOnLight,
                                     fontWeight: FontWeight.w600,
-                                    fontFamily: 'Manrope',
+                                    fontFamily: 'HankenGrotesk',
                                   )),
                             ),
                           );
@@ -145,7 +145,7 @@ class _ReservationDatesScreenState extends State<ReservationDatesScreen> {
         _circleBtn(Icons.remove_rounded, onMinus),
         SizedBox(
             width: 30,
-            child: Text('$value', textAlign: TextAlign.center, style: const TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w800))),
+            child: Text('$value', textAlign: TextAlign.center, style: const TextStyle(fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w800))),
         _circleBtn(Icons.add_rounded, onPlus),
       ],
     );

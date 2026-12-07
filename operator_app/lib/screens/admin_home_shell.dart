@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../theme/app_theme.dart';
+import '../widgets/common.dart';
 import 'admin_overview_screen.dart';
 import 'bookings_management_screen.dart';
 import 'listings_management_screen.dart';
@@ -38,48 +38,7 @@ class _AdminHomeShellState extends State<AdminHomeShell> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: IndexedStack(index: _index, children: _screens),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: AppColors.ink,
-          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.25), blurRadius: 24, offset: const Offset(0, -6))],
-        ),
-        padding: const EdgeInsets.only(top: 8, bottom: 12),
-        child: SafeArea(
-          top: false,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: List.generate(_items.length, (i) {
-              final active = i == _index;
-              final item = _items[i];
-              return GestureDetector(
-                onTap: () => setState(() => _index = i),
-                behavior: HitTestBehavior.opaque,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: active ? AppColors.gold.withValues(alpha: 0.16) : Colors.transparent,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(active ? item.active : item.icon, color: active ? AppColors.gold : AppColors.textOnDarkMuted, size: 21),
-                      const SizedBox(height: 3),
-                      Text(item.label,
-                          style: TextStyle(
-                              color: active ? AppColors.gold : AppColors.textOnDarkMuted,
-                              fontSize: 10,
-                              fontWeight: FontWeight.w700,
-                              fontFamily: 'Manrope')),
-                    ],
-                  ),
-                ),
-              );
-            }),
-          ),
-        ),
-      ),
+      bottomNavigationBar: PortalNavBar(index: _index, items: _items, onTap: (i) => setState(() => _index = i)),
     );
   }
 }

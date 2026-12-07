@@ -8,9 +8,25 @@ class PlaceholderPhoto {
   Map<String, dynamic> toJson() => {'icon': icon.codePoint};
 
   factory PlaceholderPhoto.fromJson(Map<String, dynamic> json) => const PlaceholderPhoto(
-        [Color(0xFF2E5E43), Color(0xFF0E2A1E)],
-        Icons.explore_rounded,
+        [Color(0xFF2C6B54), Color(0xFF0B2A20)],
+        Icons.explore_outlined,
       );
+
+  /// The website tints its placeholders by kind of place: water blue,
+  /// bush green or ochre stone, each with the category's icon.
+  factory PlaceholderPhoto.forCategory(String category) {
+    final c = category.toLowerCase();
+    const water = [Color(0xFF2F6276), Color(0xFF0E2E37)];
+    const bush = [Color(0xFF2C6B54), Color(0xFF0B2A20)];
+    const stone = [Color(0xFF94681A), Color(0xFF33240A)];
+    if (c.contains('water') || c.contains('fall')) return const PlaceholderPhoto(water, Icons.water_outlined);
+    if (c.contains('wild') || c.contains('safari')) return const PlaceholderPhoto(bush, Icons.forest_outlined);
+    if (c.contains('heritage') || c.contains('history')) return const PlaceholderPhoto(stone, Icons.account_balance_outlined);
+    if (c.contains('adventure') || c.contains('guide') || c.contains('tour')) return const PlaceholderPhoto(stone, Icons.signpost_outlined);
+    if (c.contains('culture') || c.contains('craft') || c.contains('artisan')) return const PlaceholderPhoto(water, Icons.palette_outlined);
+    if (c.contains('home') || c.contains('stay') || c.contains('accommodation')) return const PlaceholderPhoto(stone, Icons.cottage_outlined);
+    return const PlaceholderPhoto(bush, Icons.place_outlined);
+  }
 }
 
 class Experience {
@@ -26,6 +42,11 @@ class Experience {
   final List<String> highlights;
   final PlaceholderPhoto photo;
   final int durationHours;
+  /// A real photo, when the backend sends one (`imageUrl`, `image` or `photo_url`).
+  final String? imageUrl;
+  /// How busy the place is right now, when the backend says
+  /// (`crowd`: quiet, steady, busy or saturated), as on the website's cards.
+  final String? crowd;
 
   const Experience({
     required this.id,
@@ -40,6 +61,8 @@ class Experience {
     required this.highlights,
     required this.photo,
     required this.durationHours,
+    this.imageUrl,
+    this.crowd,
   });
 
   factory Experience.fromJson(Map<String, dynamic> json) {
@@ -54,9 +77,16 @@ class Experience {
       operatorName: json['operatorName'] as String? ?? 'Tour Operator',
       description: json['description'] as String? ?? '',
       highlights: (json['highlights'] as List?)?.map((e) => e.toString()).toList() ?? [],
-      photo: json['photo'] != null ? PlaceholderPhoto.fromJson(json['photo'] as Map<String, dynamic>) : const PlaceholderPhoto([Color(0xFF2E5E43), Color(0xFF0E2A1E)], Icons.explore_rounded),
+      photo: PlaceholderPhoto.forCategory(json['category'] as String? ?? ''),
       durationHours: json['durationHours'] as int? ?? 2,
+      imageUrl: _imageFrom(json),
+      crowd: (json['crowd'] ?? json['crowd_level']) is String ? (json['crowd'] ?? json['crowd_level']) as String : null,
     );
+  }
+
+  static String? _imageFrom(Map<String, dynamic> json) {
+    final v = json['imageUrl'] ?? json['image'] ?? json['photo_url'];
+    return v is String && v.isNotEmpty ? v : null;
   }
 
   Map<String, dynamic> toJson() => {
@@ -72,6 +102,8 @@ class Experience {
         'highlights': highlights,
         'photo': photo.toJson(),
         'durationHours': durationHours,
+        if (imageUrl != null) 'imageUrl': imageUrl,
+        if (crowd != null) 'crowd': crowd,
       };
 }
 

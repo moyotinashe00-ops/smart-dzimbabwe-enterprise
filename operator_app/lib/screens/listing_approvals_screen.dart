@@ -51,7 +51,7 @@ class _ListingApprovalsScreenState extends State<ListingApprovalsScreen> {
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Approved "${listing.title}" — now published live', style: const TextStyle(fontFamily: 'Manrope')),
+          content: Text('Approved "${listing.title}" — now published live', style: const TextStyle(fontFamily: 'HankenGrotesk')),
           backgroundColor: AppColors.success,
         ),
       );
@@ -69,7 +69,7 @@ class _ListingApprovalsScreenState extends State<ListingApprovalsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel', style: TextStyle(color: AppColors.textOnLightMuted, fontFamily: 'Manrope', fontWeight: FontWeight.w700)),
+            child: const Text('Cancel', style: TextStyle(color: AppColors.textOnLightMuted, fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.danger, foregroundColor: Colors.white),
@@ -82,13 +82,13 @@ class _ListingApprovalsScreenState extends State<ListingApprovalsScreen> {
               if (mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Rejected and removed "${listing.title}"', style: const TextStyle(fontFamily: 'Manrope')),
+                    content: Text('Rejected and removed "${listing.title}"', style: const TextStyle(fontFamily: 'HankenGrotesk')),
                     backgroundColor: AppColors.danger,
                   ),
                 );
               }
             },
-            child: const Text('Reject', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w700)),
+            child: const Text('Reject', style: TextStyle(fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -102,7 +102,7 @@ class _ListingApprovalsScreenState extends State<ListingApprovalsScreen> {
       appBar: AppBar(
         backgroundColor: AppColors.ink,
         foregroundColor: AppColors.textOnDark,
-        title: const Text('Listing approvals', style: TextStyle(fontFamily: 'Fraunces', fontWeight: FontWeight.w600)),
+        title: const Text('Listing approvals', style: TextStyle(fontFamily: 'YoungSerif', fontWeight: FontWeight.w400)),
         elevation: 0,
       ),
       body: _loading
@@ -144,7 +144,7 @@ class _ListingApprovalsScreenState extends State<ListingApprovalsScreen> {
                                       const SizedBox(height: 3),
                                       Text(l.location, style: Theme.of(context).textTheme.bodySmall),
                                       const SizedBox(height: 3),
-                                      Text('\$${l.price.toStringAsFixed(0)} / person · ${l.category}', style: const TextStyle(color: AppColors.textOnLightMuted, fontSize: 12, fontFamily: 'Manrope')),
+                                      Text('\$${l.price.toStringAsFixed(0)} / person · ${l.category}', style: const TextStyle(color: AppColors.textOnLightMuted, fontSize: 12, fontFamily: 'HankenGrotesk')),
                                     ],
                                   ),
                                 ),
@@ -158,7 +158,7 @@ class _ListingApprovalsScreenState extends State<ListingApprovalsScreen> {
                                 OutlinedButton.icon(
                                   onPressed: () => _rejectListing(l),
                                   icon: const Icon(Icons.close_rounded, size: 16),
-                                  label: const Text('Reject', style: TextStyle(fontFamily: 'Manrope', fontSize: 12, fontWeight: FontWeight.w700)),
+                                  label: const Text('Reject', style: TextStyle(fontFamily: 'HankenGrotesk', fontSize: 12, fontWeight: FontWeight.w700)),
                                   style: OutlinedButton.styleFrom(
                                     foregroundColor: AppColors.danger,
                                     side: const BorderSide(color: AppColors.danger),
@@ -169,7 +169,7 @@ class _ListingApprovalsScreenState extends State<ListingApprovalsScreen> {
                                 ElevatedButton.icon(
                                   onPressed: () => _approveListing(l),
                                   icon: const Icon(Icons.check_rounded, size: 16),
-                                  label: const Text('Approve & Publish', style: TextStyle(fontFamily: 'Manrope', fontSize: 12, fontWeight: FontWeight.w700)),
+                                  label: const Text('Approve & Publish', style: TextStyle(fontFamily: 'HankenGrotesk', fontSize: 12, fontWeight: FontWeight.w700)),
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: AppColors.success,
                                     foregroundColor: Colors.white,

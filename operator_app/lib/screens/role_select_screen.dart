@@ -13,7 +13,8 @@ class RoleSelectScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.ink,
+      backgroundColor: AppColors.night,
+      bottomNavigationBar: const SafeArea(top: false, child: Frieze()),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 40, 24, 32),
@@ -22,9 +23,11 @@ class RoleSelectScreen extends StatelessWidget {
             children: [
               const BrandWordmark(),
               const Spacer(),
+              const Eyebrow('Smart Dzimbabwe partners', onDark: true),
+              const SizedBox(height: 10),
               Text('Who are you\nlogging in as?', style: AppTheme.onDarkTextTheme.displayLarge),
               const SizedBox(height: 8),
-              Text('Smart Dzimbabwe Partners — for tour operators and platform admins only.',
+              Text('For tour operators, homestay hosts and platform admins only.',
                   style: AppTheme.onDarkTextTheme.bodyMedium),
               const SizedBox(height: 32),
               _RoleCard(

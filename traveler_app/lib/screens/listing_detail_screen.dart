@@ -86,25 +86,23 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
             Text(e.title, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 4),
             Text('Destination region: ${e.location}', style: Theme.of(context).textTheme.bodyMedium),
-            const SizedBox(height: 4),
-            const Text('GPS Coordinates: -17.8252° S, 31.0335° E', style: TextStyle(color: AppColors.textOnLightMuted, fontSize: 12, fontFamily: 'Manrope')),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Close', style: TextStyle(color: AppColors.textOnLightMuted, fontFamily: 'Manrope', fontWeight: FontWeight.w700)),
+            child: const Text('Close', style: TextStyle(color: AppColors.textOnLightMuted, fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700)),
           ),
           ElevatedButton.icon(
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.ink, foregroundColor: AppColors.textOnDark),
             onPressed: () {
               Navigator.pop(ctx);
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Opening GPS Navigation & Directions...', style: TextStyle(fontFamily: 'Manrope')), backgroundColor: AppColors.success),
+                const SnackBar(content: Text('Opening GPS Navigation & Directions...', style: TextStyle(fontFamily: 'HankenGrotesk')), backgroundColor: AppColors.success),
               );
             },
             icon: const Icon(Icons.directions_rounded, size: 16, color: AppColors.gold),
-            label: const Text('Get directions', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w700)),
+            label: const Text('Get directions', style: TextStyle(fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -129,177 +127,222 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
       );
     }
 
+    final t = Theme.of(context).textTheme;
+    final crowd = CrowdPill.parse(e.crowd);
     return Scaffold(
-      backgroundColor: AppColors.cream,
-      body: Stack(
-        children: [
-          CustomScrollView(
-            slivers: [
-              SliverAppBar(
-                pinned: true,
-                expandedHeight: 300,
-                backgroundColor: AppColors.ink,
-                leading: Padding(
-                  padding: const EdgeInsets.all(10),
-                  child: _RoundIcon(icon: Icons.arrow_back_ios_new_rounded, onTap: () => Navigator.pop(context)),
-                ),
-                actions: [
-                  Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: _RoundIcon(icon: Icons.favorite_border_rounded, onTap: () {}),
-                  ),
-                ],
-                flexibleSpace: FlexibleSpaceBar(
-                  background: PhotoBlock(photo: e.photo, height: 300, radius: BorderRadius.zero),
+      backgroundColor: AppColors.mist,
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            pinned: true,
+            expandedHeight: 300,
+            backgroundColor: AppColors.night,
+            leading: Padding(
+              padding: const EdgeInsets.all(8),
+              child: _RoundIcon(icon: Icons.arrow_back_rounded, label: 'Back', onTap: () => Navigator.pop(context)),
+            ),
+            actions: [
+              Padding(
+                padding: const EdgeInsets.all(8),
+                child: _RoundIcon(icon: Icons.map_outlined, label: 'Map', onTap: () => _showMapDialog(context, e)),
+              ),
+            ],
+            flexibleSpace: FlexibleSpaceBar(
+              background: PhotoBlock(photo: e.photo, imageUrl: e.imageUrl, height: 300, radius: BorderRadius.zero),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: ColoredBox(
+              color: AppColors.spray,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 22),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _KindChip(label: e.category, icon: e.photo.icon),
+                    const SizedBox(height: 12),
+                    Text(e.title, style: t.displayMedium),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 14,
+                      runSpacing: 8,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        _Fact(icon: Icons.place_outlined, text: e.location),
+                        if (e.reviewCount > 0)
+                          RatingBadge(rating: e.rating, reviews: e.reviewCount)
+                        else
+                          const StatusPill(label: 'New', bg: AppColors.gold50, fg: AppColors.gold700),
+                        if (crowd != null) CrowdPill(level: crowd, onPhoto: false),
+                      ],
+                    ),
+                  ],
                 ),
               ),
-              SliverToBoxAdapter(
-                child: Container(
-                  transform: Matrix4.translationValues(0, -22, 0),
-                  decoration: const BoxDecoration(
-                    color: AppColors.cream,
-                    borderRadius: BorderRadius.only(topLeft: Radius.circular(26), topRight: Radius.circular(26)),
+            ),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 26, 20, 28),
+            sliver: SliverList(
+              delegate: SliverChildListDelegate([
+                Text('About this experience', style: t.headlineMedium),
+                const SizedBox(height: 10),
+                Text(e.description, style: t.bodyLarge),
+                const SizedBox(height: 12),
+                _Fact(icon: Icons.schedule_rounded, text: _length(e.durationHours)),
+                if (e.highlights.isNotEmpty) ...[
+                  const SizedBox(height: 24),
+                  const Divider(),
+                  const SizedBox(height: 24),
+                  Text("What's included", style: t.headlineMedium),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: e.highlights.map((h) => _Included(text: h)).toList(),
                   ),
-                  padding: const EdgeInsets.fromLTRB(20, 26, 20, 140),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                ],
+                const SizedBox(height: 24),
+                const Divider(),
+                const SizedBox(height: 24),
+                Text('Your host', style: t.headlineMedium),
+                const SizedBox(height: 12),
+                SmartCard(
+                  child: Row(
                     children: [
-                      Text(e.category.toUpperCase(),
-                          style: const TextStyle(
-                              color: AppColors.gold, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 0.6)),
-                      const SizedBox(height: 6),
-                      Text(e.title, style: Theme.of(context).textTheme.displayMedium),
-                      const SizedBox(height: 10),
-                      Row(children: [
-                        RatingBadge(rating: e.rating, reviews: e.reviewCount),
-                        const SizedBox(width: 14),
-                        const Icon(Icons.place_outlined, size: 15, color: AppColors.textOnLightMuted),
-                        const SizedBox(width: 3),
-                        Expanded(child: Text(e.location, style: Theme.of(context).textTheme.bodyMedium)),
-                        OutlinedButton.icon(
-                          onPressed: () => _showMapDialog(context, e),
-                          icon: const Icon(Icons.map_rounded, size: 15, color: AppColors.goldDeep),
-                          label: const Text('Map', style: TextStyle(fontFamily: 'Manrope', color: AppColors.textOnLight, fontSize: 12, fontWeight: FontWeight.w700)),
-                          style: OutlinedButton.styleFrom(
-                            side: const BorderSide(color: AppColors.line),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          ),
-                        ),
-                      ]),
-                      const SizedBox(height: 20),
-                      SmartCard(
-                        color: AppColors.ink,
-                        child: Row(
-                          children: [
-                            const CircleAvatar(
-                                radius: 20,
-                                backgroundColor: AppColors.inkPanel,
-                                child: Icon(Icons.person_rounded, color: AppColors.gold)),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text('Hosted by', style: AppTheme.onDarkTextTheme.bodySmall),
-                                  Text(e.operatorName,
-                                      style: AppTheme.onDarkTextTheme.titleMedium?.copyWith(fontSize: 15)),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                              decoration: BoxDecoration(
-                                  color: AppColors.inkPanel, borderRadius: BorderRadius.circular(20)),
-                              child: Row(children: [
-                                const Icon(Icons.schedule_rounded, size: 14, color: AppColors.gold),
-                                const SizedBox(width: 4),
-                                Text('${e.durationHours}h', style: AppTheme.onDarkTextTheme.bodySmall),
-                              ]),
-                            ),
-                          ],
-                        ),
+                      CircleAvatar(
+                        radius: 26,
+                        backgroundColor: AppColors.msasa,
+                        child: Text(_initials(e.operatorName),
+                            style: const TextStyle(fontFamily: AppFonts.display, color: Colors.white, fontSize: 18)),
                       ),
-                      const SizedBox(height: 24),
-                      Text('About this experience', style: Theme.of(context).textTheme.headlineSmall),
-                      const SizedBox(height: 10),
-                      Text(e.description, style: Theme.of(context).textTheme.bodyLarge),
-                      const SizedBox(height: 24),
-                      Text("What's included", style: Theme.of(context).textTheme.headlineSmall),
-                      const SizedBox(height: 10),
-                      ...e.highlights.map((h) => Padding(
-                            padding: const EdgeInsets.only(bottom: 10),
-                            child: Row(children: [
-                              Container(
-                                width: 22,
-                                height: 22,
-                                decoration: const BoxDecoration(color: AppColors.goldSoft, shape: BoxShape.circle),
-                                child: const Icon(Icons.check_rounded, size: 14, color: AppColors.goldDeep),
-                              ),
-                              const SizedBox(width: 10),
-                              Expanded(child: Text(h, style: Theme.of(context).textTheme.bodyLarge)),
-                            ]),
-                          )),
+                      const SizedBox(width: 14),
+                      Expanded(child: Text(e.operatorName, style: t.titleLarge)),
                     ],
                   ),
                 ),
-              ),
-            ],
-          ),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: Container(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
-              decoration: BoxDecoration(
-                color: AppColors.cream,
-                boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 20, offset: const Offset(0, -6))],
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('From', style: Theme.of(context).textTheme.bodySmall),
-                        Text('\$${e.pricePerPerson.toStringAsFixed(0)} / person',
-                            style: Theme.of(context).textTheme.titleLarge),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: PrimaryButton(
-                      label: 'Reserve experience',
-                      onPressed: () => Navigator.of(context)
-                          .push(MaterialPageRoute(builder: (_) => ReservationDatesScreen(experience: e))),
-                    ),
-                  ),
-                ],
-              ),
+              ]),
             ),
           ),
         ],
       ),
+      bottomNavigationBar: Container(
+        decoration: const BoxDecoration(
+          color: AppColors.spray,
+          border: Border(top: BorderSide(color: AppColors.granite100)),
+        ),
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+            child: Row(
+              children: [
+                Expanded(child: PriceTag(amount: e.pricePerPerson, size: 26)),
+                const SizedBox(width: 14),
+                PrimaryButton(
+                  label: 'Reserve',
+                  expand: false,
+                  onPressed: () => Navigator.of(context)
+                      .push(MaterialPageRoute(builder: (_) => ReservationDatesScreen(experience: e))),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  static String _length(int hours) {
+    if (hours >= 20) return '${(hours / 24).round()} night${hours >= 36 ? 's' : ''}';
+    if (hours >= 7) return 'Full day';
+    if (hours >= 4) return 'Half day';
+    return '$hours hour${hours == 1 ? '' : 's'}';
+  }
+
+  static String _initials(String name) {
+    final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+    if (parts.isEmpty) return '?';
+    return (parts.first[0] + (parts.length > 1 ? parts.last[0] : '')).toUpperCase();
+  }
+}
+
+/// "Homestay / Accommodation" style chip: soft green with an icon.
+class _KindChip extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  const _KindChip({required this.label, required this.icon});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(color: AppColors.msasa100, borderRadius: BorderRadius.circular(AppShape.pill)),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(icon, size: 14, color: AppColors.msasa),
+        const SizedBox(width: 5),
+        Text(label, style: const TextStyle(fontFamily: AppFonts.body, fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.msasa)),
+      ]),
+    );
+  }
+}
+
+class _Fact extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  const _Fact({required this.icon, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(mainAxisSize: MainAxisSize.min, children: [
+      Icon(icon, size: 16, color: AppColors.granite500),
+      const SizedBox(width: 5),
+      Flexible(child: Text(text, style: Theme.of(context).textTheme.bodyMedium)),
+    ]);
+  }
+}
+
+/// One "What's included" tile: white, hairline border, green check.
+class _Included extends StatelessWidget {
+  final String text;
+  const _Included({required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: AppColors.spray,
+        borderRadius: BorderRadius.circular(AppShape.radiusSm),
+        border: Border.all(color: AppColors.granite100),
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        const Icon(Icons.check_circle_outline_rounded, size: 17, color: AppColors.msasa600),
+        const SizedBox(width: 8),
+        Flexible(
+          child: Text(text,
+              style: const TextStyle(fontFamily: AppFonts.body, fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.inkText)),
+        ),
+      ]),
     );
   }
 }
 
 class _RoundIcon extends StatelessWidget {
   final IconData icon;
+  final String label;
   final VoidCallback onTap;
-  const _RoundIcon({required this.icon, required this.onTap});
+  const _RoundIcon({required this.icon, required this.label, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 38,
-        height: 38,
-        decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.35), shape: BoxShape.circle),
-        child: Icon(icon, color: Colors.white, size: 17),
+    return Material(
+      color: AppColors.night.withValues(alpha: 0.72),
+      shape: const CircleBorder(),
+      child: IconButton(
+        tooltip: label,
+        onPressed: onTap,
+        icon: Icon(icon, color: Colors.white, size: 19),
       ),
     );
   }

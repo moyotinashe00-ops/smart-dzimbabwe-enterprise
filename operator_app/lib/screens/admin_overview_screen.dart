@@ -48,10 +48,7 @@ class _AdminOverviewScreenState extends State<AdminOverviewScreen> {
         slivers: [
           SliverToBoxAdapter(
             child: Container(
-              decoration: const BoxDecoration(
-                color: AppColors.ink,
-                borderRadius: BorderRadius.only(bottomLeft: Radius.circular(28), bottomRight: Radius.circular(28)),
-              ),
+              decoration: const FriezeDecoration(),
               padding: const EdgeInsets.fromLTRB(20, 56, 20, 22),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -171,7 +168,7 @@ class _AdminOverviewScreenState extends State<AdminOverviewScreen> {
                                       side: const BorderSide(color: AppColors.line),
                                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8)),
-                                  child: const Text('Review', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w700, fontSize: 12, color: AppColors.textOnLight)),
+                                  child: const Text('Review', style: TextStyle(fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700, fontSize: 12, color: AppColors.textOnLight)),
                                 ),
                               ],
                             ),
