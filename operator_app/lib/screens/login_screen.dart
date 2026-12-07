@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import '../models/models.dart';
+import '../services/api_service.dart';
 import '../widgets/common.dart';
 import 'register_screen.dart';
 import 'operator_home_shell.dart';
@@ -21,19 +22,41 @@ class _LoginScreenState extends State<LoginScreen> {
   final _password = TextEditingController();
   bool _obscure = true;
   bool _loading = false;
+  String? _error;
 
-  void _signIn() {
-    setState(() => _loading = true);
-    Future.delayed(const Duration(milliseconds: 900), () {
+  @override
+  void dispose() {
+    _email.dispose();
+    _password.dispose();
+    super.dispose();
+  }
+
+  /// Checks the username and password with the backend. Only a correct pair
+  /// for an account with this role gets past this screen.
+  Future<void> _signIn() async {
+    FocusScope.of(context).unfocus();
+    if (_email.text.trim().isEmpty || _password.text.isEmpty) {
+      setState(() => _error = 'Enter your username and password.');
+      return;
+    }
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      await ApiService.login(_email.text, _password.text, widget.role);
       if (!mounted) return;
-      setState(() => _loading = false);
       Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(
           builder: (_) => widget.role == UserRole.admin ? const AdminHomeShell() : const OperatorHomeShell(),
         ),
         (route) => false,
       );
-    });
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
   }
 
   @override
@@ -67,7 +90,7 @@ class _LoginScreenState extends State<LoginScreen> {
               Expanded(
                 child: ListView(
                   children: [
-                    _darkField(controller: _email, label: 'Email or phone', icon: Icons.alternate_email_rounded),
+                    _darkField(controller: _email, label: 'Username or email', icon: Icons.alternate_email_rounded),
                     const SizedBox(height: 14),
                     _darkField(
                       controller: _password,
@@ -80,14 +103,24 @@ class _LoginScreenState extends State<LoginScreen> {
                         onPressed: () => setState(() => _obscure = !_obscure),
                       ),
                     ),
-                    const SizedBox(height: 10),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: TextButton(
-                        onPressed: () {},
-                        child: const Text('Forgot password?',
-                            style: TextStyle(color: AppColors.gold, fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700, fontSize: 12.5)),
+                    if (_error != null) ...[
+                      const SizedBox(height: 14),
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: AppColors.red.withValues(alpha: 0.16),
+                          borderRadius: BorderRadius.circular(AppShape.radiusSm),
+                        ),
+                        child: Text(_error!,
+                            style: const TextStyle(color: Colors.white, fontFamily: AppFonts.body, fontSize: 13.5)),
                       ),
+                    ],
+                    const SizedBox(height: 14),
+                    Text(
+                      isAdmin
+                          ? 'Forgot your password? Another platform admin can reset it in the staff console.'
+                          : 'Forgot your password? Ask Smart Dzimbabwe support to reset it.',
+                      style: AppTheme.onDarkTextTheme.bodySmall,
                     ),
                   ],
                 ),
@@ -123,6 +156,9 @@ class _LoginScreenState extends State<LoginScreen> {
     return TextField(
       controller: controller,
       obscureText: obscure,
+      autocorrect: false,
+      enableSuggestions: !obscure,
+      onSubmitted: obscure ? (_) => _signIn() : null,
       style: const TextStyle(color: AppColors.textOnDark, fontFamily: 'HankenGrotesk'),
       decoration: InputDecoration(
         filled: true,

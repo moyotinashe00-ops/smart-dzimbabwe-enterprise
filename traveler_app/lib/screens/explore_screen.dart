@@ -21,7 +21,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
   List<Experience> _experiences = [];
   bool _loading = true;
 
-  static const categories = ['All', 'Wildlife', 'Heritage', 'Adventure', 'Culture', 'Water & Falls'];
+  /// The website's kinds of experience (backend service types) and their labels.
+  static const categories = {
+    'All': 'Any experience',
+    'homestay': 'Homestay',
+    'guide': 'Local Guide',
+    'artisan': 'Craft',
+    'experience': 'Cultural Experience',
+  };
 
   @override
   void initState() {
@@ -85,8 +92,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   itemCount: categories.length,
                   separatorBuilder: (_, __) => const SizedBox(width: 8),
                   itemBuilder: (_, i) {
-                    final c = categories[i];
-                    return PillTag(label: c == 'All' ? 'Any experience' : c, selected: c == _category, onTap: () => _onCategoryChanged(c));
+                    final c = categories.keys.elementAt(i);
+                    return PillTag(label: categories[c]!, selected: c == _category, onTap: () => _onCategoryChanged(c));
                   },
                 ),
               ),
@@ -266,13 +273,6 @@ class ExperienceCard extends StatelessWidget {
   final Experience experience;
   const ExperienceCard({super.key, required this.experience});
 
-  String get _duration {
-    final h = experience.durationHours;
-    if (h >= 20) return '${(h / 24).round()} night${h >= 36 ? 's' : ''}';
-    if (h >= 7) return 'Full day';
-    if (h >= 4) return 'Half day';
-    return '$h hour${h == 1 ? '' : 's'}';
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -316,7 +316,7 @@ class ExperienceCard extends StatelessWidget {
                 const SizedBox(height: 8),
                 Wrap(spacing: 12, runSpacing: 4, children: [
                   _Meta(icon: Icons.person_outline_rounded, text: e.operatorName),
-                  _Meta(icon: Icons.schedule_rounded, text: _duration),
+                  _Meta(icon: Icons.schedule_rounded, text: e.durationLabel),
                 ]),
                 const SizedBox(height: 14),
                 const DashedRule(),

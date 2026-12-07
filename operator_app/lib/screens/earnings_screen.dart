@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import '../theme/app_theme.dart';
 import '../models/models.dart';
 import '../services/api_service.dart';
 import '../widgets/common.dart';
-import 'settlements_screen.dart';
 
+/// The host's money, as the website's Earnings page shows it: what has been
+/// paid out, what is on its way, and each transfer to their wallet. Payouts
+/// are automatic, so there is nothing to request.
 class EarningsScreen extends StatefulWidget {
   const EarningsScreen({super.key});
 
@@ -13,91 +16,110 @@ class EarningsScreen extends StatefulWidget {
 }
 
 class _EarningsScreenState extends State<EarningsScreen> {
-  List<OperatorBooking> _transactions = [];
+  HostEarnings? _earnings;
+  String? _error;
   bool _loading = true;
 
   @override
   void initState() {
     super.initState();
-    _fetchTransactions();
+    _load();
   }
 
-  Future<void> _fetchTransactions() async {
-    setState(() => _loading = true);
-    final data = await ApiService.getBookings();
-    if (mounted) {
-      setState(() {
-        _transactions = data;
-        _loading = false;
-      });
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final e = await ApiService.getEarnings();
+      if (mounted) setState(() => _earnings = e);
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _loading = false);
     }
   }
 
+  String _money(double v) => '\$${v.toStringAsFixed(2)}';
+
   @override
   Widget build(BuildContext context) {
-    final available = _transactions.where((b) => b.status == BookingStatus.completed).fold<double>(0, (sum, b) => sum + b.amount);
-    final pending = _transactions.where((b) => b.status == BookingStatus.pending || b.status == BookingStatus.confirmed).fold<double>(0, (sum, b) => sum + b.amount);
-    final total = available + pending;
-
+    final e = _earnings;
+    final t = Theme.of(context).textTheme;
     return Scaffold(
-      backgroundColor: AppColors.cream,
-      body: CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(
-            child: Container(
-              decoration: const FriezeDecoration(),
-              padding: const EdgeInsets.fromLTRB(20, 56, 20, 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Your earnings, clearly.', style: Theme.of(context).textTheme.displayMedium?.copyWith(color: AppColors.textOnDark)),
-                  const SizedBox(height: 18),
-                  Row(children: [
-                    Expanded(child: StatTile(value: '\$${available.toStringAsFixed(2)}', label: 'Available', icon: Icons.account_balance_wallet_rounded, accent: AppColors.success)),
-                    const SizedBox(width: 10),
-                    Expanded(child: StatTile(value: '\$${pending.toStringAsFixed(2)}', label: 'Pending', icon: Icons.hourglass_top_rounded)),
-                    const SizedBox(width: 10),
-                    Expanded(child: StatTile(value: '\$${total.toStringAsFixed(0)}', label: 'All-time', icon: Icons.savings_rounded)),
-                  ]),
-                ],
+      backgroundColor: AppColors.mist,
+      body: RefreshIndicator(
+        color: AppColors.msasa,
+        onRefresh: _load,
+        child: CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(
+              child: Container(
+                decoration: const FriezeDecoration(),
+                padding: EdgeInsets.fromLTRB(20, MediaQuery.paddingOf(context).top + 24, 20, 30),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Your earnings, clearly.', style: AppTheme.onDarkTextTheme.displayMedium),
+                    const SizedBox(height: 18),
+                    Row(children: [
+                      Expanded(
+                          child: StatTile(
+                              value: _money(e?.paidOut ?? 0),
+                              label: 'Paid out',
+                              icon: Icons.account_balance_wallet_rounded,
+                              accent: AppColors.gold300)),
+                      const SizedBox(width: 10),
+                      Expanded(child: StatTile(value: _money(e?.awaiting ?? 0), label: 'On its way', icon: Icons.hourglass_top_rounded)),
+                      const SizedBox(width: 10),
+                      Expanded(child: StatTile(value: _money(e?.net ?? 0), label: 'Earned in all', icon: Icons.savings_rounded)),
+                    ]),
+                  ],
+                ),
               ),
             ),
-          ),
-          if (_loading)
-            const SliverFillRemaining(
-              child: Center(child: CircularProgressIndicator(color: AppColors.gold)),
-            )
-          else
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 110),
-              sliver: SliverList(
-                delegate: SliverChildListDelegate([
-                  SmartCard(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Earnings trend', style: Theme.of(context).textTheme.titleMedium),
-                        const SizedBox(height: 14),
-                        const MiniBarChart(values: [200, 450, 320, 600, 850, 700], color: AppColors.ink),
-                      ],
+            if (_loading && e == null)
+              const SliverFillRemaining(hasScrollBody: false, child: Center(child: CircularProgressIndicator()))
+            else
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 110),
+                sliver: SliverList(
+                  delegate: SliverChildListDelegate([
+                    if (_error != null) ...[
+                      Text(_error!, style: t.bodyMedium?.copyWith(color: AppColors.red)),
+                      const SizedBox(height: 12),
+                    ],
+                    SmartCard(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        const Eyebrow('How you get paid'),
+                        const SizedBox(height: 8),
+                        Text(
+                          'Your share is sent to your wallet as soon as a guest pays. There is nothing to request. '
+                          'Change the wallet under Profile → Edit business details.',
+                          style: t.bodyMedium,
+                        ),
+                        if (e != null && e.gross > 0) ...[
+                          const SizedBox(height: 12),
+                          SplitBar(parts: [
+                            (label: 'Your share', amount: e.net, color: AppColors.msasa),
+                            (label: 'Fees and community levy', amount: e.fees, color: AppColors.gold),
+                          ]),
+                        ],
+                      ]),
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                  PrimaryButton(
-                    label: 'Request payout',
-                    onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SettlementsScreen())),
-                    icon: Icons.arrow_upward_rounded,
-                  ),
-                  const SizedBox(height: 22),
-                  const SectionHeading(title: 'Recent transactions'),
-                  const SizedBox(height: 12),
-                  if (_transactions.isEmpty)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      child: Text('No transactions found from backend.', style: Theme.of(context).textTheme.bodyMedium),
-                    )
-                  else
-                    ..._transactions.map((b) => Padding(
+                    const SizedBox(height: 22),
+                    const SectionHeading(title: 'Payouts'),
+                    const SizedBox(height: 12),
+                    if (e == null || e.payouts.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        child: Text('Payouts appear here once guests have paid for a booking.', style: t.bodyMedium),
+                      )
+                    else
+                      ...e.payouts.map((p) {
+                        final refund = p.status.toLowerCase().contains('cancel') || p.amount < 0;
+                        return Padding(
                           padding: const EdgeInsets.only(bottom: 10),
                           child: SmartCard(
                             child: Row(
@@ -106,39 +128,34 @@ class _EarningsScreenState extends State<EarningsScreen> {
                                   width: 38,
                                   height: 38,
                                   decoration: BoxDecoration(
-                                      color: b.status == BookingStatus.cancelled ? AppColors.danger.withValues(alpha: 0.12) : AppColors.success.withValues(alpha: 0.12),
-                                      shape: BoxShape.circle),
-                                  child: Icon(
-                                    b.status == BookingStatus.cancelled ? Icons.undo_rounded : Icons.arrow_downward_rounded,
-                                    size: 18,
-                                    color: b.status == BookingStatus.cancelled ? AppColors.danger : AppColors.success,
-                                  ),
+                                      color: refund ? AppColors.red50 : AppColors.msasa100, shape: BoxShape.circle),
+                                  child: Icon(refund ? Icons.undo_rounded : Icons.arrow_downward_rounded,
+                                      size: 18, color: refund ? AppColors.red : AppColors.msasa),
                                 ),
                                 const SizedBox(width: 12),
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Text(b.listingTitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleMedium),
-                                      Text(b.guestName, style: Theme.of(context).textTheme.bodySmall),
+                                      Text(p.listingTitle.isEmpty ? 'Payout' : p.listingTitle,
+                                          maxLines: 1, overflow: TextOverflow.ellipsis, style: t.titleMedium),
+                                      Text('${p.status} · ${DateFormat('d MMM yyyy').format(p.date)}', style: t.bodySmall),
                                     ],
                                   ),
                                 ),
-                                Text(
-                                  b.status == BookingStatus.cancelled ? '-\$${b.amount.toStringAsFixed(0)}' : '+\$${b.amount.toStringAsFixed(0)}',
-                                  style: TextStyle(
-                                      color: b.status == BookingStatus.cancelled ? AppColors.danger : AppColors.success,
-                                      fontWeight: FontWeight.w800,
-                                      fontFamily: 'HankenGrotesk'),
-                                ),
+                                Text(_money(p.amount),
+                                    style: const TextStyle(
+                                        fontFamily: AppFonts.mono, fontWeight: FontWeight.w500, color: AppColors.night)),
                               ],
                             ),
                           ),
-                        )),
-                ]),
+                        );
+                      }),
+                  ]),
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }

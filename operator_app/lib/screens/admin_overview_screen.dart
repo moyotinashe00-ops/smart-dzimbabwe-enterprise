@@ -3,8 +3,6 @@ import '../theme/app_theme.dart';
 import '../models/models.dart';
 import '../services/api_service.dart';
 import '../widgets/common.dart';
-import 'national_tourism_intelligence_screen.dart';
-import 'analytics_screen.dart';
 import 'listing_approvals_screen.dart';
 
 class AdminOverviewScreen extends StatefulWidget {
@@ -15,9 +13,8 @@ class AdminOverviewScreen extends StatefulWidget {
 }
 
 class _AdminOverviewScreenState extends State<AdminOverviewScreen> {
-  List<Listing> _pendingListings = [];
-  int _operatorCount = 0;
-  int _listingCount = 0;
+  StaffOverview? _o;
+  String? _error;
   bool _loading = true;
 
   @override
@@ -27,158 +24,180 @@ class _AdminOverviewScreenState extends State<AdminOverviewScreen> {
   }
 
   Future<void> _loadOverviewData() async {
-    setState(() => _loading = true);
-    final operators = await ApiService.getOperators();
-    final listings = await ApiService.getListings();
-    if (mounted) {
-      setState(() {
-        _operatorCount = operators.length;
-        _listingCount = listings.length;
-        _pendingListings = listings.where((l) => l.status == ListingStatus.pending).toList();
-        _loading = false;
-      });
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final o = await ApiService.getStaffOverview();
+      if (mounted) setState(() => _o = o);
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _loading = false);
     }
   }
 
+  static const _crowd = {
+    'quiet': (AppColors.msasa100, AppColors.msasa),
+    'steady': (AppColors.falls50, AppColors.falls),
+    'busy': (AppColors.gold50, AppColors.gold700),
+    'saturated': (AppColors.red50, AppColors.red),
+  };
+
+  String _money(double v) => v >= 1000 ? '\$${(v / 1000).toStringAsFixed(1)}K' : '\$${v.toStringAsFixed(0)}';
+
   @override
   Widget build(BuildContext context) {
+    final o = _o;
+    final t = Theme.of(context).textTheme;
     return Scaffold(
-      backgroundColor: AppColors.cream,
-      body: CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(
-            child: Container(
-              decoration: const FriezeDecoration(),
-              padding: const EdgeInsets.fromLTRB(20, 56, 20, 22),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Admin overview', style: Theme.of(context).textTheme.displayMedium?.copyWith(color: AppColors.textOnDark)),
-                  const SizedBox(height: 18),
-                  Row(children: [
-                    Expanded(child: StatTile(value: '$_operatorCount', label: 'Active operators', icon: Icons.storefront_rounded)),
-                    const SizedBox(width: 10),
-                    Expanded(child: StatTile(value: '$_listingCount', label: 'Live listings', icon: Icons.photo_library_rounded)),
-                  ]),
-                  const SizedBox(height: 10),
-                  Row(children: [
-                    Expanded(child: StatTile(value: '${_pendingListings.length}', label: 'Pending approvals', icon: Icons.pending_actions_rounded, accent: AppColors.gold)),
-                    const SizedBox(width: 10),
-                    const Expanded(child: StatTile(value: '\$38.2K', label: 'Platform GMV, month', icon: Icons.query_stats_rounded, accent: AppColors.success)),
-                  ]),
-                ],
+      backgroundColor: AppColors.mist,
+      body: RefreshIndicator(
+        color: AppColors.msasa,
+        onRefresh: _loadOverviewData,
+        child: CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(
+              child: Container(
+                decoration: const FriezeDecoration(),
+                padding: EdgeInsets.fromLTRB(20, MediaQuery.paddingOf(context).top + 24, 20, 30),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Admin overview', style: AppTheme.onDarkTextTheme.displayMedium),
+                    const SizedBox(height: 18),
+                    Row(children: [
+                      Expanded(child: StatTile(value: '${o?.hosts ?? 0}', label: 'Active hosts', icon: Icons.storefront_rounded)),
+                      const SizedBox(width: 10),
+                      Expanded(child: StatTile(value: '${o?.liveListings ?? 0}', label: 'Live listings', icon: Icons.photo_library_rounded)),
+                    ]),
+                    const SizedBox(height: 10),
+                    Row(children: [
+                      Expanded(
+                          child: StatTile(
+                              value: '${o?.listingsAwaitingApproval ?? 0}',
+                              label: 'Awaiting approval',
+                              icon: Icons.pending_actions_rounded)),
+                      const SizedBox(width: 10),
+                      Expanded(
+                          child: StatTile(
+                              value: _money(o?.grossThisMonth ?? 0),
+                              label: 'Paid by guests, this month',
+                              icon: Icons.query_stats_rounded,
+                              accent: AppColors.gold300)),
+                    ]),
+                  ],
+                ),
               ),
             ),
-          ),
-          if (_loading)
-            const SliverFillRemaining(
-              child: Center(child: CircularProgressIndicator(color: AppColors.gold)),
-            )
-          else
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 110),
-              sliver: SliverList(
-                delegate: SliverChildListDelegate([
-                  SmartCard(
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NationalTourismIntelligenceScreen())),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 42,
-                          height: 42,
-                          decoration: const BoxDecoration(color: AppColors.ink, shape: BoxShape.circle),
-                          child: const Icon(Icons.map_rounded, color: AppColors.gold, size: 20),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('National tourism intelligence', style: Theme.of(context).textTheme.titleMedium),
-                              Text('Regional demand, operator activity & devolution', style: Theme.of(context).textTheme.bodySmall),
-                            ],
-                          ),
-                        ),
-                        const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: AppColors.textOnLightMuted),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  SmartCard(
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AnalyticsScreen())),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 42,
-                          height: 42,
-                          decoration: const BoxDecoration(color: AppColors.ink, shape: BoxShape.circle),
-                          child: const Icon(Icons.insights_rounded, color: AppColors.gold, size: 20),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('Analytics & reporting', style: Theme.of(context).textTheme.titleMedium),
-                              Text('Bookings growth & payment method distribution', style: Theme.of(context).textTheme.bodySmall),
-                            ],
-                          ),
-                        ),
-                        const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: AppColors.textOnLightMuted),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  const SectionHeading(title: 'Pending approvals'),
-                  const SizedBox(height: 12),
-                  if (_pendingListings.isEmpty)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      child: Text('No pending approvals at this time.', style: Theme.of(context).textTheme.bodyMedium),
-                    )
-                  else
-                    ..._pendingListings.map((p) => Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: SmartCard(
-                            child: Row(
-                              children: [
-                                Container(
-                                  width: 40,
-                                  height: 40,
-                                  decoration: const BoxDecoration(color: AppColors.goldSoft, shape: BoxShape.circle),
-                                  child: const Icon(Icons.pending_actions_rounded, color: AppColors.goldDeep, size: 19),
-                                ),
-                                const SizedBox(width: 12),
+            if (_loading && o == null)
+              const SliverFillRemaining(hasScrollBody: false, child: Center(child: CircularProgressIndicator()))
+            else
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 110),
+                sliver: SliverList(
+                  delegate: SliverChildListDelegate([
+                    if (_error != null) ...[
+                      Text(_error!, style: t.bodyMedium?.copyWith(color: AppColors.red)),
+                      const SizedBox(height: 12),
+                    ],
+                    if (o != null) ...[
+                      SmartCard(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text('This month', style: t.titleLarge),
+                          const SizedBox(height: 10),
+                          _row(context, 'Bookings', '${o.bookingsThisMonth}'),
+                          _row(context, 'Platform fees earned', '\$${o.feesThisMonth.toStringAsFixed(2)}'),
+                          _row(context, 'Hosts not yet verified', '${o.unverifiedHosts}'),
+                          _row(context, 'Payouts that failed and are retrying', '${o.failedPayouts}'),
+                        ]),
+                      ),
+                      const SizedBox(height: 20),
+                      const SectionHeading(eyebrow: 'Where there\'s room', title: 'Crowds by destination'),
+                      const SizedBox(height: 12),
+                      SmartCard(
+                        padding: EdgeInsets.zero,
+                        child: Column(children: [
+                          for (final d in o.destinations)
+                            Container(
+                              decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: AppColors.granite100))),
+                              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
+                              child: Row(children: [
                                 Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(p.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleMedium),
-                                      Text('${p.category} · ${p.location}', maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodySmall),
-                                    ],
-                                  ),
+                                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                    Text(d.name, style: t.titleMedium),
+                                    Text('${d.listings} listing${d.listings == 1 ? '' : 's'} · ${d.percent}% of comfortable capacity',
+                                        style: t.bodySmall),
+                                  ]),
                                 ),
-                                const SizedBox(width: 8),
-                                OutlinedButton(
-                                  onPressed: () async {
-                                    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ListingApprovalsScreen()));
-                                    _loadOverviewData();
-                                  },
-                                  style: OutlinedButton.styleFrom(
-                                      side: const BorderSide(color: AppColors.line),
-                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-                                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8)),
-                                  child: const Text('Review', style: TextStyle(fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700, fontSize: 12, color: AppColors.textOnLight)),
+                                StatusPill(
+                                  label: d.crowd[0].toUpperCase() + d.crowd.substring(1),
+                                  bg: (_crowd[d.crowd] ?? _crowd['steady']!).$1,
+                                  fg: (_crowd[d.crowd] ?? _crowd['steady']!).$2,
                                 ),
-                              ],
+                              ]),
                             ),
-                          ),
-                        )),
-                ]),
+                        ]),
+                      ),
+                      const SizedBox(height: 20),
+                      const SectionHeading(title: 'Waiting for you'),
+                      const SizedBox(height: 12),
+                      if (o.approvals.isEmpty)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          child: Text('Nothing waiting for approval.', style: t.bodyMedium),
+                        )
+                      else
+                        ...o.approvals.map((p) => Padding(
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: SmartCard(
+                                onTap: p.kind == 'listing'
+                                    ? () async {
+                                        await Navigator.of(context)
+                                            .push(MaterialPageRoute(builder: (_) => const ListingApprovalsScreen()));
+                                        _loadOverviewData();
+                                      }
+                                    : null,
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      width: 40,
+                                      height: 40,
+                                      decoration: const BoxDecoration(color: AppColors.goldSoft, shape: BoxShape.circle),
+                                      child: Icon(p.icon, color: AppColors.goldDeep, size: 19),
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(p.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: t.titleMedium),
+                                          Text(p.subtitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: t.bodySmall),
+                                        ],
+                                      ),
+                                    ),
+                                    if (p.kind == 'listing')
+                                      const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: AppColors.granite500),
+                                  ],
+                                ),
+                              ),
+                            )),
+                    ],
+                  ]),
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
+
+  Widget _row(BuildContext context, String label, String value) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Row(children: [
+          Expanded(child: Text(label, style: Theme.of(context).textTheme.bodyMedium)),
+          Text(value, style: const TextStyle(fontFamily: AppFonts.mono, color: AppColors.night, fontWeight: FontWeight.w500)),
+        ]),
+      );
 }

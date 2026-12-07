@@ -6,7 +6,7 @@ import '../screens/record_experience_screen.dart';
 import '../screens/notifications_screen.dart';
 
 /// Root shell for the traveler app. No account tab, no sign-in anywhere —
-/// the app opens directly here. Four tabs: Explore, Trips, Record, Alerts.
+/// the app opens directly here. Four tabs: Explore, Trips, Review, Alerts.
 class NavShell extends StatefulWidget {
   const NavShell({super.key});
 
@@ -27,7 +27,7 @@ class _NavShellState extends State<NavShell> {
   final _items = const [
     (icon: Icons.explore_outlined, activeIcon: Icons.explore_rounded, label: 'Explore'),
     (icon: Icons.confirmation_num_outlined, activeIcon: Icons.confirmation_num_rounded, label: 'Trips'),
-    (icon: Icons.graphic_eq_rounded, activeIcon: Icons.graphic_eq_rounded, label: 'Record'),
+    (icon: Icons.rate_review_outlined, activeIcon: Icons.rate_review_rounded, label: 'Review'),
     (icon: Icons.notifications_none_rounded, activeIcon: Icons.notifications_rounded, label: 'Alerts'),
   ];
 

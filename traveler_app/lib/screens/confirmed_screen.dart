@@ -7,21 +7,16 @@ import '../widgets/nav_shell.dart';
 
 /// "You're all set" — booking confirmation, receipt summary in place.
 class ConfirmedScreen extends StatelessWidget {
-  final Experience experience;
-  final DateTime date;
-  final int guests;
-  final double total;
-  const ConfirmedScreen({
-    super.key,
-    required this.experience,
-    required this.date,
-    required this.guests,
-    required this.total,
-  });
+  final Booking booking;
+  const ConfirmedScreen({super.key, required this.booking});
 
   @override
   Widget build(BuildContext context) {
-    final ref = 'SD-${(experience.id.hashCode.abs() % 90000 + 10000)}-${experience.location.substring(0, 3).toUpperCase()}';
+    final experience = booking.experience;
+    final date = booking.date;
+    final guests = booking.guests;
+    final total = booking.totalPaid;
+    final ref = booking.reference;
     return Scaffold(
       backgroundColor: AppColors.cream,
       body: SafeArea(
@@ -39,7 +34,7 @@ class ConfirmedScreen extends StatelessWidget {
               const SizedBox(height: 20),
               Text("You're all set.", style: Theme.of(context).textTheme.displayMedium),
               const SizedBox(height: 6),
-              Text('A confirmation has been sent to you.',
+              Text('Your receipt is on its way to ${booking.email.isEmpty ? 'your email' : booking.email}.',
                   style: Theme.of(context).textTheme.bodyMedium, textAlign: TextAlign.center),
               const SizedBox(height: 26),
               SmartCard(
@@ -47,7 +42,7 @@ class ConfirmedScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(children: [
-                      SizedBox(width: 50, height: 50, child: PhotoBlock(photo: experience.photo, height: 50)),
+                      SizedBox(width: 50, height: 50, child: PhotoBlock(photo: experience.photo, imageUrl: experience.imageUrl, height: 50, frieze: false)),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
@@ -66,6 +61,10 @@ class ConfirmedScreen extends StatelessWidget {
                     const SizedBox(height: 8),
                     _row(context, 'Reference', ref),
                     const SizedBox(height: 8),
+                    if (booking.receiptNumber != null) ...[
+                      _row(context, 'Receipt', booking.receiptNumber!),
+                      const SizedBox(height: 8),
+                    ],
                     _row(context, 'Total paid', '\$${total.toStringAsFixed(2)}', bold: true),
                   ],
                 ),

@@ -1,135 +1,177 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../theme/app_theme.dart';
 import '../models/experience.dart';
+import '../services/api_service.dart';
+import '../services/trip_store.dart';
 import '../widgets/common.dart';
+import 'payment_method_screen.dart';
 
-class ReceiptScreen extends StatelessWidget {
+/// One booking: what was booked, what was paid and where the money went (as on
+/// the website's receipt), with the printable receipt and cancellation.
+class ReceiptScreen extends StatefulWidget {
   final Booking booking;
   const ReceiptScreen({super.key, required this.booking});
 
   @override
-  Widget build(BuildContext context) {
-    final e = booking.experience;
-    final subtotal = e.pricePerPerson * booking.guests;
-    final platformFee = subtotal * 0.08;
-    final total = booking.totalPaid > 0 ? booking.totalPaid : (subtotal + platformFee);
-    final operatorPayout = subtotal - platformFee;
+  State<ReceiptScreen> createState() => _ReceiptScreenState();
+}
 
-    return Scaffold(
-      backgroundColor: AppColors.cream,
-      appBar: AppBar(
-        backgroundColor: AppColors.cream,
-        elevation: 0,
-        title: Text('Digital receipt', style: Theme.of(context).textTheme.headlineSmall),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: AppColors.textOnLight, size: 18),
-          onPressed: () => Navigator.pop(context),
+class _ReceiptScreenState extends State<ReceiptScreen> {
+  late Booking _b = widget.booking;
+  bool _busy = false;
+
+  static const _methods = {'ecocash': 'EcoCash', 'onemoney': 'OneMoney', 'innbucks': 'InnBucks', 'card': 'Card'};
+
+  Future<void> _refresh() async {
+    try {
+      final raw = await ApiService.getBookingRaw(_b.reference, _b.email);
+      await TripStore.remember(_b.reference, _b.email, raw);
+      if (mounted) setState(() => _b = Booking.fromJson(raw));
+    } on ApiException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+    }
+  }
+
+  Future<void> _cancel() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('Cancel this booking?', style: Theme.of(ctx).textTheme.headlineSmall),
+        content: Text(
+          _b.isPaid
+              ? (_b.refundAmount > 0
+                  ? '${_b.refundNote}\n\nUS\$${_b.refundAmount.toStringAsFixed(2)} goes back to the wallet or card that paid.'
+                  : _b.refundNote)
+              : 'Nothing has been paid, so nothing is refunded.',
+          style: Theme.of(ctx).textTheme.bodyLarge,
         ),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.ios_share_rounded, color: AppColors.textOnLight, size: 20),
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Receipt shared successfully', style: TextStyle(fontFamily: 'HankenGrotesk')), backgroundColor: AppColors.success),
-              );
-            },
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Keep booking')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Cancel booking', style: TextStyle(color: AppColors.red)),
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-        children: [
-          SmartCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Smart Dzimbabwe', style: Theme.of(context).textTheme.titleLarge),
-                        const SizedBox(height: 2),
-                        const Text('DIGITAL RECEIPT', style: TextStyle(color: AppColors.goldDeep, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 0.8)),
-                      ],
-                    ),
-                    StatusPill(
-                      label: booking.status.name[0].toUpperCase() + booking.status.name.substring(1),
-                      bg: const Color(0x264C8C5B),
-                      fg: AppColors.success,
-                    ),
+    );
+    if (ok != true) return;
+    setState(() => _busy = true);
+    try {
+      final b = await ApiService.cancelBooking(_b.reference, _b.email);
+      if (!mounted) return;
+      setState(() => _b = b);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(b.refunded > 0
+            ? 'Booking cancelled. Your refund of US\$${b.refunded.toStringAsFixed(2)} is on its way.'
+            : 'Booking cancelled.'),
+      ));
+    } on ApiException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final b = _b;
+    final e = b.experience;
+    final t = Theme.of(context).textTheme;
+    final (label, bg, fg) = switch (b.status) {
+      BookingStatus.confirmed => ('Confirmed', AppColors.msasa100, AppColors.msasa),
+      BookingStatus.completed => ('Completed', AppColors.msasa100, AppColors.msasa),
+      BookingStatus.cancelled => ('Cancelled', AppColors.red50, AppColors.red),
+      BookingStatus.pending => (b.paymentStatus == 'pending' ? 'Payment pending' : 'Not paid', AppColors.gold50, AppColors.gold700),
+    };
+
+    return Scaffold(
+      backgroundColor: AppColors.mist,
+      appBar: AppBar(title: Text(b.isPaid ? 'Receipt' : 'Booking')),
+      body: RefreshIndicator(
+        color: AppColors.msasa,
+        onRefresh: _refresh,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+          children: [
+            SmartCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(child: Text(e.title, style: t.titleLarge)),
+                      const SizedBox(width: 10),
+                      StatusPill(label: label, bg: bg, fg: fg),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text('${e.operatorName} · ${e.location}', style: t.bodySmall),
+                  const Padding(padding: EdgeInsets.symmetric(vertical: 14), child: Divider()),
+                  _line(context, 'Booking reference', b.reference),
+                  _line(context, 'Date', DateFormat('EEEE d MMMM yyyy').format(b.date)),
+                  _line(context, 'Guests', '${b.guests}'),
+                  if (b.guestName.isNotEmpty) _line(context, 'Booked by', b.guestName),
+                  if (b.paymentMethod != null) _line(context, 'Paid with', _methods[b.paymentMethod] ?? b.paymentMethod!),
+                  if (b.receiptNumber != null) _line(context, 'Receipt number', b.receiptNumber!),
+                  const Padding(padding: EdgeInsets.symmetric(vertical: 14), child: Divider()),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(b.isPaid ? 'Total paid' : 'Total', style: t.titleMedium),
+                      PriceTag(amount: b.totalPaid, unit: b.currency, size: 24),
+                    ],
+                  ),
+                  if (b.refunded > 0) ...[
+                    const SizedBox(height: 6),
+                    Text('Refunded: US\$${b.refunded.toStringAsFixed(2)}',
+                        style: t.bodyMedium?.copyWith(color: AppColors.msasa, fontWeight: FontWeight.w700)),
                   ],
-                ),
-                const Padding(padding: EdgeInsets.symmetric(vertical: 16), child: Divider(height: 1)),
-                _line(context, 'Booking reference', booking.reference),
-                _line(context, 'Experience', e.title),
-                _line(context, 'Operator', e.operatorName),
-                _line(context, 'Guest', 'Guest traveller'),
-                _line(context, 'Date', DateFormat('d MMM yyyy').format(booking.date)),
-                _line(context, 'Guests', '${booking.guests}'),
-                _line(context, 'Amount', 'US\$${subtotal.toStringAsFixed(2)}'),
-                _line(context, 'Platform fee (8%)', 'US\$${platformFee.toStringAsFixed(2)}'),
-                _line(context, 'Payment method', 'EcoCash'),
-                _line(context, 'Payment reference', 'EC${booking.reference.hashCode.abs() % 900000 + 100000}'),
-                const Padding(padding: EdgeInsets.symmetric(vertical: 16), child: Divider(height: 1)),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('Total paid', style: Theme.of(context).textTheme.titleMedium),
-                    Text('US\$${total.toStringAsFixed(2)}', style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.ink)),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Operator receives US\$${operatorPayout.toStringAsFixed(2)} after the platform fee. Thank you for travelling with Smart Dzimbabwe.',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                const Padding(padding: EdgeInsets.symmetric(vertical: 16), child: Divider(height: 1)),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Printing digital receipt...', style: TextStyle(fontFamily: 'HankenGrotesk')), backgroundColor: AppColors.ink),
-                          );
-                        },
-                        icon: const Icon(Icons.print_outlined, size: 18),
-                        label: const Text('Print receipt', style: TextStyle(fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700)),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.textOnLight,
-                          side: const BorderSide(color: AppColors.line),
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: ElevatedButton.icon(
-                        onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Receipt saved successfully to device!', style: TextStyle(fontFamily: 'HankenGrotesk')), backgroundColor: AppColors.success),
-                          );
-                        },
-                        icon: const Icon(Icons.download_rounded, size: 18, color: Colors.white),
-                        label: const Text('Save receipt', style: TextStyle(fontFamily: 'HankenGrotesk', fontWeight: FontWeight.w700, color: Colors.white)),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.ink,
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                          elevation: 0,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+            if (b.split.isNotEmpty) ...[
+              const SizedBox(height: 18),
+              SmartCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Eyebrow('Where your money goes'),
+                    const SizedBox(height: 10),
+                    for (final line in b.split) _line(context, line.label, 'US\$${line.amount.toStringAsFixed(2)}'),
+                  ],
+                ),
+              ),
+            ],
+            const SizedBox(height: 20),
+            if (b.status == BookingStatus.pending && b.paymentStatus != 'pending' && !b.isPaid) ...[
+              PrimaryButton(
+                label: 'Pay now',
+                onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => PaymentMethodScreen(booking: b, email: b.email),
+                )),
+              ),
+              const SizedBox(height: 10),
+            ],
+            if (b.receiptUrl != null) ...[
+              GhostButton(
+                label: 'Open printable receipt',
+                onPressed: () => launchUrl(Uri.parse(b.receiptUrl!), mode: LaunchMode.externalApplication),
+              ),
+              const SizedBox(height: 10),
+            ],
+            if (b.canCancel && b.status != BookingStatus.cancelled) ...[
+              TextButton(
+                onPressed: _busy ? null : _cancel,
+                child: Text(_busy ? 'Cancelling…' : 'Cancel booking',
+                    style: const TextStyle(color: AppColors.red, fontWeight: FontWeight.w700)),
+              ),
+              if (b.isPaid)
+                Text(b.refundNote, textAlign: TextAlign.center, style: t.bodySmall),
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -138,11 +180,15 @@ class ReceiptScreen extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(child: Text(label, style: Theme.of(context).textTheme.bodyMedium)),
           const SizedBox(width: 12),
-          Text(value, style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600, color: AppColors.textOnLight)),
+          Flexible(
+            child: Text(value,
+                textAlign: TextAlign.right,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
+          ),
         ],
       ),
     );

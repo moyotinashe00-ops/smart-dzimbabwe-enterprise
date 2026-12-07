@@ -54,7 +54,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               child: Center(
                 child: Padding(
                   padding: const EdgeInsets.all(24),
-                  child: Text('No notifications found.', style: Theme.of(context).textTheme.bodyMedium),
+                  child: Text('Booking updates come to you by email and SMS. Your bookings are under Trips.',
+                      textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
                 ),
               ),
             )

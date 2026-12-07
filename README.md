@@ -42,13 +42,36 @@ syntax and the `SliverList.separated` constructor used in a few screens.
 
 ## What's mocked vs. what you'll wire up
 
-Both apps read from the backend at `API_URL` (default in
-`lib/services/api_service.dart`; override with
-`--dart-define=API_URL=https://…`). The models in `lib/models/` are the
-shape it should send. Where a listing has no photo, `PhotoBlock` draws the
-website's placeholder (tinted brick, gold frieze, the category's icon); send
-`imageUrl` and it shows the real photo. Send `crowd` (quiet, steady, busy,
-saturated) to show the crowd level on cards, as the website does.
+## Backend
+
+Both apps talk to the Smart Dzimbabwe Django site (the website), through its
+app API at `/api/mobile/v1/` (`core/mobile_api.py` in the backend). It reuses
+the site's own ranking, Paynow, split, refund and payout code, so a booking
+made in the app is the same as one made on the website.
+
+The default address is in `lib/services/api_service.dart`. To use another
+server, build with:
+
+```bash
+flutter build apk --dart-define=API_URL=https://your-server/api/mobile/v1
+# local testing on an Android emulator against `python manage.py runserver 0.0.0.0:8000`:
+flutter run --dart-define=API_URL=http://10.0.2.2:8000/api/mobile/v1
+```
+
+**Traveler app (no account).** Explore and listings come from the site's
+ranked results, with photos and crowd levels. Booking creates a real booking,
+pays through Paynow (a mobile-money prompt, or the card page), then waits for
+the payment to be confirmed and shows the receipt and the money split. Guests
+have no account: the app keeps each booking's reference and email on the phone
+(Trips), and can cancel with the refund the site's policy allows, or review a
+paid trip (verified-stay badge).
+
+**Partner app (hosts and staff).** Sign-in is checked by the backend (wrong
+passwords are refused, and hosts can't open the admin side). Hosts sign up,
+describe what they offer in their own words to get a draft listing, add
+photos, manage listings and bookings, see payouts, and edit their payout
+wallet. Staff see platform figures and crowds by destination, approve
+listings and pause hosts.
 
 ## Building APKs
 

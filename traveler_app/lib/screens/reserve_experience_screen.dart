@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../theme/app_theme.dart';
 import '../models/experience.dart';
+import '../services/api_service.dart';
 import '../widgets/common.dart';
 import 'payment_method_screen.dart';
 
@@ -21,6 +22,51 @@ class _ReserveExperienceScreenState extends State<ReserveExperienceScreen> {
   final _name = TextEditingController();
   final _email = TextEditingController();
   final _phone = TextEditingController();
+  final _country = TextEditingController();
+  bool _terms = false;
+  bool _saving = false;
+  Map<String, String> _fieldErrors = {};
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _email.dispose();
+    _phone.dispose();
+    _country.dispose();
+    super.dispose();
+  }
+
+  /// Creates the booking on the backend (held unpaid for a short while), then
+  /// moves on to payment.
+  Future<void> _continue() async {
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _saving = true;
+      _fieldErrors = {};
+    });
+    try {
+      final booking = await ApiService.createBooking(
+        experienceId: widget.experience.id,
+        date: widget.date,
+        guests: widget.guests,
+        name: _name.text.trim(),
+        email: _email.text.trim(),
+        phone: _phone.text.trim(),
+        country: _country.text.trim(),
+        acceptTerms: _terms,
+      );
+      if (!mounted) return;
+      Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => PaymentMethodScreen(booking: booking, email: _email.text.trim()),
+      ));
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      setState(() => _fieldErrors = e.fields);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -69,11 +115,55 @@ class _ReserveExperienceScreenState extends State<ReserveExperienceScreen> {
                 Text('Used only for your booking confirmation and reminders.',
                     style: Theme.of(context).textTheme.bodySmall),
                 const SizedBox(height: 16),
-                TextField(controller: _name, decoration: const InputDecoration(labelText: 'Full name', hintText: 'e.g. Tinashe Moyo')),
+                TextField(
+                  controller: _name,
+                  textCapitalization: TextCapitalization.words,
+                  autofillHints: const [AutofillHints.name],
+                  decoration: InputDecoration(labelText: 'Full name', errorText: _fieldErrors['name']),
+                ),
                 const SizedBox(height: 12),
-                TextField(controller: _email, keyboardType: TextInputType.emailAddress, decoration: const InputDecoration(labelText: 'Email', hintText: 'you@email.com')),
+                TextField(
+                  controller: _email,
+                  keyboardType: TextInputType.emailAddress,
+                  autofillHints: const [AutofillHints.email],
+                  decoration: InputDecoration(
+                    labelText: 'Email',
+                    helperText: 'Your receipt goes here. You need it to find or cancel the booking.',
+                    errorText: _fieldErrors['email'],
+                  ),
+                ),
                 const SizedBox(height: 12),
-                TextField(controller: _phone, keyboardType: TextInputType.phone, decoration: const InputDecoration(labelText: 'Phone number', hintText: '+263 7X XXX XXXX')),
+                TextField(
+                  controller: _phone,
+                  keyboardType: TextInputType.phone,
+                  autofillHints: const [AutofillHints.telephoneNumber],
+                  decoration: const InputDecoration(labelText: 'Phone number (optional)'),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _country,
+                  textCapitalization: TextCapitalization.words,
+                  decoration: const InputDecoration(labelText: 'Country (optional)'),
+                ),
+                if (_fieldErrors['date'] != null || _fieldErrors['guests'] != null) ...[
+                  const SizedBox(height: 14),
+                  Text(_fieldErrors['date'] ?? _fieldErrors['guests']!,
+                      style: const TextStyle(fontFamily: AppFonts.body, color: AppColors.red, fontWeight: FontWeight.w600)),
+                ],
+                const SizedBox(height: 12),
+                CheckboxListTile(
+                  value: _terms,
+                  onChanged: (v) => setState(() => _terms = v ?? false),
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  title: const Text('I agree to the booking terms and cancellation policy',
+                      style: TextStyle(fontFamily: AppFonts.body, fontSize: 14, color: AppColors.inkText)),
+                  subtitle: _fieldErrors['acceptTerms'] == null
+                      ? const Text('Free cancellation up to 48 hours before your visit.',
+                          style: TextStyle(fontFamily: AppFonts.body, fontSize: 12.5))
+                      : Text(_fieldErrors['acceptTerms']!,
+                          style: const TextStyle(fontFamily: AppFonts.body, fontSize: 12.5, color: AppColors.red)),
+                ),
               ],
             ),
           ),
@@ -97,14 +187,8 @@ class _ReserveExperienceScreenState extends State<ReserveExperienceScreen> {
               Expanded(
                 child: PrimaryButton(
                   label: 'Continue to payment',
-                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                    builder: (_) => PaymentMethodScreen(
-                      experience: widget.experience,
-                      date: widget.date,
-                      guests: widget.guests,
-                      guestName: _name.text.isEmpty ? 'Guest' : _name.text,
-                    ),
-                  )),
+                  loading: _saving,
+                  onPressed: _continue,
                 ),
               ),
             ]),

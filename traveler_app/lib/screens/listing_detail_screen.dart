@@ -21,19 +21,18 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.initialExperience != null) {
-      _experience = widget.initialExperience;
-    } else {
-      _fetchExperience();
-    }
+    // Show the card's copy straight away; the full listing (blocked dates,
+    // host share, reviews) replaces it once it arrives.
+    _experience = widget.initialExperience;
+    _fetchExperience();
   }
 
   Future<void> _fetchExperience() async {
-    setState(() => _loading = true);
+    if (_experience == null) setState(() => _loading = true);
     final data = await ApiService.getExperienceById(widget.experienceId);
     if (mounted) {
       setState(() {
-        _experience = data;
+        _experience = data ?? _experience;
         _loading = false;
       });
     }
@@ -189,7 +188,13 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                 const SizedBox(height: 10),
                 Text(e.description, style: t.bodyLarge),
                 const SizedBox(height: 12),
-                _Fact(icon: Icons.schedule_rounded, text: _length(e.durationHours)),
+                _Fact(icon: Icons.schedule_rounded, text: e.durationLabel),
+                const SizedBox(height: 6),
+                _Fact(icon: Icons.group_outlined, text: 'Up to ${e.maxGuests} guest${e.maxGuests == 1 ? '' : 's'}'),
+                if (e.hostSharePercent != null) ...[
+                  const SizedBox(height: 6),
+                  _Fact(icon: Icons.volunteer_activism_outlined, text: '${e.hostSharePercent}% of what you pay goes to your host'),
+                ],
                 if (e.highlights.isNotEmpty) ...[
                   const SizedBox(height: 24),
                   const Divider(),
@@ -251,13 +256,6 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
         ),
       ),
     );
-  }
-
-  static String _length(int hours) {
-    if (hours >= 20) return '${(hours / 24).round()} night${hours >= 36 ? 's' : ''}';
-    if (hours >= 7) return 'Full day';
-    if (hours >= 4) return 'Half day';
-    return '$hours hour${hours == 1 ? '' : 's'}';
   }
 
   static String _initials(String name) {

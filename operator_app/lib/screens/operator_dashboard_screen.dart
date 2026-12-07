@@ -19,6 +19,8 @@ class OperatorDashboardScreen extends StatefulWidget {
 class _OperatorDashboardScreenState extends State<OperatorDashboardScreen> {
   List<Listing> _listings = [];
   List<OperatorBooking> _bookings = [];
+  HostSummary? _summary;
+  String? _error;
   bool _loading = true;
 
   @override
@@ -28,20 +30,27 @@ class _OperatorDashboardScreenState extends State<OperatorDashboardScreen> {
   }
 
   Future<void> _loadDashboardData() async {
-    setState(() => _loading = true);
-    final listingsData = await ApiService.getListings();
-    final bookingsData = await ApiService.getBookings();
-    if (mounted) {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final results = await Future.wait([ApiService.getHostSummary(), ApiService.getListings(), ApiService.getBookings()]);
+      if (!mounted) return;
       setState(() {
-        _listings = listingsData;
-        _bookings = bookingsData.where((b) => b.status != BookingStatus.cancelled).toList();
-        _loading = false;
+        _summary = results[0] as HostSummary;
+        _listings = results[1] as List<Listing>;
+        _bookings = (results[2] as List<OperatorBooking>).where((b) => b.status != BookingStatus.cancelled).toList();
       });
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _loading = false);
     }
   }
 
   String get _greeting {
-    final name = ApiService.userName;
+    final name = _summary?.name ?? ApiService.userName;
     return name == null ? 'Mhoro' : 'Mhoro, ${name.split(' ').first}';
   }
 
@@ -49,11 +58,13 @@ class _OperatorDashboardScreenState extends State<OperatorDashboardScreen> {
   Widget build(BuildContext context) {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    final upcoming = _bookings.where((b) => !b.date.isBefore(today)).toList()..sort((a, b) => a.date.compareTo(b.date));
-    final thisMonth = _bookings
-        .where((b) => b.date.year == now.year && b.date.month == now.month)
-        .fold<double>(0, (sum, b) => sum + b.amount);
-    final earned = _bookings.fold<double>(0, (sum, b) => sum + b.amount);
+    final upcoming = _bookings
+        .where((b) => b.status == BookingStatus.confirmed && !b.date.isBefore(today))
+        .toList()
+      ..sort((a, b) => a.date.compareTo(b.date));
+    final thisMonth = _summary?.earnedThisMonth ?? 0;
+    final earned = _summary?.paidOut ?? 0;
+    final awaiting = _summary?.awaiting ?? 0;
     final live = _listings.where((l) => l.status == ListingStatus.published).length;
     final t = Theme.of(context).textTheme;
 
@@ -89,7 +100,9 @@ class _OperatorDashboardScreenState extends State<OperatorDashboardScreen> {
                     Text(_greeting, style: AppTheme.onDarkTextTheme.displayMedium),
                     const SizedBox(height: 6),
                     Text(
-                      _loading
+                      _error != null
+                          ? _error!
+                          : _loading
                           ? 'Loading your day…'
                           : upcoming.isEmpty
                               ? 'No visits booked yet. Share your listing link to get your first guests.'
@@ -112,13 +125,25 @@ class _OperatorDashboardScreenState extends State<OperatorDashboardScreen> {
                         child: _Figure(
                           dark: true,
                           icon: Icons.hourglass_bottom_rounded,
-                          label: 'Earned this month',
-                          value: thisMonth,
+                          label: 'Waiting to be sent',
+                          value: awaiting,
                           note: 'Sent to your wallet as guests pay',
                         ),
                       ),
                       const SizedBox(width: 10),
-                      Expanded(child: _Figure(icon: Icons.payments_outlined, label: 'Earned so far', value: earned)),
+                      Expanded(child: _Figure(icon: Icons.payments_outlined, label: 'Paid out so far', value: earned)),
+                    ]),
+                    const SizedBox(height: 10),
+                    Row(children: [
+                      Expanded(child: _Figure(icon: Icons.calendar_month_outlined, label: 'Earned this month', value: thisMonth)),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: _Figure(
+                          icon: Icons.percent_rounded,
+                          label: 'You keep, per \$100',
+                          value: _summary?.keepPer100 ?? 0,
+                        ),
+                      ),
                     ]),
                     const SizedBox(height: 10),
                     Row(children: [
