@@ -26,14 +26,32 @@ class _BookingsManagementScreenState extends State<BookingsManagementScreen> {
     _fetchBookings();
   }
 
+  String? _error;
+
   Future<void> _fetchBookings() async {
-    setState(() => _loading = true);
-    final data = await ApiService.getBookings();
-    if (mounted) {
-      setState(() {
-        _allBookings = data;
-        _loading = false;
-      });
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final data = await ApiService.getBookings();
+      if (mounted) setState(() => _allBookings = data);
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  /// After the visit: tell the platform it happened (confirmed → completed).
+  Future<void> _complete(OperatorBooking b) async {
+    try {
+      await ApiService.completeBooking(b.id);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${b.guestName}\'s visit marked as completed.')));
+      _fetchBookings();
+    } on ApiException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
@@ -98,7 +116,8 @@ class _BookingsManagementScreenState extends State<BookingsManagementScreen> {
               child: Center(
                 child: Padding(
                   padding: const EdgeInsets.all(24),
-                  child: Text('No bookings found.', style: Theme.of(context).textTheme.bodyMedium),
+                  child: Text(_error ?? 'No bookings here yet.',
+                      textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
                 ),
               ),
             )
@@ -145,6 +164,13 @@ class _BookingsManagementScreenState extends State<BookingsManagementScreen> {
                             Text('\$${b.amount.toStringAsFixed(2)}', style: Theme.of(context).textTheme.titleMedium),
                           ],
                         ),
+                        if (b.status == BookingStatus.confirmed && !b.date.isAfter(DateTime.now())) ...[
+                          const SizedBox(height: 10),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: LinkPill(label: 'Mark visit completed', onTap: () => _complete(b)),
+                          ),
+                        ],
                       ],
                     ),
                   );

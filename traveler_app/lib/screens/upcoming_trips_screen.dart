@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import '../theme/app_theme.dart';
 import '../models/experience.dart';
 import '../services/api_service.dart';
+import '../services/trip_store.dart';
 import '../widgets/common.dart';
 import 'receipt_screen.dart';
 
@@ -24,17 +25,74 @@ class _UpcomingTripsScreenState extends State<UpcomingTripsScreen> {
     _fetchTrips();
   }
 
+  /// Bookings remembered on this phone, refreshed from the backend.
   Future<void> _fetchTrips() async {
     setState(() => _loading = true);
-    final upcomingData = await ApiService.getUpcomingTrips();
-    final pastData = await ApiService.getPastTrips();
+    final all = await TripStore.load();
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    bool isUpcoming(Booking b) =>
+        !b.date.isBefore(today) && b.status != BookingStatus.cancelled && b.status != BookingStatus.completed;
     if (mounted) {
       setState(() {
-        _upcoming = upcomingData;
-        _past = pastData;
+        _upcoming = all.where(isUpcoming).toList()..sort((a, b) => a.date.compareTo(b.date));
+        _past = all.where((b) => !isUpcoming(b)).toList()..sort((a, b) => b.date.compareTo(a.date));
         _loading = false;
       });
     }
+  }
+
+  /// Add a booking made on the website or another phone, by reference + email.
+  Future<void> _findBooking() async {
+    final ref = TextEditingController();
+    final email = TextEditingController();
+    final found = await showDialog<bool>(
+      context: context,
+      builder: (ctx) {
+        String? error;
+        bool busy = false;
+        return StatefulBuilder(builder: (ctx, setLocal) {
+          Future<void> look() async {
+            setLocal(() {
+              busy = true;
+              error = null;
+            });
+            try {
+              final raw = await ApiService.getBookingRaw(ref.text.trim(), email.text.trim());
+              await TripStore.remember('${raw['reference']}', email.text.trim(), raw);
+              if (ctx.mounted) Navigator.pop(ctx, true);
+            } on ApiException catch (e) {
+              setLocal(() {
+                busy = false;
+                error = e.message;
+              });
+            }
+          }
+
+          return AlertDialog(
+            title: Text('Find a booking', style: Theme.of(ctx).textTheme.headlineSmall),
+            content: Column(mainAxisSize: MainAxisSize.min, children: [
+              TextField(
+                controller: ref,
+                textCapitalization: TextCapitalization.characters,
+                decoration: const InputDecoration(labelText: 'Booking reference', hintText: 'SDZ-…'),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: email,
+                keyboardType: TextInputType.emailAddress,
+                decoration: InputDecoration(labelText: 'Email used to book', errorText: error),
+              ),
+            ]),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Close')),
+              TextButton(onPressed: busy ? null : look, child: Text(busy ? 'Looking…' : 'Find')),
+            ],
+          );
+        });
+      },
+    );
+    if (found == true) _fetchTrips();
   }
 
   @override
@@ -51,7 +109,13 @@ class _UpcomingTripsScreenState extends State<UpcomingTripsScreen> {
                     child: Container(
                       decoration: const FriezeDecoration(),
                       padding: const EdgeInsets.fromLTRB(20, 60, 20, 20),
-                      child: Text('Your trips', style: Theme.of(context).textTheme.displayMedium?.copyWith(color: AppColors.textOnDark)),
+                      child: Row(children: [
+                        Expanded(
+                          child: Text('Your trips',
+                              style: Theme.of(context).textTheme.displayMedium?.copyWith(color: AppColors.textOnDark)),
+                        ),
+                        LinkPill(label: 'Find a booking', onTap: _findBooking, onDark: true),
+                      ]),
                     ),
                   ),
                   SliverToBoxAdapter(
@@ -72,8 +136,8 @@ class _UpcomingTripsScreenState extends State<UpcomingTripsScreen> {
                 ],
                 body: TabBarView(
                   children: [
-                    _TripList(bookings: _upcoming, emptyText: 'No upcoming trips yet — go find one you love.'),
-                    _TripList(bookings: _past, emptyText: 'Your completed trips will show up here.'),
+                    _TripList(bookings: _upcoming, onChanged: _fetchTrips, emptyText: 'No upcoming trips yet. Go find one you love.'),
+                    _TripList(bookings: _past, onChanged: _fetchTrips, emptyText: 'Past and cancelled trips show up here.'),
                   ],
                 ),
               ),
@@ -84,8 +148,9 @@ class _UpcomingTripsScreenState extends State<UpcomingTripsScreen> {
 
 class _TripList extends StatelessWidget {
   final List<Booking> bookings;
+  final VoidCallback onChanged;
   final String emptyText;
-  const _TripList({required this.bookings, required this.emptyText});
+  const _TripList({required this.bookings, required this.emptyText, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -107,15 +172,19 @@ class _TripList extends StatelessWidget {
           BookingStatus.confirmed => (AppColors.success.withValues(alpha: 0.15), AppColors.success),
           BookingStatus.pending => (AppColors.gold.withValues(alpha: 0.18), AppColors.goldDeep),
           BookingStatus.completed => (AppColors.line.withValues(alpha: 0.5), AppColors.textOnLightMuted),
+          BookingStatus.cancelled => (AppColors.red50, AppColors.red),
         };
         return SmartCard(
-          onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ReceiptScreen(booking: b))),
+          onTap: () async {
+            await Navigator.of(context).push(MaterialPageRoute(builder: (_) => ReceiptScreen(booking: b)));
+            onChanged();
+          },
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  SizedBox(width: 60, height: 60, child: PhotoBlock(photo: b.experience.photo, height: 60)),
+                  SizedBox(width: 60, height: 60, child: PhotoBlock(photo: b.experience.photo, imageUrl: b.experience.imageUrl, height: 60, frieze: false)),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(

@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The apps talk to the Smart Dzimbabwe backend; release builds need this. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="smart_dzimbabwe_operator"
         android:name="${applicationName}"

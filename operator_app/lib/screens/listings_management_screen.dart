@@ -23,14 +23,20 @@ class _ListingsManagementScreenState extends State<ListingsManagementScreen> {
     _fetchListings();
   }
 
+  String? _error;
+
   Future<void> _fetchListings() async {
-    setState(() => _loading = true);
-    final data = await ApiService.getListings();
-    if (mounted) {
-      setState(() {
-        _listings = data;
-        _loading = false;
-      });
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final data = await ApiService.getListings();
+      if (mounted) setState(() => _listings = data);
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _loading = false);
     }
   }
 
@@ -69,7 +75,11 @@ class _ListingsManagementScreenState extends State<ListingsManagementScreen> {
               child: Center(
                 child: Padding(
                   padding: const EdgeInsets.all(24),
-                  child: Text('No listings found from backend.', style: Theme.of(context).textTheme.bodyMedium),
+                  child: Text(
+                    _error ?? (widget.isAdmin ? 'No listings on the platform yet.' : 'No listings yet. Tap New listing to add your first.'),
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
                 ),
               ),
             )
@@ -87,11 +97,20 @@ class _ListingsManagementScreenState extends State<ListingsManagementScreen> {
                     ListingStatus.draft => (AppColors.line.withValues(alpha: 0.6), AppColors.textOnLightMuted),
                   };
                   return SmartCard(
-                    onTap: widget.isAdmin ? null : () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => AddEditListingScreen(listing: l))),
+                    onTap: widget.isAdmin
+                        ? null
+                        : () async {
+                            await Navigator.of(context).push(MaterialPageRoute(builder: (_) => AddEditListingScreen(listing: l)));
+                            _fetchListings();
+                          },
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SizedBox(width: 74, height: 74, child: PhotoBlock(photo: l.photo, height: 74)),
+                        SizedBox(
+                            width: 74,
+                            height: 74,
+                            child: PhotoBlock(
+                                photo: l.photo, imageUrl: l.imageUrl, height: 74, frieze: false, radius: BorderRadius.circular(AppShape.radiusSm))),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(
@@ -102,12 +121,14 @@ class _ListingsManagementScreenState extends State<ListingsManagementScreen> {
                                 StatusPill(label: l.status.name[0].toUpperCase() + l.status.name.substring(1), bg: statusColors.$1, fg: statusColors.$2),
                               ]),
                               const SizedBox(height: 4),
-                              Text(l.location, style: Theme.of(context).textTheme.bodySmall),
+                              Text(widget.isAdmin && l.operatorName.isNotEmpty ? '${l.operatorName} · ${l.location}' : l.location,
+                                  style: Theme.of(context).textTheme.bodySmall),
                               const SizedBox(height: 8),
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text('\$${l.price.toStringAsFixed(0)} / person', style: Theme.of(context).textTheme.bodyMedium),
+                                  Text('\$${l.price.toStringAsFixed(l.price == l.price.roundToDouble() ? 0 : 2)} / person',
+                                      style: Theme.of(context).textTheme.bodyMedium),
                                   if (l.bookingsCount > 0)
                                     Text('${l.bookingsCount} bookings',
                                         style: const TextStyle(color: AppColors.textOnLight, fontWeight: FontWeight.w700, fontSize: 12, fontFamily: 'HankenGrotesk')),

@@ -23,28 +23,23 @@ class _ListingApprovalsScreenState extends State<ListingApprovalsScreen> {
 
   Future<void> _fetchListings() async {
     setState(() => _loading = true);
-    final data = await ApiService.getListings();
-    if (mounted) {
-      setState(() {
-        _pendingListings = data.where((l) => l.status == ListingStatus.pending).toList();
-        _loading = false;
-      });
+    try {
+      final data = await ApiService.getListings(status: 'pending');
+      if (mounted) setState(() => _pendingListings = data);
+    } on ApiException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+    } finally {
+      if (mounted) setState(() => _loading = false);
     }
   }
 
   Future<void> _approveListing(Listing listing) async {
-    final updated = Listing(
-      id: listing.id,
-      title: listing.title,
-      location: listing.location,
-      category: listing.category,
-      price: listing.price,
-      status: ListingStatus.published,
-      bookingsCount: listing.bookingsCount,
-      rating: listing.rating,
-      photo: listing.photo,
-    );
-    await ApiService.updateListing(updated);
+    try {
+      await ApiService.listingAction(listing.id, 'approve');
+    } on ApiException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      return;
+    }
     setState(() {
       _pendingListings.removeWhere((l) => l.id == listing.id);
     });
@@ -65,7 +60,8 @@ class _ListingApprovalsScreenState extends State<ListingApprovalsScreen> {
         backgroundColor: AppColors.card,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text('Reject listing?', style: Theme.of(context).textTheme.headlineSmall),
-        content: Text('Are you sure you want to reject and remove "${listing.title}"?', style: Theme.of(context).textTheme.bodyMedium),
+        content: Text('"${listing.title}" will be hidden from guests. The host keeps it and can change it.',
+            style: Theme.of(context).textTheme.bodyMedium),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
@@ -75,14 +71,19 @@ class _ListingApprovalsScreenState extends State<ListingApprovalsScreen> {
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.danger, foregroundColor: Colors.white),
             onPressed: () async {
               Navigator.pop(ctx);
-              await ApiService.deleteListing(listing.id);
+              try {
+                await ApiService.listingAction(listing.id, 'reject');
+              } on ApiException catch (e) {
+                if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+                return;
+              }
               setState(() {
                 _pendingListings.removeWhere((l) => l.id == listing.id);
               });
               if (mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Rejected and removed "${listing.title}"', style: const TextStyle(fontFamily: 'HankenGrotesk')),
+                    content: Text('Rejected "${listing.title}". It is hidden from guests.', style: const TextStyle(fontFamily: 'HankenGrotesk')),
                     backgroundColor: AppColors.danger,
                   ),
                 );

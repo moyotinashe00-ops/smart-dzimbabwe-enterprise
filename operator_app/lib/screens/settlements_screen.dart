@@ -24,7 +24,12 @@ class _SettlementsScreenState extends State<SettlementsScreen> {
 
   Future<void> _fetchSettlements() async {
     setState(() => _loading = true);
-    final data = await ApiService.getSettlements();
+    List<SettlementBatch> data = [];
+    try {
+      data = await ApiService.getSettlements();
+    } on ApiException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+    }
     if (mounted) {
       setState(() {
         _settlements = data;
@@ -49,7 +54,7 @@ class _SettlementsScreenState extends State<SettlementsScreen> {
                 children: [
                   Text('Settlements', style: Theme.of(context).textTheme.displayMedium?.copyWith(color: AppColors.textOnDark)),
                   const SizedBox(height: 6),
-                  Text('Every payout batch, tracked end to end.', style: AppTheme.onDarkTextTheme.bodyMedium),
+                  Text('Every transfer to your wallet.', style: AppTheme.onDarkTextTheme.bodyMedium),
                   const SizedBox(height: 16),
                   StatTile(value: '\$${total.toStringAsFixed(2)}', label: 'Across ${_settlements.length} batches', icon: Icons.account_balance_wallet_rounded),
                 ],
@@ -65,7 +70,7 @@ class _SettlementsScreenState extends State<SettlementsScreen> {
               child: Center(
                 child: Padding(
                   padding: const EdgeInsets.all(24),
-                  child: Text('No settlement batches found from backend.', style: Theme.of(context).textTheme.bodyMedium),
+                  child: Text('Transfers appear here once guests have paid.', style: Theme.of(context).textTheme.bodyMedium),
                 ),
               ),
             )
@@ -93,8 +98,8 @@ class _SettlementsScreenState extends State<SettlementsScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Batch ${s.id}', style: Theme.of(context).textTheme.titleMedium),
-                              Text('${DateFormat('MMM d, yyyy').format(s.date)} · ${s.bookingsCount} bookings', style: Theme.of(context).textTheme.bodySmall),
+                              Text(s.listingTitle.isEmpty ? 'Transfer ${s.id}' : s.listingTitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleMedium),
+                              Text('${DateFormat('MMM d, yyyy').format(s.date)} · ${s.status}', style: Theme.of(context).textTheme.bodySmall),
                             ],
                           ),
                         ),

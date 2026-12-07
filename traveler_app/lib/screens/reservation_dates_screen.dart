@@ -16,7 +16,12 @@ class ReservationDatesScreen extends StatefulWidget {
 
 class _ReservationDatesScreenState extends State<ReservationDatesScreen> {
   DateTime _selected = DateTime.now().add(const Duration(days: 7));
-  int _guests = 2;
+  late int _guests = widget.experience.maxGuests < 2 ? 1 : 2;
+
+  bool _unavailable(DateTime d) {
+    final now = DateTime.now();
+    return d.isBefore(DateTime(now.year, now.month, now.day)) || widget.experience.isBlocked(d);
+  }
 
   List<DateTime> get _monthDays {
     final first = DateTime(_selected.year, _selected.month, 1);
@@ -63,7 +68,7 @@ class _ReservationDatesScreenState extends State<ReservationDatesScreen> {
                         runSpacing: 8,
                         children: _monthDays.map((d) {
                           final selected = d.day == _selected.day && d.month == _selected.month;
-                          final past = d.isBefore(DateTime.now().subtract(const Duration(days: 1)));
+                          final past = _unavailable(d);
                           return GestureDetector(
                             onTap: past ? null : () => setState(() => _selected = d),
                             child: Container(
@@ -108,7 +113,7 @@ class _ReservationDatesScreenState extends State<ReservationDatesScreen> {
                       ),
                       _stepper(
                         onMinus: _guests > 1 ? () => setState(() => _guests--) : null,
-                        onPlus: _guests < 12 ? () => setState(() => _guests++) : null,
+                        onPlus: _guests < widget.experience.maxGuests ? () => setState(() => _guests++) : null,
                         value: _guests,
                       ),
                     ],
@@ -120,9 +125,11 @@ class _ReservationDatesScreenState extends State<ReservationDatesScreen> {
           _SummaryBar(
             total: total,
             buttonLabel: 'Continue',
-            onContinue: () => Navigator.of(context).push(MaterialPageRoute(
-              builder: (_) => ReserveExperienceScreen(experience: widget.experience, date: _selected, guests: _guests),
-            )),
+            onContinue: _unavailable(_selected)
+                ? null
+                : () => Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => ReserveExperienceScreen(experience: widget.experience, date: _selected, guests: _guests),
+                    )),
           ),
         ],
       ),
@@ -168,7 +175,7 @@ class _ReservationDatesScreenState extends State<ReservationDatesScreen> {
 class _SummaryBar extends StatelessWidget {
   final double total;
   final String buttonLabel;
-  final VoidCallback onContinue;
+  final VoidCallback? onContinue;
   const _SummaryBar({required this.total, required this.buttonLabel, required this.onContinue});
 
   @override

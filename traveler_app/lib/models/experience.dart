@@ -47,6 +47,15 @@ class Experience {
   /// How busy the place is right now, when the backend says
   /// (`crowd`: quiet, steady, busy or saturated), as on the website's cards.
   final String? crowd;
+  /// The host's own wording for how long it lasts ("Half day", "1 night").
+  final String duration;
+  final int maxGuests;
+  final String currency;
+  final List<String> photos;
+  /// Share of the price that reaches the host (detail only).
+  final int? hostSharePercent;
+  /// Dates the host has blocked (detail only), as [start, end] pairs.
+  final List<DateTimeRange> blockedDates;
 
   const Experience({
     required this.id,
@@ -63,16 +72,28 @@ class Experience {
     required this.durationHours,
     this.imageUrl,
     this.crowd,
+    this.duration = '',
+    this.maxGuests = 8,
+    this.currency = 'USD',
+    this.photos = const [],
+    this.hostSharePercent,
+    this.blockedDates = const [],
   });
+
+  /// True when the host has blocked [day].
+  bool isBlocked(DateTime day) {
+    final d = DateTime(day.year, day.month, day.day);
+    return blockedDates.any((r) => !d.isBefore(r.start) && !d.isAfter(r.end));
+  }
 
   factory Experience.fromJson(Map<String, dynamic> json) {
     return Experience(
-      id: json['id'] as String? ?? '',
+      id: json['id']?.toString() ?? '',
       title: json['title'] as String? ?? '',
       location: json['location'] as String? ?? '',
-      category: json['category'] as String? ?? 'Wildlife',
+      category: json['category'] as String? ?? 'Experience',
       pricePerPerson: (json['pricePerPerson'] as num?)?.toDouble() ?? 0.0,
-      rating: (json['rating'] as num?)?.toDouble() ?? 5.0,
+      rating: (json['rating'] as num?)?.toDouble() ?? 0.0,
       reviewCount: json['reviewCount'] as int? ?? 0,
       operatorName: json['operatorName'] as String? ?? 'Tour Operator',
       description: json['description'] as String? ?? '',
@@ -81,7 +102,32 @@ class Experience {
       durationHours: json['durationHours'] as int? ?? 2,
       imageUrl: _imageFrom(json),
       crowd: (json['crowd'] ?? json['crowd_level']) is String ? (json['crowd'] ?? json['crowd_level']) as String : null,
+      duration: json['duration'] as String? ?? '',
+      maxGuests: (json['maxGuests'] as num?)?.toInt() ?? 8,
+      currency: json['currency'] as String? ?? 'USD',
+      photos: (json['photos'] as List?)?.whereType<String>().toList() ?? const [],
+      hostSharePercent: (json['hostSharePercent'] as num?)?.toInt(),
+      blockedDates: (json['blockedDates'] as List?)
+              ?.whereType<Map>()
+              .map((m) {
+                final a = DateTime.tryParse('${m['start']}');
+                final b = DateTime.tryParse('${m['end']}');
+                return a == null || b == null ? null : DateTimeRange(start: a, end: b);
+              })
+              .whereType<DateTimeRange>()
+              .toList() ??
+          const [],
     );
+  }
+
+  /// The duration as guests read it: the host's words, else a rough label.
+  String get durationLabel {
+    if (duration.isNotEmpty) return duration;
+    final h = durationHours;
+    if (h >= 20) return '${(h / 24).round()} night${h >= 36 ? 's' : ''}';
+    if (h >= 7) return 'Full day';
+    if (h >= 4) return 'Half day';
+    return '$h hour${h == 1 ? '' : 's'}';
   }
 
   static String? _imageFrom(Map<String, dynamic> json) {
@@ -104,54 +150,106 @@ class Experience {
         'durationHours': durationHours,
         if (imageUrl != null) 'imageUrl': imageUrl,
         if (crowd != null) 'crowd': crowd,
+        'duration': duration,
+        'maxGuests': maxGuests,
+        'currency': currency,
+        'photos': photos,
       };
 }
 
-enum BookingStatus { pending, confirmed, completed }
+enum BookingStatus { pending, confirmed, completed, cancelled }
 
+/// One line of the money split on a paid booking ("Paid to your host"…).
+class SplitLine {
+  final String label;
+  final String party;
+  final double amount;
+  const SplitLine(this.label, this.party, this.amount);
+}
+
+/// A guest's booking as the backend reports it. Guests have no account: the
+/// app keeps each booking's reference and email on the phone and asks the
+/// backend for the latest state with both.
 class Booking {
   final String id;
+  final String reference;
+  final String email;
+  final String guestName;
   final Experience experience;
   final DateTime date;
   final int guests;
   final BookingStatus status;
   final double totalPaid;
-  final String reference;
+  final String currency;
+  /// pending, success, failed, refunded or partially_refunded; null before paying.
+  final String? paymentStatus;
+  final String? paymentMethod;
+  final String? receiptNumber;
+  final String? receiptUrl;
+  final List<SplitLine> split;
+  final bool canCancel;
+  final int refundPercent;
+  final double refundAmount;
+  final String refundNote;
+  final double refunded;
 
   const Booking({
     required this.id,
+    required this.reference,
     required this.experience,
     required this.date,
     required this.guests,
     required this.status,
     required this.totalPaid,
-    required this.reference,
+    this.email = '',
+    this.guestName = '',
+    this.currency = 'USD',
+    this.paymentStatus,
+    this.paymentMethod,
+    this.receiptNumber,
+    this.receiptUrl,
+    this.split = const [],
+    this.canCancel = false,
+    this.refundPercent = 0,
+    this.refundAmount = 0,
+    this.refundNote = '',
+    this.refunded = 0,
   });
 
+  bool get isPaid => paymentStatus == 'success' || paymentStatus == 'partially_refunded' || paymentStatus == 'refunded';
+
   factory Booking.fromJson(Map<String, dynamic> json) {
+    final payment = json['payment'] is Map ? Map<String, dynamic>.from(json['payment'] as Map) : null;
     return Booking(
-      id: json['id'] as String? ?? '',
-      experience: Experience.fromJson(json['experience'] as Map<String, dynamic>? ?? {}),
-      date: json['date'] != null ? DateTime.tryParse(json['date'] as String) ?? DateTime.now() : DateTime.now(),
-      guests: json['guests'] as int? ?? 1,
-      status: BookingStatus.values.firstWhere(
-        (s) => s.name == json['status'],
-        orElse: () => BookingStatus.confirmed,
-      ),
-      totalPaid: (json['totalPaid'] as num?)?.toDouble() ?? 0.0,
+      id: json['id']?.toString() ?? '',
       reference: json['reference'] as String? ?? '',
+      email: json['email'] as String? ?? '',
+      guestName: json['guestName'] as String? ?? '',
+      experience: Experience.fromJson(json['experience'] is Map ? Map<String, dynamic>.from(json['experience'] as Map) : {}),
+      date: DateTime.tryParse('${json['date']}') ?? DateTime.now(),
+      guests: (json['guests'] as num?)?.toInt() ?? 1,
+      status: BookingStatus.values.firstWhere((s) => s.name == json['status'], orElse: () => BookingStatus.pending),
+      totalPaid: (json['totalPaid'] as num?)?.toDouble() ?? 0.0,
+      currency: json['currency'] as String? ?? 'USD',
+      paymentStatus: payment?['status'] as String?,
+      paymentMethod: payment?['method'] as String?,
+      receiptNumber: payment?['receiptNumber'] as String?,
+      receiptUrl: json['receiptUrl'] as String?,
+      split: (json['split'] as List?)
+              ?.whereType<Map>()
+              .map((m) => SplitLine('${m['label']}', '${m['party']}', (m['amount'] as num?)?.toDouble() ?? 0))
+              .toList() ??
+          const [],
+      canCancel: json['canCancel'] as bool? ?? false,
+      refundPercent: (json['refundPercent'] as num?)?.toInt() ?? 0,
+      refundAmount: (json['refundAmount'] as num?)?.toDouble() ?? 0,
+      refundNote: json['refundNote'] as String? ?? '',
+      refunded: (json['refunds'] as List?)
+              ?.whereType<Map>()
+              .fold<double>(0, (sum, r) => sum + ((r['amount'] as num?)?.toDouble() ?? 0)) ??
+          0,
     );
   }
-
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'experience': experience.toJson(),
-        'date': date.toIso8601String(),
-        'guests': guests,
-        'status': status.name,
-        'totalPaid': totalPaid,
-        'reference': reference,
-      };
 }
 
 class AppNotification {

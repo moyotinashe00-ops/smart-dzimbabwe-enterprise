@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../theme/app_theme.dart';
 import '../models/experience.dart';
+import '../services/api_service.dart';
+import '../services/trip_store.dart';
 import '../widgets/common.dart';
 import 'payment_processing_screen.dart';
 
@@ -9,17 +12,10 @@ enum _PayOption { ecocash, onemoney, innbucks, card }
 /// "How would you like to pay?" — mobile money (EcoCash / OneMoney / Innbucks)
 /// with phone number input, and card as the fallback.
 class PaymentMethodScreen extends StatefulWidget {
-  final Experience experience;
-  final DateTime date;
-  final int guests;
-  final String guestName;
-  const PaymentMethodScreen({
-    super.key,
-    required this.experience,
-    required this.date,
-    required this.guests,
-    required this.guestName,
-  });
+  /// The booking just created on the backend (unpaid, held for a while).
+  final Booking booking;
+  final String email;
+  const PaymentMethodScreen({super.key, required this.booking, required this.email});
 
   @override
   State<PaymentMethodScreen> createState() => _PaymentMethodScreenState();
@@ -28,6 +24,48 @@ class PaymentMethodScreen extends StatefulWidget {
 class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
   _PayOption _option = _PayOption.ecocash;
   final _phoneController = TextEditingController();
+  bool _starting = false;
+  String? _phoneError;
+
+  /// Asks the backend to start the payment: a prompt on the phone for mobile
+  /// money, or Paynow's card page in the browser. Then waits for the result.
+  Future<void> _pay() async {
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _starting = true;
+      _phoneError = null;
+    });
+    final b = widget.booking;
+    try {
+      final r = await ApiService.payBooking(
+        reference: b.reference,
+        email: widget.email,
+        method: _option.name,
+        phone: _phoneController.text.trim(),
+      );
+      await TripStore.remember(b.reference, widget.email);
+      if (r.redirectUrl != null) {
+        await launchUrl(Uri.parse(r.redirectUrl!), mode: LaunchMode.externalApplication);
+      }
+      if (!mounted) return;
+      Navigator.of(context).pushReplacement(MaterialPageRoute(
+        builder: (_) => PaymentProcessingScreen(
+          reference: b.reference,
+          email: widget.email,
+          card: _option == _PayOption.card,
+          phoneTail: _phoneController.text.trim().length >= 4
+              ? _phoneController.text.trim().substring(_phoneController.text.trim().length - 4)
+              : '',
+        ),
+      ));
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      setState(() => _phoneError = e.fields['phone']);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+    } finally {
+      if (mounted) setState(() => _starting = false);
+    }
+  }
 
   @override
   void dispose() {
@@ -37,7 +75,7 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final total = widget.experience.pricePerPerson * widget.guests;
+    final total = widget.booking.totalPaid;
     final showPhoneInput = _option == _PayOption.ecocash || _option == _PayOption.onemoney || _option == _PayOption.innbucks;
 
     return Scaffold(
@@ -92,8 +130,9 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
                     keyboardType: TextInputType.phone,
                     style: const TextStyle(fontFamily: 'HankenGrotesk'),
                     decoration: InputDecoration(
-                      labelText: 'Mobile phone number',
-                      hintText: 'e.g. +263 77 123 4567',
+                      labelText: 'Number that will approve the payment',
+                      hintText: 'e.g. 077 123 4567',
+                      errorText: _phoneError,
                       prefixIcon: const Icon(Icons.phone_iphone_rounded, color: AppColors.goldDeep, size: 20),
                       filled: true,
                       fillColor: AppColors.card,
@@ -139,14 +178,8 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
               Expanded(
                 child: PrimaryButton(
                   label: 'Confirm & pay',
-                  onPressed: () => Navigator.of(context).pushReplacement(MaterialPageRoute(
-                    builder: (_) => PaymentProcessingScreen(
-                      experience: widget.experience,
-                      date: widget.date,
-                      guests: widget.guests,
-                      total: total,
-                    ),
-                  )),
+                  loading: _starting,
+                  onPressed: _pay,
                 ),
               ),
             ]),
