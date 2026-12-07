@@ -58,8 +58,42 @@ jobs:
             flutter build apk --release
           fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: ${{ matrix.app }}-apk
           path: ${{ matrix.app }}/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
+
+  # On main, publish both APKs as the "apps-latest" release, which the website's
+  # /apps/ page links to. Pull requests and other branches only keep artifacts.
+  release:
+    name: Publish APKs
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          path: apks
+      - name: Name the files
+        run: |
+          mkdir out
+          cp apks/traveler_app-apk/app-release.apk out/smart-dzimbabwe-traveler.apk
+          cp apks/operator_app-apk/app-release.apk out/smart-dzimbabwe-partners.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apps-latest
+          name: Smart Dzimbabwe apps (latest)
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          body: |
+            Android apps built from ${{ github.sha }}, talking to https://web-production-af15eb32.up.railway.app.
+
+            - **smart-dzimbabwe-traveler.apk**: for guests (explore, book, pay, trips, reviews).
+            - **smart-dzimbabwe-partners.apk**: for hosts and platform staff.
+
+            To install, open the file on an Android phone and allow installing from this source when asked.
+          files: out/*.apk
+          fail_on_unmatched_files: true

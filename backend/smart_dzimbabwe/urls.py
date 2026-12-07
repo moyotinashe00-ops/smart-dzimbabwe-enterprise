@@ -20,7 +20,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.db import connection
-from django.http import HttpResponse, JsonResponse
+from django.http import HttpResponse, HttpResponseRedirect, JsonResponse
 from django.urls import include, path, re_path
 from django.views.static import serve as serve_file
 
@@ -45,8 +45,14 @@ def service_worker_view(request):
         return response
     return HttpResponse('// sw not found', content_type='application/javascript')
 
+def get_apps(request):
+    """/apps/: the latest traveler and partner APKs."""
+    return HttpResponseRedirect(settings.APPS_DOWNLOAD_URL)
+
+
 urlpatterns = [
     path('healthz/', healthz, name='healthz'),
+    path('apps/', get_apps, name='get_apps'),
     path('admin/', admin.site.urls),
     path('sw.js', service_worker_view, name='service-worker'),
     path('i18n/', include('django.conf.urls.i18n')),

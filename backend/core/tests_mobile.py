@@ -347,3 +347,11 @@ class SiteSetupTests(TestCase):
             call_command("prepare_site", stdout=open(os.devnull, "w"))
             self.assertEqual(Operator.objects.count(), hosts)
             self.assertFalse(Storefront.objects.exclude(title="Changed by a real host").exists())
+
+
+class AppsLinkTests(TestCase):
+    def test_apps_page_points_at_the_downloads_and_the_footer_links_to_it(self):
+        r = self.client.get("/apps/")
+        self.assertEqual(r.status_code, 302)
+        self.assertIn("releases", r["Location"])
+        self.assertContains(self.client.get("/"), 'href="/apps/"')

@@ -8,6 +8,11 @@ Community tourism for Zimbabwe: a website and backend, and two phone apps.
 | `traveler_app/` | Flutter app for guests |
 | `operator_app/` | Flutter app for hosts and platform staff |
 
+**Live:** website and API at https://web-production-af15eb32.up.railway.app (Railway project `smart-dzimbabwe`;
+setup in `backend/README.md`). The apps call its `/api/mobile/v1/`. The latest APKs are on the
+[apps-latest release](https://github.com/moyotinashe00-ops/smart-dzimbabwe-mobile/releases/tag/apps-latest),
+also linked from the website at `/apps/`; every push to `main` that changes an app rebuilds them.
+
 ## The apps
 
 Two separate Flutter apps that share the website's design: night and msasa
@@ -59,8 +64,8 @@ app API at `/api/mobile/v1/` (`core/mobile_api.py` in the backend). It reuses
 the site's own ranking, Paynow, split, refund and payout code, so a booking
 made in the app is the same as one made on the website.
 
-The default address is in `lib/services/api_service.dart`. To use another
-server, build with:
+The default address (the live Railway site) is in `lib/services/api_service.dart`.
+To use another server, build with:
 
 ```bash
 flutter build apk --dart-define=API_URL=https://your-server/api/mobile/v1
