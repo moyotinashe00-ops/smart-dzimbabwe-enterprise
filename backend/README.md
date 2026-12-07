@@ -128,7 +128,7 @@ gross = host net + community levy + payment processing + platform net
 
 ### Phone apps — `/api/mobile/v1/` (`core/mobile_api.py`)
 
-Used by the traveler and partner apps (github.com/moyotinashe00-ops/smart-dzimbabwe-mobile). It calls the same
+Used by the traveler and partner apps (github.com/moyotinashe00-ops/smart-dzimbabwe-enterprise). It calls the same
 ranking, Paynow, split, refund and payout code as the website. Keys are camelCase. Hosts and staff sign in for a
 token and send `Authorization: Token <key>`; guests never sign in — a booking is reached with its reference **and**
 the email it was made with, as on **My booking**. Sign-in and sign-up are limited to 10 tries a minute.

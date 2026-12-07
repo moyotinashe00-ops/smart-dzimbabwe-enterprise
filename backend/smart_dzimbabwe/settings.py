@@ -216,7 +216,7 @@ MEDIA_ROOT = Path(os.environ["MEDIA_ROOT"]) if os.environ.get("MEDIA_ROOT") else
 SERVE_MEDIA = env_bool("SERVE_MEDIA", False)
 # Where the Android apps can be downloaded (the "Get the app" links go here).
 APPS_DOWNLOAD_URL = os.environ.get(
-    "APPS_DOWNLOAD_URL", "https://github.com/moyotinashe00-ops/smart-dzimbabwe-mobile/releases/tag/apps-latest")
+    "APPS_DOWNLOAD_URL", "https://github.com/moyotinashe00-ops/smart-dzimbabwe-enterprise/releases/tag/apps-latest")
 LOGIN_URL = '/operator/login/'
 LOGIN_REDIRECT_URL = '/operator/'
 LOGOUT_REDIRECT_URL = '/'

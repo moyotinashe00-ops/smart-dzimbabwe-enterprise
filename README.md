@@ -10,7 +10,7 @@ Community tourism for Zimbabwe: a website and backend, and two phone apps.
 
 **Live:** website and API at https://web-production-af15eb32.up.railway.app (Railway project `smart-dzimbabwe`;
 setup in `backend/README.md`). The apps call its `/api/mobile/v1/`. The latest APKs are on the
-[apps-latest release](https://github.com/moyotinashe00-ops/smart-dzimbabwe-mobile/releases/tag/apps-latest),
+[apps-latest release](https://github.com/moyotinashe00-ops/smart-dzimbabwe-enterprise/releases/tag/apps-latest),
 also linked from the website at `/apps/`; every push to `main` that changes an app rebuilds them.
 
 ## The apps
