@@ -20,7 +20,7 @@ class ApiException implements Exception {
 class ApiService {
   static String baseUrl = const String.fromEnvironment(
     'API_URL',
-    defaultValue: 'https://web-production-af15eb32.up.railway.app/api/mobile/v1',
+    defaultValue: 'https://smart-dzimbabwe-enterprise.up.railway.app/api/mobile/v1',
   );
 
   static const _timeout = Duration(seconds: 25);

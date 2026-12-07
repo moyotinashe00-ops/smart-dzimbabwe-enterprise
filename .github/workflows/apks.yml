@@ -89,7 +89,7 @@ jobs:
           target_commitish: ${{ github.sha }}
           make_latest: true
           body: |
-            Android apps built from ${{ github.sha }}, talking to https://web-production-af15eb32.up.railway.app.
+            Android apps built from ${{ github.sha }}, talking to https://smart-dzimbabwe-enterprise.up.railway.app.
 
             - **smart-dzimbabwe-traveler.apk**: for guests (explore, book, pay, trips, reviews).
             - **smart-dzimbabwe-partners.apk**: for hosts and platform staff.

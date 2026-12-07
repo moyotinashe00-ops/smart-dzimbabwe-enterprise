@@ -8,7 +8,7 @@ Community tourism for Zimbabwe: a website and backend, and two phone apps.
 | `traveler_app/` | Flutter app for guests |
 | `operator_app/` | Flutter app for hosts and platform staff |
 
-**Live:** website and API at https://web-production-af15eb32.up.railway.app (Railway project `smart-dzimbabwe`;
+**Live:** website and API at https://smart-dzimbabwe-enterprise.up.railway.app (Railway project `smart-dzimbabwe`;
 setup in `backend/README.md`). The apps call its `/api/mobile/v1/`. The latest APKs are on the
 [apps-latest release](https://github.com/moyotinashe00-ops/smart-dzimbabwe-enterprise/releases/tag/apps-latest),
 also linked from the website at `/apps/`; every push to `main` that changes an app rebuilds them.
