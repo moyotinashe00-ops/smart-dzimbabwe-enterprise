@@ -87,6 +87,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ? null
                   : () async {
                       setLocal(() => saving = true);
+                      final messenger = ScaffoldMessenger.of(context);
                       try {
                         final updated = await ApiService.updateHostProfile({
                           'fullName': name.text.trim(),
@@ -96,8 +97,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         });
                         if (!ctx.mounted) return;
                         Navigator.pop(ctx);
-                        setState(() => _host = updated);
-                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Details saved.')));
+                        if (mounted) setState(() => _host = updated);
+                        messenger.showSnackBar(const SnackBar(content: Text('Details saved.')));
                       } on ApiException catch (e) {
                         setLocal(() {
                           saving = false;
